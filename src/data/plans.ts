@@ -1,9 +1,5 @@
 /**
- * PLANES Y PRECIOS — VALORES DE REFERENCIA DEL PROTOTIPO
- * ------------------------------------------------------------------
- * Tomados de la página pública de Apphouse (https://apphouse.tupide.mx/)
- * el 15 de noviembre de 2026. NO son condiciones contractuales verificadas:
- * deben confirmarse con el equipo comercial antes de publicar.
+ * PAQUETES Y PRECIOS — VALORES CONFORME AL DOCUMENTO DE APPHOUSE
  */
 
 export type PlanId = "micro" | "pyme" | "multisucursal";
@@ -11,14 +7,17 @@ export type PlanId = "micro" | "pyme" | "multisucursal";
 export type Plan = {
   id: PlanId;
   name: string;
+  badge?: string;
   audience: string;
-  /** Mensualidad en MXN, IVA incluido. */
+  /** Licenciamiento mensual en MXN, IVA incluido. */
   monthly: number;
   branches: string;
-  /** Pedidos incluidos al mes. */
+  /** Envíos / pedidos incluidos al mes. */
   includedOrders: number;
-  /** Tarifa por pedido adicional en MXN, IVA incluido. */
+  /** Tarifa por envío / pedido adicional en MXN, IVA incluido. */
   extraOrderFee: number;
+  /** Tope de envíos al mes según tabla oficial. */
+  monthlyCap: string;
   features: string[];
 };
 
@@ -29,43 +28,47 @@ export const plans: Plan[] = [
   {
     id: "micro",
     name: "Micro",
-    audience: "Para negocios con una sucursal.",
+    audience: "Para negocios con una sucursal que inician su canal propio.",
     monthly: 4000,
-    branches: "Una sucursal",
+    branches: "Micro · 1 sucursal",
     includedOrders: 100,
     extraOrderFee: 7.5,
+    monthlyCap: "200 envíos al mes",
     features: [
-      "App personalizada con tu marca",
-      "Catálogo digital y panel administrativo",
-      "Reportes, estadísticas y soporte tecnológico",
+      "App personalizada 100% con la marca y logos de tu negocio (1 sucursal)",
+      "App para repartidores, panel web y app de gestión del establecimiento",
+      "Reportes, estadísticas por rol y soporte tecnológico",
     ],
   },
   {
     id: "pyme",
-    name: "PYME",
-    audience: "Para una sucursal y mayor volumen de pedidos.",
+    name: "Pyme",
+    badge: "Más elegido",
+    audience: "Para una sucursal con mayor volumen de envíos y sin tope mensual.",
     monthly: 7650,
-    branches: "Una sucursal",
+    branches: "Pyme · 1 sucursal",
     includedOrders: 350,
     extraOrderFee: 2.5,
+    monthlyCap: "Sin tope mensual",
     features: [
-      "App personalizada con tu marca",
-      "Catálogo digital y panel administrativo",
-      "Reportes, estadísticas y soporte tecnológico",
+      "App personalizada 100% con la marca y logos de tu negocio (1 sucursal)",
+      "App para repartidores, panel web y app de gestión del establecimiento",
+      "Menor tarifa por envío adicional ($2.50 MXN IVA incluido) y sin tope",
     ],
   },
   {
     id: "multisucursal",
-    name: "Multisucursal",
-    audience: "Para negocios con dos o más sucursales.",
+    name: "Multi",
+    audience: "Para establecimientos con dos o más sucursales y planeación de expansión.",
     monthly: 13500,
-    branches: "Dos o más sucursales",
+    branches: "Multi · 2 o más sucursales",
     includedOrders: 1100,
-    extraOrderFee: 2,
+    extraOrderFee: 2.0,
+    monthlyCap: "Sin tope mensual",
     features: [
-      "App personalizada para tus sucursales",
-      "Catálogo digital y panel administrativo",
-      "Reportes por sucursal, estadísticas y soporte tecnológico",
+      "App personalizada con tu marca para 2 o más sucursales",
+      "Administración, control de operación y estadísticas por sucursal",
+      "Tarifa preferencial por envío adicional ($2.00 MXN IVA incluido) y sin tope",
     ],
   },
 ];
@@ -78,10 +81,6 @@ export type Estimate = {
   total: number;
 };
 
-/**
- * Estimación simple: mensualidad base + max(0, pedidos − incluidos) × tarifa adicional.
- * No incluye descuentos, paquetes ni otros conceptos.
- */
 export function estimateMonthly(plan: Plan, orders: number): Estimate {
   const safeOrders = Number.isFinite(orders) ? Math.max(0, Math.floor(orders)) : 0;
   const extraOrders = Math.max(0, safeOrders - plan.includedOrders);

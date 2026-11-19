@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 68.26 68.26">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        stroke-linecap: round;
+      }
+
+      .cls-2, .cls-3 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.2px;
+      }
+
+      .cls-4 {
+        fill: url(#Degradado_sin_nombre_10);
+      }
+    </style>
+    <linearGradient id="Degradado_sin_nombre_10" data-name="Degradado sin nombre 10" x1="-56.82" y1="345.51" x2="-54.83" y2="343.52" gradientTransform="translate(2043.8788 12436.7534) scale(36 -36)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e56a0"/>
+      <stop offset=".52" stop-color="#1995ad"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <g id="Capa_1-2" data-name="Capa 1">
+    <g>
+      <rect class="cls-4" y="0" width="68.26" height="68.26" rx="14.17" ry="14.17"/>
+      <g>
+        <rect class="cls-3" x="24.13" y="15.13" width="20" height="38" rx="3.5" ry="3.5"/>
+        <circle class="cls-1" cx="34.13" cy="47.13" r="1.5"/>
+        <path class="cls-2" d="M34.13,24.87v11M29.13,31.87l5,5,5-5"/>
+      </g>
+    </g>
+  </g>
+</svg>

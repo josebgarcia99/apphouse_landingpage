@@ -202,7 +202,9 @@ function DemoInner({ onClose }: { onClose: () => void }) {
               Demostración local
             </h2>
             <span className="hidden md:block">
-              <DemoBadge>Datos ficticios · sin datos personales</DemoBadge>
+              <DemoBadge tone="dark" interactive={false}>
+                Datos ficticios · sin datos personales
+              </DemoBadge>
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-2">

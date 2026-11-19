@@ -1,20 +1,38 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { CatalogScreen } from "@/components/appui/CatalogScreen";
-import { PhoneFrame } from "@/components/devices/PhoneFrame";
 import { useMotionPref } from "@/components/providers/MotionProvider";
 import { Button } from "@/components/ui/Button";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { restaurant } from "@/data/sectors";
 import type { ResolvedHeroScene } from "@/lib/media.server";
 import { cn } from "@/lib/utils";
 
-const HEADLINE = "Haz que tu negocio tenga su propio lugar en el mundo digital.";
-const PREVIEW_CART = { "r-tacos": 1, "r-limonada": 1 };
-const noop = () => {};
+const HERO_SLIDES = [
+  {
+    png: "/media/brand/home_01.png",
+    icon: "/media/brand/home_01.svg",
+    caption: "Tu marca y tu identidad en una app propia con tu logo y colores.",
+    durationMs: 6000,
+  },
+  {
+    png: "/media/brand/home_02.png",
+    icon: "/media/brand/home_02.svg",
+    caption: "Catálogo digital autogestionable y recepción directa de pedidos.",
+    durationMs: 6000,
+  },
+  {
+    png: "/media/brand/home_03.png",
+    icon: "/media/brand/home_03.svg",
+    caption: "Panel administrativo, reportes y estadísticas en un solo lugar.",
+    durationMs: 6000,
+  },
+  {
+    png: "/media/brand/home_04.png",
+    icon: "/media/brand/home_04.svg",
+    caption: "Soporte tecnológico incluido y 0% de comisión sobre tus ventas.",
+    durationMs: 6000,
+  },
+] as const;
 
 function subscribeMobile(callback: () => void) {
   const query = window.matchMedia("(max-width: 767px)");
@@ -42,11 +60,10 @@ const useTabVisible = () =>
 type HeroProps = { scenes: ResolvedHeroScene[] };
 
 /**
- * Portada cinematográfica.
- * Reproduce una secuencia de escenas (video si el archivo existe; si no, su
- * póster con un movimiento de cámara suave) con fundidos cruzados. El avance
- * lo marca una animación CSS, de modo que la pausa, la pestaña oculta y el
- * movimiento reducido detienen la secuencia sin temporizadores.
+ * Sección 1 · Portada (Hero):
+ * Usa propiedades `transform` y `opacity` explícitas con curvas suaves `ease-in-out`
+ * (`cubic-bezier(0.4, 0, 0.2, 1)`) para que tanto el inicio como el final de cada
+ * transición sean fluidos y progresivos.
  */
 export function Hero({ scenes }: HeroProps) {
   const { reduced } = useMotionPref();
@@ -55,27 +72,29 @@ export function Hero({ scenes }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
+  const slidesCount = HERO_SLIDES.length;
+  const heroScenes = scenes.slice(0, slidesCount);
+
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
   const [cycle, setCycle] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [inView, setInView] = useState(true);
-  const [seen, setSeen] = useState<boolean[]>(() => scenes.map((_, index) => index <= 1));
+  const [seen, setSeen] = useState<boolean[]>(() => heroScenes.map((_, index) => index <= 1));
   const [videoFailed, setVideoFailed] = useState<Record<number, boolean>>({});
 
-  const playing = !userPaused && inView && tabVisible && !reduced;
-  const scene = scenes[active];
+  const playing = inView && tabVisible && !reduced;
+  const currentSlide = HERO_SLIDES[active] ?? HERO_SLIDES[0];
 
   const goTo = (target: number) => {
-    const index = (target + scenes.length) % scenes.length;
-    const upcoming = (index + 1) % scenes.length;
-    setPrevious(active === index ? previous : active);
+    const index = (target + slidesCount) % slidesCount;
+    if (index === active) return;
+    const upcoming = (index + 1) % slidesCount;
+    setPrevious(active);
     setActive(index);
     setCycle((value) => value + 1);
     setSeen((state) => state.map((value, i) => value || i === index || i === upcoming));
   };
 
-  // La secuencia se detiene cuando el hero sale de la pantalla.
   useEffect(() => {
     const element = sectionRef.current;
     if (!element) return;
@@ -86,14 +105,11 @@ export function Hero({ scenes }: HeroProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Sincroniza los videos (cuando existen) con la escena activa y la pausa.
   useEffect(() => {
     videoRefs.current.forEach((video, index) => {
       if (!video) return;
       if (index === active && playing) {
-        video.play().catch(() => {
-          // El navegador bloqueó la reproducción: queda visible el póster.
-        });
+        video.play().catch(() => {});
       } else {
         video.pause();
       }
@@ -101,23 +117,89 @@ export function Hero({ scenes }: HeroProps) {
   }, [active, playing, cycle]);
 
   const videoFor = (index: number): string | null => {
-    const item = scenes[index];
-    if (reduced || videoFailed[index]) return null;
+    const item = heroScenes[index];
+    if (!item || reduced || videoFailed[index]) return null;
     return (isMobile && item.videoMobile) || item.video;
   };
 
-  const words = HEADLINE.split(" ");
+  const renderCaptions = (centered = false) => (
+    <div className="grid min-h-[76px] items-center py-1" aria-live="off">
+      {HERO_SLIDES.map((item, index) => {
+        const isActive = index === active;
+        const isPrev = index === previous;
+
+        const slideStyle: CSSProperties = isActive
+          ? {
+              opacity: 1,
+              transform: "translate3d(0px, 0px, 0px)",
+              filter: "blur(0px)",
+              transition:
+                "opacity 850ms cubic-bezier(0.4, 0, 0.2, 1) 120ms, transform 950ms cubic-bezier(0.4, 0, 0.2, 1) 120ms, filter 750ms ease-in-out 120ms",
+            }
+          : isPrev
+            ? {
+                opacity: 0,
+                transform: "translate3d(-16px, 0px, 0px)",
+                filter: "blur(4px)",
+                transition:
+                  "opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 700ms cubic-bezier(0.4, 0, 0.2, 1), filter 600ms ease-in-out",
+              }
+            : {
+                opacity: 0,
+                transform: "translate3d(20px, 0px, 0px)",
+                filter: "blur(5px)",
+                transition: "none",
+              };
+
+        const iconStyle: CSSProperties = isActive
+          ? {
+              transform: "translate3d(0px, 0px, 0px) scale(1)",
+              transition: "transform 850ms cubic-bezier(0.34, 1.4, 0.64, 1) 100ms",
+            }
+          : {
+              transform: "translate3d(0px, 6px, 0px) scale(0.84)",
+              transition: "transform 500ms ease-in-out",
+            };
+
+        return (
+          <div
+            key={item.png}
+            aria-hidden={!isActive}
+            style={slideStyle}
+            className={cn(
+              "col-start-1 row-start-1 flex w-full items-center gap-4 will-change-[transform,opacity,filter]",
+              centered && "justify-center",
+              isActive ? "z-10" : "pointer-events-none z-0",
+            )}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.icon}
+              alt=""
+              width={48}
+              height={48}
+              style={iconStyle}
+              className="size-11 shrink-0 object-contain brightness-125"
+            />
+            <p className="h-card max-w-lg text-[1.08rem] font-semibold leading-snug text-white sm:text-[1.22rem] xl:text-[1.32rem]">
+              {item.caption}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
 
   return (
     <section
       id="inicio"
       ref={sectionRef}
       aria-labelledby="hero-titulo"
-      className="grain relative isolate flex h-svh min-h-[640px] flex-col overflow-hidden bg-ink-950 text-paper"
+      className="relative isolate flex min-h-svh flex-col justify-between overflow-hidden bg-[#0a0f1a] text-white"
     >
-      {/* ---------- Secuencia de escenas ---------- */}
+      {/* ---------- Fondos de los tipos de negocio ---------- */}
       <div className="absolute inset-0">
-        {scenes.map((item, index) => {
+        {heroScenes.map((item, index) => {
           const isActive = index === active;
           const animated = isActive || index === previous;
           const video = isActive || index === previous ? videoFor(index) : null;
@@ -130,10 +212,11 @@ export function Hero({ scenes }: HeroProps) {
             <div
               key={item.id}
               aria-hidden={!isActive}
-              className={cn(
-                "absolute inset-0 transition-opacity duration-[1600ms] ease-soft",
-                isActive ? "opacity-100" : "opacity-0",
-              )}
+              style={{
+                opacity: isActive ? 1 : 0,
+                transition: "opacity 1400ms cubic-bezier(0.4, 0, 0.2, 1)",
+              }}
+              className="absolute inset-0"
             >
               {seen[index] ? (
                 <div
@@ -178,149 +261,167 @@ export function Hero({ scenes }: HeroProps) {
         })}
       </div>
 
-      {/* ---------- Capas de oscurecimiento para la legibilidad ---------- */}
+      {/* ---------- Velos oscuros para legibilidad y contraste ---------- */}
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(10,14,14,0.97)_0%,rgba(10,14,14,0.78)_30%,rgba(10,14,14,0.22)_62%,rgba(10,14,14,0.5)_100%)]"
+        className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(10,15,26,0.88)_0%,rgba(10,15,26,0.5)_38%,rgba(10,15,26,0.2)_72%,rgba(10,15,26,0.45)_100%)]"
       />
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(10,14,14,0.72)_0%,rgba(10,14,14,0.25)_52%,rgba(10,14,14,0)_100%)]"
+        className="absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(10,15,26,0.82)_0%,rgba(10,15,26,0.38)_52%,rgba(10,15,26,0.1)_100%)]"
       />
 
-      {/* ---------- Escena E: la app de un establecimiento de ejemplo ---------- */}
-      <AnimatePresence>
-        {scene.id === "apphouse-experiencia" && !videoFor(active) ? (
-          <motion.div
-            key="preview-phone"
-            inert
-            aria-hidden
-            className="pointer-events-none absolute bottom-[19%] right-[7%] z-[3] hidden xl:block"
-            initial={{ opacity: 0, y: 70, rotate: 7 }}
-            animate={{ opacity: 1, y: 0, rotate: 4 }}
-            exit={{ opacity: 0, y: 40 }}
-            transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <PhoneFrame label="App de un establecimiento de ejemplo" zoom={0.84}>
-              <CatalogScreen sector={restaurant} cart={PREVIEW_CART} onAdd={noop} onRemove={noop} />
-            </PhoneFrame>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* ---------- Contenido principal ---------- */}
+      <div className="container-x relative z-10 my-auto pt-22 pb-4 lg:pt-24">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+          {/* Columna izquierda */}
+          <div className="flex flex-col lg:col-span-5">
+            <div className="inline-flex self-start items-center gap-2.5 rounded-full border border-[#2dd4bf]/50 bg-[#0f172a]/70 px-4 py-1.5 text-xs font-semibold tracking-wider text-[#2dd4bf] backdrop-blur-md">
+              <span aria-hidden className="size-2 rounded-full bg-[#2dd4bf]" />
+              Abre las puertas de tu sucursal digital
+            </div>
 
-      {/* ---------- Mensaje ---------- */}
-      <div className="container-x relative z-10 flex min-h-0 flex-1 flex-col justify-end pb-7 pt-24 sm:pb-9">
-        <p className="eyebrow motion-ambient flex animate-fade-up items-center gap-3 text-[0.68rem] tracking-[0.12em] text-paper/90 sm:text-xs sm:tracking-[0.16em]">
-          <span aria-hidden className="h-px w-6 shrink-0 bg-aqua sm:w-8" />
-          Tu negocio. Tu marca. Tu propia app.
-        </p>
-        <h1
-          id="hero-titulo"
-          aria-label={HEADLINE}
-          className="h-display mt-5 max-w-[19ch] text-[clamp(3rem,min(7.3vw,12.4vh),6.75rem)]"
-        >
-          {words.map((word, index) => (
-            <span key={`${word}-${index}`} aria-hidden>
-              <span className="hero-word">
-                <span style={{ "--i": index } as CSSProperties}>{word}</span>
+            <h1
+              id="hero-titulo"
+              className="h-display mt-5 text-[clamp(2.35rem,4.4vw,4rem)] font-bold leading-[1.06] text-white"
+            >
+              <span className="font-normal">Tu negocio merece su</span>{" "}
+              <span className="bg-[linear-gradient(135deg,#60a5fa_0%,#2dd4bf_100%)] bg-clip-text text-transparent">
+                propio canal de pedidos.
               </span>
-              {index < words.length - 1 ? " " : null}
-            </span>
-          ))}
-        </h1>
-        <p className="lede motion-ambient mt-5 max-w-xl animate-fade-up text-paper/85 [animation-delay:780ms] sm:mt-6">
-          Una aplicación con tu marca, tus productos y un canal directo para recibir pedidos de tus
-          clientes.
-        </p>
-        <div className="motion-ambient mt-7 flex animate-fade-up flex-col gap-3 [animation-delay:920ms] sm:mt-8 sm:flex-row">
-          <Button href="#establecimientos" variant="light">
-            Explorar la experiencia
-          </Button>
-          <Button href="#planes" variant="outline-light" icon="none" className="px-6">
-            Conocer los planes
-          </Button>
+            </h1>
+
+            <p className="lede mt-4 max-w-xl text-white/85">
+              Una aplicación con tu marca, tus productos y un canal directo para recibir pedidos de
+              tus clientes, sin intermediarios.
+            </p>
+
+            {/* En escritorio (lg+), el icono + frase que cambia va aquí */}
+            <div className="mt-6 hidden lg:block">{renderCaptions(false)}</div>
+
+            {/* Botones de acción */}
+            <div className="mt-6 flex flex-wrap items-center gap-3.5 lg:mt-7">
+              <Button href="#establecimientos" variant="light" size="lg">
+                Explorar la experiencia
+              </Button>
+              <Button
+                href="#planes"
+                variant="outline-light"
+                size="lg"
+                icon="none"
+                className="border-white/35 bg-white/10 text-white backdrop-blur-md hover:border-[#2dd4bf] hover:bg-white/20 hover:text-white"
+              >
+                Ver planes y precios
+              </Button>
+            </div>
+          </div>
+
+          {/* Columna derecha: Carrusel superpuesto de PNGs con transición ease-in-out real */}
+          <div className="relative flex flex-col items-center justify-center lg:col-span-7">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(45,212,191,0.22),transparent)] blur-2xl"
+            />
+
+            {/* En versión vertical / móvil (< lg), el icono y texto que cambia va unido directamente arriba del PNG */}
+            <div className="mb-3 w-full max-w-md lg:hidden">{renderCaptions(true)}</div>
+
+            <div
+              aria-label="Vista previa del panel administrativo y de tu app personalizada"
+              className="relative z-10 h-[44vh] max-h-[490px] min-h-[300px] w-full sm:h-[48vh] lg:h-[66vh] lg:max-h-[660px]"
+            >
+              {HERO_SLIDES.map((item, index) => {
+                const pos =
+                  index === active
+                    ? "activa"
+                    : (index - active + slidesCount) % slidesCount === slidesCount - 1
+                      ? "previa"
+                      : "siguiente";
+
+                const pngSlideStyle: CSSProperties =
+                  pos === "activa"
+                    ? {
+                        opacity: 1,
+                        transform: "translate3d(0px, 0px, 0px) scale(1)",
+                        transition:
+                          "opacity 900ms cubic-bezier(0.4, 0, 0.2, 1), transform 1100ms cubic-bezier(0.4, 0, 0.2, 1)",
+                      }
+                    : pos === "previa"
+                      ? {
+                          opacity: 0,
+                          transform: "translate3d(-32px, 8px, 0px) scale(0.95)",
+                          transition:
+                            "opacity 750ms cubic-bezier(0.4, 0, 0.2, 1), transform 950ms cubic-bezier(0.4, 0, 0.2, 1)",
+                        }
+                      : {
+                          opacity: 0,
+                          transform: "translate3d(32px, 8px, 0px) scale(0.95)",
+                          transition:
+                            "opacity 750ms cubic-bezier(0.4, 0, 0.2, 1), transform 950ms cubic-bezier(0.4, 0, 0.2, 1)",
+                        };
+
+                return (
+                  <div
+                    key={item.png}
+                    aria-hidden={index !== active}
+                    style={pngSlideStyle}
+                    className={cn(
+                      "absolute inset-0 flex items-center justify-center will-change-[transform,opacity]",
+                      pos === "activa" ? "pointer-events-auto z-20" : "pointer-events-none z-10",
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.png}
+                      alt={item.caption}
+                      className="h-full w-auto max-w-full object-contain drop-shadow-[0_32px_60px_rgba(0,0,0,0.8)]"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ---------- Indicador de escenas, pausa y desplazamiento ---------- */}
-      <div className="container-x relative z-10 shrink-0 pb-[calc(2.75rem+env(safe-area-inset-bottom))]">
-        <div className="flex items-end gap-4 border-t border-white/15 pt-1 sm:gap-8">
-          <div className="min-w-0 flex-1">
-            <p className="tabular flex items-baseline gap-2 pt-3 text-[0.78rem] font-medium sm:hidden" aria-hidden>
-              <span className="text-paper/55">0{active + 1}</span>
-              {scene.label}
-            </p>
-            <ol className="flex max-w-3xl gap-2 sm:gap-5" aria-label="Escenas de la portada">
-              {scenes.map((item, index) => {
-                const isActive = index === active;
-                return (
-                  <li key={item.id} className="min-w-0 flex-1">
-                    <button
-                      type="button"
-                      onClick={() => goTo(index)}
-                      aria-current={isActive ? "true" : undefined}
-                      className="group block w-full py-3 text-left"
-                    >
-                      <span className="sr-only">
-                        Escena {index + 1} de {scenes.length}: {item.label}
-                      </span>
-                      <span className="relative block h-[3px] overflow-hidden rounded-full bg-white/22">
-                        {isActive ? (
-                          <span
-                            key={cycle}
-                            className="scene-progress absolute inset-0 rounded-full bg-paper"
-                            style={{
-                              animationDuration: `${item.durationMs}ms`,
-                              animationPlayState: playing ? "running" : "paused",
-                            }}
-                            onAnimationEnd={() => goTo(index + 1)}
-                          />
-                        ) : null}
-                      </span>
-                      <span aria-hidden className="mt-2.5 hidden items-baseline gap-2 text-[0.8rem] font-medium sm:flex">
-                        <span className="tabular text-paper/45">0{index + 1}</span>
-                        <span
-                          className={cn(
-                            "truncate transition-colors duration-300",
-                            isActive ? "text-paper" : "text-paper/55 group-hover:text-paper/85",
-                          )}
-                        >
-                          {item.label}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-4 pb-2 sm:pb-3">
-            {reduced ? (
-              <p className="max-w-28 text-right text-[0.7rem] leading-tight text-paper/60">
-                Secuencia en pausa: movimiento reducido
-              </p>
-            ) : (
+      {/* ---------- Indicador inferior estilo apphouse.tupide.mx ---------- */}
+      <div className="container-x relative z-10 shrink-0 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
+        <div
+          role="tablist"
+          aria-label="Diapositivas de la portada"
+          className="flex items-center justify-center gap-2.5"
+        >
+          {heroScenes.map((item, index) => {
+            const isActive = index === active;
+            return (
               <button
+                key={item.id}
                 type="button"
-                onClick={() => setUserPaused((value) => !value)}
-                aria-pressed={userPaused}
-                aria-label={userPaused ? "Reproducir la secuencia" : "Pausar la secuencia"}
-                className="grid size-11 place-items-center rounded-full border border-white/30 bg-white/5 backdrop-blur-sm transition-colors duration-300 hover:bg-white/15"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Diapositiva ${index + 1}: ${HERO_SLIDES[index].caption}`}
+                onClick={() => goTo(index)}
+                className={cn(
+                  "relative h-2.5 rounded-full transition-[width,background-color,transform] duration-500 ease-in-out hover:scale-115",
+                  isActive
+                    ? "w-9 overflow-hidden bg-[#2dd4bf]/25 shadow-[0_0_14px_rgba(45,212,191,0.4)]"
+                    : "w-2.5 bg-white/35 hover:bg-white/65",
+                )}
               >
-                {userPaused ? <Play size={16} className="ml-0.5" /> : <Pause size={16} />}
+                {isActive ? (
+                  <span
+                    key={cycle}
+                    className="scene-progress absolute inset-0 w-full rounded-full bg-[linear-gradient(90deg,#1995ad_0%,#2dd4bf_100%)] will-change-transform"
+                    style={{
+                      animationDuration: `${currentSlide.durationMs}ms`,
+                      animationPlayState: playing ? "running" : "paused",
+                    }}
+                    onAnimationEnd={() => goTo(index + 1)}
+                  />
+                ) : null}
               </button>
-            )}
-            <a
-              href="#establecimientos"
-              className="hidden items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper md:flex"
-            >
-              Desliza
-              <span aria-hidden className="relative block h-10 w-px overflow-hidden bg-white/25">
-                <span className="motion-ambient absolute inset-0 animate-scroll-hint bg-paper" />
-              </span>
-            </a>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

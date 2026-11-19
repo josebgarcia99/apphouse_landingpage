@@ -1,9 +1,13 @@
 /**
- * DATOS ILUSTRATIVOS DEL DASHBOARD
+ * DATOS ILUSTRATIVOS DEL DASHBOARD (SECCIÓN 3 DEL PDF: INFORMACIÓN QUE APORTA VALOR)
  * ------------------------------------------------------------------
- * Todas las cifras se generan aquí con una fórmula determinista a partir de
- * perfiles inventados por sucursal. No provienen de ninguna base de datos ni
- * representan resultados de clientes de Apphouse.
+ * Incluye los 6 rubros del documento:
+ * 1. Pedidos y sus estados (completados, rechazados o cancelados)
+ * 2. Productos más vendidos
+ * 3. Horas pico y días con más ventas
+ * 4. Mapa de calor de consumidores finales
+ * 5. Total de ventas y ticket promedio
+ * 6. Base de datos de consumidores finales
  */
 
 export type PeriodId = "7d" | "30d" | "90d";
@@ -32,7 +36,6 @@ export const TOP_PRODUCTS = [
   "Churros con chocolate",
 ];
 
-/** Zonas ficticias sobre un plano esquemático (coordenadas en % del mapa). */
 export const ZONES = [
   { id: "centro", name: "Centro", x: 47, y: 54 },
   { id: "jardines", name: "Jardines", x: 71, y: 33 },
@@ -86,7 +89,6 @@ const PROFILES: Record<Exclude<BranchId, "todas">, BranchProfile> = {
   },
 };
 
-/** Generador pseudoaleatorio con semilla: mismos filtros, mismas cifras. */
 function seeded(seed: number) {
   let state = seed >>> 0;
   return () => {
@@ -101,7 +103,6 @@ function seeded(seed: number) {
 const hash = (text: string) =>
   text.split("").reduce((value, char) => (Math.imul(value, 31) + char.charCodeAt(0)) >>> 0, 7);
 
-/** Reparte un total entero según pesos, sin perder unidades por redondeo. */
 function distribute(total: number, weights: number[], jitter: () => number): number[] {
   const adjusted = weights.map((weight) => weight * (0.94 + jitter() * 0.12));
   const sum = adjusted.reduce((a, b) => a + b, 0);
@@ -152,6 +153,14 @@ function computeBranch(branch: Exclude<BranchId, "todas">, period: PeriodId): Br
 const sumArrays = (arrays: number[][]) =>
   arrays[0].map((_, index) => arrays.reduce((sum, array) => sum + array[index], 0));
 
+export type ConsumerDatabaseStats = {
+  totalConsumers: number;
+  recurringConsumers: number;
+  newConsumers: number;
+  repeatShare: number;
+  avgOrdersPerConsumer: number;
+};
+
 export type AnalyticsData = {
   received: number;
   completed: number;
@@ -163,6 +172,7 @@ export type AnalyticsData = {
   weekdays: Array<{ label: string; value: number }>;
   products: Array<{ label: string; value: number }>;
   zones: Array<{ id: string; name: string; x: number; y: number; orders: number; share: number }>;
+  consumers: ConsumerDatabaseStats;
 };
 
 export function getAnalytics(period: PeriodId, branch: BranchId): AnalyticsData {
@@ -175,6 +185,13 @@ export function getAnalytics(period: PeriodId, branch: BranchId): AnalyticsData 
   const completed = total("completed");
   const sales = total("sales");
   const zones = sumArrays(results.map((result) => result.zones));
+
+  // Base de datos de consumidores finales (6.º indicador de la tabla del PDF)
+  const avgOrdersFactor = period === "7d" ? 1.35 : period === "30d" ? 2.15 : 3.4;
+  const totalConsumers = Math.max(1, Math.round(completed / avgOrdersFactor));
+  const repeatShare = period === "7d" ? 0.58 : period === "30d" ? 0.68 : 0.74;
+  const recurringConsumers = Math.round(totalConsumers * repeatShare);
+  const newConsumers = Math.max(0, totalConsumers - recurringConsumers);
 
   return {
     received,
@@ -199,5 +216,12 @@ export function getAnalytics(period: PeriodId, branch: BranchId): AnalyticsData 
       orders: zones[index],
       share: received === 0 ? 0 : zones[index] / received,
     })),
+    consumers: {
+      totalConsumers,
+      recurringConsumers,
+      newConsumers,
+      repeatShare,
+      avgOrdersPerConsumer: totalConsumers === 0 ? 0 : completed / totalConsumers,
+    },
   };
 }

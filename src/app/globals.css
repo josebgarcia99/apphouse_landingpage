@@ -1,40 +1,39 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Apphouse · sistema visual
-   Carbón + blanco cálido como base editorial. El aqua/azul proviene del
-   logotipo oficial (tecnología); la terracota aporta el lado humano.
+   Apphouse · Sistema Visual Oficial
 ------------------------------------------------------------------- */
 @theme {
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Poppins", var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Poppins", var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink-950: #0a0e0e;
-  --color-ink-900: #101413;
-  --color-ink-800: #151b1a;
-  --color-ink-700: #1c2423;
-  --color-ink-600: #263130;
-  --color-ink-500: #36423f;
-  --color-ink-400: #55625e;
+  --color-ink-950: #0f172a;
+  --color-ink-900: #1e293b;
+  --color-ink-800: #1e3a5f;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+  --color-ink-500: #475569;
+  --color-ink-400: #64748b;
 
-  --color-paper: #f7f5f0;
-  --color-paper-200: #efece4;
-  --color-paper-300: #e3dfd4;
-  --color-paper-400: #cfcabd;
+  --color-paper: #ffffff;
+  --color-paper-200: #f8fafc;
+  --color-paper-300: #e8edf2;
+  --color-paper-400: #cbd5e1;
 
-  --color-stone: #aeb5b0;
-  --color-sage: #6d8274;
-  --color-sage-700: #4c5f54;
+  --color-stone: #64748b;
+  --color-sage: #1995ad;
+  --color-sage-700: #1e56a0;
 
-  --color-terra: #ee8260;
-  --color-terra-600: #d4623e;
-  --color-terra-700: #a94a2b;
+  --color-terra: #1995ad;
+  --color-terra-600: #1e56a0;
+  --color-terra-700: #1e56a0;
 
-  --color-aqua: #43d7bd;
-  --color-aqua-300: #8ae8d8;
-  --color-teal: #36a0ad;
-  --color-teal-700: #1a6b75;
-  --color-azure: #4d6aeb;
+  --color-aqua: #2dd4bf;
+  --color-aqua-300: #5eead4;
+  --color-teal: #1995ad;
+  --color-teal-700: #1e56a0;
+  --color-azure: #1e56a0;
   --color-navy: #153c7a;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,26 +41,164 @@
 
   --animate-kenburns-a: kenburns-a 9s var(--ease-soft) both;
   --animate-kenburns-b: kenburns-b 9s var(--ease-soft) both;
-  --animate-rise: rise 1s var(--ease-expo) both;
-  --animate-fade-up: fade-up 0.9s var(--ease-expo) both;
+  --animate-rise: rise 0.75s var(--ease-expo) both;
+  --animate-fade-up: fade-up 0.65s var(--ease-expo) both;
   --animate-scroll-hint: scroll-hint 2.4s var(--ease-soft) infinite;
-  --animate-pulse-ring: pulse-ring 2.2s var(--ease-soft) infinite;
+  --animate-pulse-ring: pulse-ring 2s var(--ease-soft) infinite;
   --animate-route: route-dash 1.4s linear infinite;
 }
 
+/* ------------------------------------------------------------------
+   Ocultamos el canal blanco nativo del navegador para que las secciones
+   lleguen de borde a borde y usamos FloatingScrollbar sobre fondo 100%
+   transparente.
+------------------------------------------------------------------- */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ------------------------------------------------------------------
+   Transiciones exactas del carrusel Hero de apphouse.tupide.mx
+------------------------------------------------------------------- */
+.hero-destacado {
+  display: grid;
+  align-items: center;
+  min-height: 72px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+
+.hero-destacado-contenido {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.hero-destacado-contenido[data-estado="esperando"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-destacado-contenido[data-estado="saliendo"] {
+  pointer-events: none;
+  animation: 0.32s cubic-bezier(0.4, 0, 1, 1) forwards destacado-sale;
+}
+
+.hero-destacado-contenido[data-animar="true"][data-estado="activa"] .hero-destacado-icono {
+  animation: 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both icono-carrusel-entra;
+}
+
+.hero-destacado-contenido[data-animar="true"][data-estado="activa"] .hero-destacado-texto {
+  animation: 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both texto-carrusel-entra;
+}
+
+.hero-diapositiva {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-diapositiva[data-posicion="previa"] {
+  opacity: 0;
+  z-index: 1;
+  transform: translate(-34px, 8px) scale(0.94);
+}
+
+.hero-diapositiva[data-posicion="siguiente"] {
+  opacity: 0;
+  z-index: 1;
+  transform: translate(34px, 8px) scale(0.94);
+}
+
+.hero-diapositiva[data-posicion="activa"] {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+  transform: translate(0, 0) scale(1);
+}
+
+.hero-diapositiva[data-posicion="activa"] .hero-imagen-diapositiva {
+  animation: 5.5s ease-in-out infinite alternate hero-flotar;
+}
+
+@keyframes icono-carrusel-entra {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes texto-carrusel-entra {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dir-carrusel, 1) * 22px), 0, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes destacado-sale {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--dir-carrusel, 1) * -18px), 0, 0);
+    filter: blur(4px);
+  }
+}
+
+@keyframes hero-flotar {
+  0% {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
 /* --------------------------- Animaciones --------------------------- */
-/* Fuera de @theme para que siempre se incluyan en el CSS final. */
 @keyframes kenburns-a {
   from {
     transform: scale(1.04) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
   }
 }
 @keyframes kenburns-b {
   from {
-    transform: scale(1.14) translate3d(1.5%, -1%, 0);
+    transform: scale(1.12) translate3d(1.5%, -1%, 0);
   }
   to {
     transform: scale(1.04) translate3d(0, 0, 0);
@@ -69,7 +206,7 @@
 }
 @keyframes rise {
   from {
-    transform: translate3d(0, 110%, 0);
+    transform: translate3d(0, 100%, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -78,7 +215,7 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -87,10 +224,10 @@
 }
 @keyframes scene-progress {
   from {
-    transform: scaleX(0);
+    transform: translate3d(-82%, 0, 0);
   }
   to {
-    transform: scaleX(1);
+    transform: translate3d(0%, 0, 0);
   }
 }
 @keyframes scroll-hint {
@@ -104,17 +241,27 @@
 }
 @keyframes pulse-ring {
   0% {
-    transform: scale(0.6);
-    opacity: 0.7;
+    transform: scale(0.75);
+    opacity: 0.85;
   }
   100% {
-    transform: scale(2.4);
+    transform: scale(2.5);
     opacity: 0;
   }
 }
 @keyframes route-dash {
   to {
     stroke-dashoffset: -16;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  32%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
   }
 }
 
@@ -128,8 +275,8 @@
   }
 
   body {
-    background: var(--color-ink-950);
-    color: var(--color-paper);
+    background: #ffffff;
+    color: var(--color-ink-950);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -138,14 +285,14 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-aqua) 70%, transparent);
+    background: color-mix(in srgb, var(--color-aqua) 45%, transparent);
     color: var(--color-ink-950);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-aqua);
+    outline: 2px solid var(--color-teal);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
   button,
@@ -162,7 +309,6 @@
     color: inherit;
   }
 
-  /* Quita las flechas del input numérico de la calculadora. */
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -178,7 +324,7 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 84rem;
+    max-width: 80rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -193,62 +339,137 @@
     }
   }
 
-  /* Titulares editoriales: compactos, apretados y con peso. */
+  .brand-gradient-bg {
+    background-color: #2dd4bf;
+    background-image: linear-gradient(135deg, #1e56a0 0%, #1995ad 52%, #2dd4bf 99%);
+    background-origin: border-box;
+    background-clip: padding-box;
+    background-repeat: no-repeat;
+  }
+
+  .brand-gradient-text {
+    background: linear-gradient(135deg, #1e56a0 0%, #1995ad 50%, #2dd4bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-section-plain {
+    background-color: #ffffff;
+  }
+
+  .bg-section-obtienes {
+    background-color: #e8edf2;
+    background-image: url("/media/backgrounds/vertical_prueba_02.jpg");
+    background-size: cover;
+    background-position: left top;
+    background-repeat: no-repeat;
+  }
+
+  .bg-section-planes {
+    background-color: #e8edf2;
+    background-image: url("/media/backgrounds/back_obtienes.png");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+  }
+
+  .bg-section-activacion {
+    background-color: #e8edf2;
+    background-image: url("/media/backgrounds/back_activacion.png");
+    background-size: cover;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+  }
+
+  .bg-section-preguntas {
+    background-color: #e8edf2;
+    background-image: url("/media/backgrounds/back_preguntas.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .shimmer-surface {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.45) 48%,
+      rgba(255, 255, 255, 0.65) 52%,
+      transparent 80%
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    animation: shimmer-sweep 3.6s ease-in-out infinite;
+  }
+
+  .shimmer-subtle {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-subtle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(25, 149, 173, 0.11) 50%,
+      transparent 72%
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    animation: shimmer-sweep 6.4s ease-in-out infinite;
+    animation-delay: var(--shimmer-delay, 0s);
+  }
+
   .h-display {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-stretch: 88%;
-    letter-spacing: -0.024em;
-    line-height: 0.96;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   .h-section {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-stretch: 90%;
+    font-weight: 700;
     letter-spacing: -0.022em;
-    line-height: 1;
-    font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+    line-height: 1.12;
+    font-size: clamp(1.85rem, 3.6vw, 3rem);
     text-wrap: balance;
   }
 
   .h-card {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-stretch: 92%;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
 
   .eyebrow {
-    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .lede {
-    font-size: clamp(1.02rem, 1.25vw, 1.2rem);
-    line-height: 1.55;
+    font-size: clamp(1rem, 1.18vw, 1.125rem);
+    line-height: 1.65;
     text-wrap: pretty;
   }
 
   .tabular {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Grano de película: estático, una sola textura repetida. */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.11;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 220px 220px;
   }
 
   .no-scrollbar {
@@ -265,8 +486,8 @@
     top: 1rem;
     z-index: 100;
     transform: translateY(-200%);
-    background: var(--color-paper);
-    color: var(--color-ink-950);
+    background: var(--color-ink-950);
+    color: #ffffff;
     padding: 0.75rem 1rem;
     border-radius: 999px;
     font-weight: 600;
@@ -277,7 +498,6 @@
     transform: translateY(0);
   }
 
-  /* Palabras del titular del hero: entran por CSS para no depender de la hidratación. */
   .hero-word {
     display: inline-block;
     overflow: hidden;
@@ -287,18 +507,15 @@
   }
   .hero-word > span {
     display: inline-block;
-    animation: rise 1.05s var(--ease-expo) both;
-    animation-delay: calc(var(--i, 0) * 55ms + 180ms);
+    animation: rise 0.75s var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 35ms + 80ms);
     will-change: transform;
   }
 
-  /* La duración real de cada escena se define en línea desde src/config/media.ts. */
   .scene-progress {
-    transform-origin: left center;
-    animation: scene-progress 5.4s linear forwards;
+    animation: scene-progress 6s linear forwards;
   }
 
-  /* <dialog> a pantalla completa (menú móvil y demostración). */
   .dialog-full {
     position: fixed;
     inset: 0;
@@ -313,7 +530,7 @@
   }
   .dialog-full::backdrop,
   .dialog-card::backdrop {
-    background: rgb(10 14 14 / 0.72);
+    background: rgb(15 23 42 / 0.65);
     backdrop-filter: blur(6px);
   }
   .dialog-card {
@@ -326,14 +543,11 @@
   }
   dialog[open].dialog-full,
   dialog[open].dialog-card {
-    animation: fade-up 0.45s var(--ease-expo) both;
+    animation: fade-up 0.35s var(--ease-expo) both;
   }
 }
 
 /* ----------------------- Movimiento reducido ----------------------- */
-/* Se aplica con la preferencia del sistema o con el interruptor del sitio
-   (html[data-motion="reduced"]). Las animaciones ambientales se detienen;
-   toda la interfaz sigue funcionando. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -341,6 +555,9 @@
   .motion-ambient,
   .scene-progress,
   .hero-word > span,
+  .shimmer-surface::after,
+  .shimmer-subtle::after,
+  .hero-diapositiva[data-posicion="activa"] .hero-imagen-diapositiva,
   dialog[open].dialog-full,
   dialog[open].dialog-card {
     animation: none !important;
@@ -355,6 +572,9 @@ html[data-motion="reduced"] {
 html[data-motion="reduced"] .motion-ambient,
 html[data-motion="reduced"] .scene-progress,
 html[data-motion="reduced"] .hero-word > span,
+html[data-motion="reduced"] .shimmer-surface::after,
+html[data-motion="reduced"] .shimmer-subtle::after,
+html[data-motion="reduced"] .hero-diapositiva[data-posicion="activa"] .hero-imagen-diapositiva,
 html[data-motion="reduced"] dialog[open].dialog-full,
 html[data-motion="reduced"] dialog[open].dialog-card {
   animation: none !important;

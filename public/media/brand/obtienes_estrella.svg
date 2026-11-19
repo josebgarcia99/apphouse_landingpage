@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+  <defs>
+    <linearGradient id="ahBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e56a0"/>
+      <stop offset="52%" stop-color="#1995ad"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="52" height="52" rx="14.44" ry="14.44" fill="url(#ahBrandGrad)"/>
+  <path
+    d="M26 9.6 L30.35 20.81 L42.36 21.48 L33.04 29.09 L36.11 40.72 L26 34.2 L15.89 40.72 L18.96 29.09 L9.64 21.48 L21.65 20.81 Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

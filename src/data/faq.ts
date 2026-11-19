@@ -1,9 +1,5 @@
 /**
  * PREGUNTAS FRECUENTES
- * ------------------------------------------------------------------
- * Respuestas redactadas únicamente con características visibles en la página
- * pública de Apphouse (consultada el 15 de noviembre de 2026). No se agregan
- * condiciones contractuales. Revisar con el equipo comercial antes de publicar.
  */
 
 export type FaqItem = { id: string; question: string; answer: string[] };
@@ -11,78 +7,62 @@ export type FaqItem = { id: string; question: string; answer: string[] };
 export const faq: FaqItem[] = [
   {
     id: "incluye",
-    question: "¿Qué incluye Apphouse?",
+    question: "¿Qué es Apphouse y qué incluye para mi establecimiento?",
     answer: [
-      "Apphouse es un servicio tecnológico por licenciamiento mensual que le da a tu negocio su propia app de pedidos, con tu logotipo, tus colores y tus productos.",
-      "Incluye cuatro herramientas conectadas: la aplicación para tus clientes, el panel administrativo web, la aplicación de gestión para tu establecimiento y la aplicación para repartidores. También incluye reportes y estadísticas según el rol de cada usuario, y soporte tecnológico.",
-    ],
-  },
-  {
-    id: "descarga",
-    question: "¿Mis clientes deben descargar una aplicación?",
-    answer: [
-      "Sí. Tu app se publica en App Store y Google Play con el nombre y la imagen de tu negocio. Tus clientes la descargan, eligen sus productos y hacen su pedido desde ahí.",
-      "Para que la encuentren, puedes compartir el enlace de descarga en tus redes sociales, por WhatsApp o en tu local.",
+      "Apphouse es un servicio tecnológico por licenciamiento de pago mensual que incluye cuatro herramientas conectadas: una aplicación para consumidores finales con la marca de tu establecimiento, una aplicación para repartidores, un panel web y una aplicación de gestión para el establecimiento.",
+      "También incluye acceso a estadísticas y datos de la operación según el rol de cada colaborador, así como orientación y soporte tecnológico.",
     ],
   },
   {
     id: "identidad",
-    question: "¿Mi app tendrá el nombre y los colores de mi establecimiento?",
+    question: "¿Mi aplicación tendrá el nombre y los colores de mi establecimiento?",
     answer: [
-      "Sí. La aplicación para tus clientes lleva tu nombre comercial, tu logotipo y tus colores. Durante la activación configuras tu identidad visual, tu catálogo y los elementos disponibles.",
+      "Sí. La aplicación para consumidores finales lleva el logotipo, nombre comercial y colores de tu establecimiento, funcionando como el canal propio y exclusivo de tu marca.",
     ],
   },
   {
     id: "entregas",
-    question: "¿Quién realiza las entregas?",
+    question: "¿Quién realiza las entregas y cómo se comunican con el cliente?",
     answer: [
-      "Tu establecimiento organiza sus propias entregas. Apphouse proporciona la tecnología —incluida la aplicación para tus repartidores, con seguimiento de pedidos y comunicación con el cliente—, pero no suministra repartidores ni realiza el reparto físico.",
+      "Tu establecimiento contrata Apphouse y organiza sus propias entregas. Apphouse proporciona la tecnología, pero no suministra repartidores ni realiza el reparto físico.",
+      "Durante el envío, tanto la aplicación para consumidores finales como la aplicación para repartidores permiten dar seguimiento al pedido en tiempo real y mantener comunicación directa entre el repartidor y el cliente.",
     ],
   },
   {
     id: "comisiones",
     question: "¿Apphouse cobra comisiones por venta?",
     answer: [
-      "Conviene distinguir tres conceptos. Comisión de intermediación: los pedidos hechos directamente en la app de tu establecimiento no pasan por plataformas de reparto de terceros ni generan sus comisiones.",
-      "Mensualidad: pagas el licenciamiento mensual de tu plan, que incluye una cantidad de pedidos al mes.",
-      "Pedidos adicionales: si superas los pedidos incluidos, se suma una tarifa fija por cada pedido adicional, según tu plan. Es decir, el servicio sí tiene costos; lo que no hay es comisión de intermediación de plataformas externas.",
+      "No hay comisiones de intermediación por venta. Los pedidos realizados directamente en la aplicación de tu establecimiento no pasan por plataformas de reparto de terceros ni generan sus comisiones.",
+      "Tu establecimiento únicamente paga el licenciamiento mensual del paquete elegido y, en caso de rebasar los envíos incluidos en el mes, la tarifa fija por envío adicional correspondiente a tu paquete.",
     ],
   },
   {
     id: "excedente",
-    question: "¿Qué sucede cuando supero los pedidos incluidos?",
+    question: "¿Qué sucede cuando supero los envíos incluidos y cuál es el tope mensual?",
     answer: [
-      "Se suma una tarifa fija por cada pedido adicional: $7.50 en el plan Micro, $2.50 en PYME y $2.00 en Multisucursal, con IVA incluido.",
-      "En el plan Micro, la página pública indica que si superas los 200 pedidos desde el primer mes, se te avisará para cambiarte a PYME, siempre que lo autorice el representante legal o quien contrató el servicio.",
+      "Si superas los envíos incluidos al mes (100 en Micro, 350 en Pyme o 1,100 en Multi), se suma una tarifa fija con IVA incluido por cada envío adicional: $7.50 MXN en Micro, $2.50 MXN en Pyme y $2.00 MXN en Multi.",
+      "El paquete Micro tiene un tope de 200 envíos al mes (si tu operación supera ese volumen, puedes escalar al paquete Pyme). Los paquetes Pyme y Multi no tienen tope de envíos al mes.",
     ],
   },
   {
     id: "tiempo",
     question: "¿Cuánto tiempo tarda en estar lista mi aplicación?",
     answer: [
-      "Después de validar tu contratación comienza la configuración de tu app con tu marca. Puede estar lista en hasta 30 días, ya que la publicación depende del proceso de revisión de App Store y Google Play.",
+      "Después de contratar tu plan y configurar la identidad visual y catálogo de tu negocio, la publicación puede tomar hasta 30 días, sujeto a los tiempos de revisión de App Store y Google Play.",
     ],
   },
   {
     id: "sucursales",
-    question: "¿Puedo tener varias sucursales?",
+    question: "¿Puedo administrar varias sucursales y controlar qué ve mi equipo?",
     answer: [
-      "Sí. El plan Multisucursal está pensado para negocios con dos o más sucursales e incluye reportes por sucursal. Los planes Micro y PYME contemplan una sucursal.",
-    ],
-  },
-  {
-    id: "soporte",
-    question: "¿Incluye soporte tecnológico?",
-    answer: [
-      "Sí. Al recibir tus accesos se te comparte un tutorial y un manual de uso del panel administrativo. Además cuentas con soporte tecnológico para resolver dudas relacionadas con el funcionamiento de Apphouse.",
+      "Sí. Cada colaborador o tomador de decisiones accede únicamente a las funciones e información que corresponden a su rol (por ejemplo, Propietario, Gerente o Mostrador). Además, el paquete Multi permite administrar dos o más sucursales y consultar reportes por sucursal.",
     ],
   },
   {
     id: "demo",
-    question: "¿Cómo puedo solicitar una demostración?",
+    question: "¿Cómo puedo probar cómo funciona Apphouse?",
     answer: [
-      "En esta página puedes abrir una demostración local con datos ficticios, sin dejar ningún dato personal: usa el botón «Probar demostración».",
-      "Para solicitar el acceso a la demo oficial de la app y del panel administrativo, visita la página oficial de Apphouse, donde se indica cómo recibirlo por correo.",
+      "En esta misma página puedes interactuar en vivo con los selectores de giros, el simulador sincronizado de las cuatro herramientas y el tablero de estadísticas, o hacer clic en «Probar demostración» en la barra superior para recorrer un pedido completo paso a paso.",
     ],
   },
 ];
