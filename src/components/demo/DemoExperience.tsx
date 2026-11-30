@@ -77,13 +77,10 @@ function DemoInner({ onClose }: { onClose: () => void }) {
     if (order.status === "nuevo") {
       step = 2;
       instruction = "El pedido llegó al panel de gestión. Acéptalo (o recházalo) desde el panel.";
-    } else if (order.status === "aceptado" || order.status === "preparando") {
+    } else if (order.status === "preparando") {
       step = 3;
-      instruction = "Avanza el pedido desde el panel: inicia la preparación y márcalo como listo.";
-    } else if (order.status === "listo") {
-      step = 3;
-      instruction = "El pedido está listo. Envíalo desde el panel o recógelo en la app de repartidores.";
-    } else if (order.status === "en_camino") {
+      instruction = "El pedido está en preparación. Recógelo desde la app de repartidores para salir a entregar.";
+    } else if (order.status === "en_camino" || order.status === "llegando") {
       step = 4;
       instruction = "El pedido va en camino. Observa el seguimiento en la app del cliente y confirma la entrega.";
     } else if (order.status === "entregado") {
@@ -181,7 +178,10 @@ function DemoInner({ onClose }: { onClose: () => void }) {
     repartidor: {
       label: "App de repartidores",
       hint: "Recoge y entrega el pedido",
-      alert: order?.status === "listo",
+      alert:
+        order?.status === "preparando" ||
+        order?.status === "en_camino" ||
+        order?.status === "llegando",
       node: (
         <PhoneFrame label="App de repartidores (demostración)" zoom={zoom}>
           <CourierScreen order={order} onAdvance={sim.advance} />

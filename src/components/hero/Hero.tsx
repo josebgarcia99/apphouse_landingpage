@@ -311,7 +311,7 @@ export function Hero({ scenes }: HeroProps) {
                 icon="none"
                 className="border-white/35 bg-white/10 text-white backdrop-blur-md hover:border-[#2dd4bf] hover:bg-white/20 hover:text-white"
               >
-                Ver planes y precios
+                Ver paquete y precio
               </Button>
             </div>
           </div>

@@ -1,18 +1,18 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useMotionPref } from "@/components/providers/MotionProvider";
 import { ApphouseLogo } from "@/components/ui/ApphouseLogo";
 import { PRICING_REFERENCE_DATE } from "@/data/plans";
 import { footerLinks, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Pie de página limpio sobre fondo blanco plano, siguiendo la maqueta oficial. */
+/** Pie de página limpio sobre fondo gris hielo. */
 export function Footer() {
   const { userReduced, setUserReduced } = useMotionPref();
 
   return (
-    <footer className="bg-section-plain border-t border-slate-200 text-[#0f172a]">
+    <footer className="border-t border-slate-200/90 bg-[#eef2f6] text-[#0f172a]">
       <div className="container-x pb-10 pt-14 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -21,17 +21,16 @@ export function Footer() {
               Tu negocio merece su propia app de pedidos.
             </p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#475569]">
-              Servicio tecnológico por licenciamiento mensual con la marca de tu establecimiento.
+              El ecosistema completo con la marca de tu establecimiento y sin comisiones de intermediación.
             </p>
-            <a
-              href={site.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 text-sm font-semibold text-[#1e56a0] transition-colors hover:border-[#1995ad] hover:bg-[#f0fdfa]"
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("apphouse:open-checkout"))}
+              className="mt-5 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-[#1e56a0] shadow-2xs transition-colors hover:border-[#1995ad] hover:bg-[#f0fdfa]"
             >
-              Página oficial de Apphouse
-              <ArrowUpRight size={15} />
-            </a>
+              Contratar en línea
+              <ArrowRight size={15} />
+            </button>
           </div>
 
           <nav aria-label="Secciones de la página (pie)" className="lg:col-span-4">
@@ -57,7 +56,7 @@ export function Footer() {
                 Incluye app para consumidores finales (con tu marca), app para repartidores, panel web y app de gestión.
               </li>
               <li>
-                Paquetes Micro ($4,000), Pyme ($7,650) y Multi ($13,500 MXN/mes, IVA incluido · referencia al {PRICING_REFERENCE_DATE}).
+                Un solo paquete para cada establecimiento: anualidad ($2,500), mensualidad ($400) y $2 por pedido, más I.V.A. (referencia al {PRICING_REFERENCE_DATE}).
               </li>
               <li>
                 El establecimiento organiza sus entregas; Apphouse proporciona la tecnología y no suministra repartidores ni realiza el reparto físico.

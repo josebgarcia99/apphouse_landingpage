@@ -8,10 +8,9 @@ import { restaurant } from "./sectors";
 
 export type OrderStatus =
   | "nuevo"
-  | "aceptado"
   | "preparando"
-  | "listo"
   | "en_camino"
+  | "llegando"
   | "entregado"
   | "rechazado";
 
@@ -28,18 +27,17 @@ export type Order = {
   courier: string;
 };
 
-/** Recorrido normal de un pedido. "rechazado" es una salida alterna desde "nuevo". */
+/** Recorrido de 5 etapas de un pedido. "rechazado" es una salida alterna desde "nuevo". */
 export const STATUS_FLOW: OrderStatus[] = [
   "nuevo",
-  "aceptado",
   "preparando",
-  "listo",
   "en_camino",
+  "llegando",
   "entregado",
 ];
 
 type StatusMeta = {
-  /** Nombre del estado en las herramientas del establecimiento. */
+  /** Nombre del estado en la barra de etapas y herramientas. */
   label: string;
   /** Cómo lo lee el cliente en su app. */
   customer: string;
@@ -52,41 +50,34 @@ type StatusMeta = {
 
 export const STATUS_META: Record<OrderStatus, StatusMeta> = {
   nuevo: {
-    label: "Nuevo",
-    customer: "Pedido enviado",
-    action: "Aceptar pedido",
+    label: "Recibido",
+    customer: "Pedido recibido",
+    action: "Aceptar y preparar",
     actor: "establecimiento",
     tone: "new",
   },
-  aceptado: {
-    label: "Aceptado",
-    customer: "Pedido confirmado",
-    action: "Iniciar preparación",
-    actor: "establecimiento",
-    tone: "active",
-  },
   preparando: {
-    label: "En preparación",
-    customer: "Preparando tu pedido",
-    action: "Marcar como listo",
-    actor: "establecimiento",
-    tone: "active",
-  },
-  listo: {
-    label: "Listo para entrega",
-    customer: "Listo para salir",
+    label: "Preparando",
+    customer: "Estamos preparando tu pedido",
     action: "Enviar con repartidor",
-    actor: "repartidor",
+    actor: "establecimiento",
     tone: "active",
   },
   en_camino: {
     label: "En camino",
-    customer: "Tu pedido va en camino",
-    action: "Marcar como entregado",
+    customer: "Llega en ~1 min",
+    action: "Marcar llegada",
     actor: "repartidor",
     tone: "active",
   },
-  entregado: { label: "Entregado", customer: "Pedido entregado", tone: "done" },
+  llegando: {
+    label: "Llegando",
+    customer: "Tu repartidor llegó",
+    action: "Ingresar código y entregar",
+    actor: "repartidor",
+    tone: "active",
+  },
+  entregado: { label: "Entregado", customer: "¡Tu pedido llegó!", tone: "done" },
   rechazado: { label: "Rechazado", customer: "Pedido no aceptado", tone: "bad" },
 };
 
@@ -103,11 +94,11 @@ export function statusProgress(status: OrderStatus): number {
 }
 
 export const DEMO_CUSTOMER = {
-  name: "Mariana R.",
-  address: "Av. Ejemplo 245, Col. Centro",
+  name: "Jorge Vázquez",
+  address: "Casa · Calle de los Olivos 214, Col. Jardines del Valle",
 };
 
-export const DEMO_COURIER = "Luis M.";
+export const DEMO_COURIER = "Sebastián Hernández";
 
 const pick = (id: string, qty: number): OrderItem => {
   const product = restaurant.products.find((item) => item.id === id);
@@ -118,15 +109,15 @@ const pick = (id: string, qty: number): OrderItem => {
 export const orderTotal = (items: OrderItem[]): number =>
   items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-const seedItems: OrderItem[] = [pick("r-tacos", 2), pick("r-guacamole", 1), pick("r-limonada", 2)];
+const seedItems: OrderItem[] = [pick("r-hamburguesa", 1), pick("r-pay-queso", 1)];
 
 /** Pedido protagonista: el mismo aparece en las cuatro herramientas. */
 export const seedOrder: Order = {
-  id: "A-1042",
+  id: "261127-0001",
   items: seedItems,
-  total: orderTotal(seedItems),
+  total: orderTotal(seedItems) + 25,
   status: "nuevo",
-  placedAt: "13:42",
+  placedAt: "8:10 a.m.",
   customer: DEMO_CUSTOMER,
   courier: DEMO_COURIER,
 };

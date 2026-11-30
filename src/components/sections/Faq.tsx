@@ -23,7 +23,7 @@ export function Faq() {
     <section
       id="preguntas"
       aria-labelledby="preguntas-titulo"
-      className="bg-section-preguntas relative border-b border-slate-200/80 text-[#0f172a]"
+      className="bg-section-plain relative border-b border-slate-200/80 text-[#0f172a]"
     >
       <div className="container-x py-20 sm:py-24 lg:py-28">
         <div className="flex flex-col items-center text-center">
@@ -33,7 +33,7 @@ export function Faq() {
             align="center"
             eyebrow="Resolvemos tus dudas antes de contratar"
             title="Preguntas frecuentes"
-            subtitle="Haz clic en cada pregunta para conocer los detalles sobre tu marca, las cuatro herramientas, los paquetes y la operación."
+            subtitle="Haz clic en cada pregunta para conocer los detalles sobre tu marca, las herramientas, el paquete y la operación."
           />
           <div className="mt-4">
             <DemoBadge tone="light">Interactivo · Haz clic en «+» para desplegar cada respuesta</DemoBadge>

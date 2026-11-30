@@ -9,8 +9,8 @@ export const faq: FaqItem[] = [
     id: "incluye",
     question: "¿Qué es Apphouse y qué incluye para mi establecimiento?",
     answer: [
-      "Apphouse es un servicio tecnológico por licenciamiento de pago mensual que incluye cuatro herramientas conectadas: una aplicación para consumidores finales con la marca de tu establecimiento, una aplicación para repartidores, un panel web y una aplicación de gestión para el establecimiento.",
-      "También incluye acceso a estadísticas y datos de la operación según el rol de cada colaborador, así como orientación y soporte tecnológico.",
+      "Apphouse es un servicio tecnológico bajo un solo paquete que incluye el ecosistema completo: una aplicación para clientes con la marca de tu establecimiento, panel web y aplicación móvil de gestión (Android e iOS), y una aplicación para repartidores.",
+      "También incluye estadísticas e indicadores de la operación según el rol de cada colaborador, así como orientación y soporte tecnológico.",
     ],
   },
   {
@@ -30,39 +30,38 @@ export const faq: FaqItem[] = [
   },
   {
     id: "comisiones",
-    question: "¿Apphouse cobra comisiones por venta?",
+    question: "¿Cuánto cuesta Apphouse y hay comisiones por venta?",
     answer: [
-      "No hay comisiones de intermediación por venta. Los pedidos realizados directamente en la aplicación de tu establecimiento no pasan por plataformas de reparto de terceros ni generan sus comisiones.",
-      "Tu establecimiento únicamente paga el licenciamiento mensual del paquete elegido y, en caso de rebasar los envíos incluidos en el mes, la tarifa fija por envío adicional correspondiente a tu paquete.",
+      "No hay comisiones de intermediación por venta. El servicio funciona como un solo paquete con tres conceptos: anualidad de $2,500 + I.V.A., mensualidad de $400 + I.V.A. y $2 + I.V.A. por cada pedido.",
+      "Si el cliente paga dentro de la aplicación con tarjeta de débito o crédito, aplica una comisión de 6% sobre lo cobrado (I.V.A. incluido) por administración de fondos. El dominio web tiene un precio sujeto a disponibilidad.",
     ],
   },
   {
-    id: "excedente",
-    question: "¿Qué sucede cuando supero los envíos incluidos y cuál es el tope mensual?",
+    id: "volumen",
+    question: "¿Existe un límite o tope mensual de pedidos?",
     answer: [
-      "Si superas los envíos incluidos al mes (100 en Micro, 350 en Pyme o 1,100 en Multi), se suma una tarifa fija con IVA incluido por cada envío adicional: $7.50 MXN en Micro, $2.50 MXN en Pyme y $2.00 MXN en Multi.",
-      "El paquete Micro tiene un tope de 200 envíos al mes (si tu operación supera ese volumen, puedes escalar al paquete Pyme). Los paquetes Pyme y Multi no tienen tope de envíos al mes.",
+      "No existen paquetes divididos ni topes mensuales de pedidos. Es el mismo precio base para cada establecimiento y lo único que varía mes a mes es tu volumen de pedidos ($2 + I.V.A. por pedido).",
     ],
   },
   {
     id: "tiempo",
     question: "¿Cuánto tiempo tarda en estar lista mi aplicación?",
     answer: [
-      "Después de contratar tu plan y configurar la identidad visual y catálogo de tu negocio, la publicación puede tomar hasta 30 días, sujeto a los tiempos de revisión de App Store y Google Play.",
+      "Después de contratar el servicio y configurar la identidad visual y el catálogo de tu negocio, la publicación puede tomar hasta 30 días, sujeto a los tiempos de revisión de App Store y Google Play.",
     ],
   },
   {
     id: "sucursales",
-    question: "¿Puedo administrar varias sucursales y controlar qué ve mi equipo?",
+    question: "¿Puedo controlar a qué funciones e información accede mi equipo?",
     answer: [
-      "Sí. Cada colaborador o tomador de decisiones accede únicamente a las funciones e información que corresponden a su rol (por ejemplo, Propietario, Gerente o Mostrador). Además, el paquete Multi permite administrar dos o más sucursales y consultar reportes por sucursal.",
+      "Sí. Cada colaborador o tomador de decisiones accede únicamente a las funciones e información que corresponden a su rol definido (por ejemplo, Propietario, Gerente o Mostrador), manteniendo el control ordenado del establecimiento.",
     ],
   },
   {
     id: "demo",
     question: "¿Cómo puedo probar cómo funciona Apphouse?",
     answer: [
-      "En esta misma página puedes interactuar en vivo con los selectores de giros, el simulador sincronizado de las cuatro herramientas y el tablero de estadísticas, o hacer clic en «Probar demostración» en la barra superior para recorrer un pedido completo paso a paso.",
+      "En esta misma página puedes interactuar en vivo con los selectores de giros y el simulador conectado de las herramientas en «¿Cómo funciona?», o hacer clic en «Probar la demo» en la barra superior.",
     ],
   },
 ];

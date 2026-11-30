@@ -529,7 +529,8 @@ body::-webkit-scrollbar {
     background: transparent;
   }
   .dialog-full::backdrop,
-  .dialog-card::backdrop {
+  .dialog-card::backdrop,
+  .dialog-checkout::backdrop {
     background: rgb(15 23 42 / 0.65);
     backdrop-filter: blur(6px);
   }
@@ -541,8 +542,18 @@ body::-webkit-scrollbar {
     max-width: min(34rem, calc(100vw - 2rem));
     width: 100%;
   }
+  .dialog-checkout {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(64rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    width: 100%;
+  }
   dialog[open].dialog-full,
-  dialog[open].dialog-card {
+  dialog[open].dialog-card,
+  dialog[open].dialog-checkout {
     animation: fade-up 0.35s var(--ease-expo) both;
   }
 }
@@ -559,7 +570,8 @@ body::-webkit-scrollbar {
   .shimmer-subtle::after,
   .hero-diapositiva[data-posicion="activa"] .hero-imagen-diapositiva,
   dialog[open].dialog-full,
-  dialog[open].dialog-card {
+  dialog[open].dialog-card,
+  dialog[open].dialog-checkout {
     animation: none !important;
   }
   .scene-progress {
@@ -576,7 +588,8 @@ html[data-motion="reduced"] .shimmer-surface::after,
 html[data-motion="reduced"] .shimmer-subtle::after,
 html[data-motion="reduced"] .hero-diapositiva[data-posicion="activa"] .hero-imagen-diapositiva,
 html[data-motion="reduced"] dialog[open].dialog-full,
-html[data-motion="reduced"] dialog[open].dialog-card {
+html[data-motion="reduced"] dialog[open].dialog-card,
+html[data-motion="reduced"] dialog[open].dialog-checkout {
   animation: none !important;
 }
 html[data-motion="reduced"] .scene-progress {

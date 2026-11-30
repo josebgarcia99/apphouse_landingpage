@@ -2,7 +2,6 @@ import { Hero } from "@/components/hero/Hero";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Activation } from "@/components/sections/Activation";
-import { Analytics } from "@/components/sections/Analytics";
 import { Benefits } from "@/components/sections/Benefits";
 import { Faq } from "@/components/sections/Faq";
 import { Pricing } from "@/components/sections/Pricing";
@@ -21,7 +20,6 @@ export default function Home() {
         <Sectors />
         <Tools />
         <Benefits />
-        <Analytics />
         <Pricing />
         <Activation />
         <Faq />

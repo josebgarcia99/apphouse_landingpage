@@ -131,7 +131,7 @@ export function Sectors() {
           <div className="mt-8 rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-md backdrop-blur-xs sm:p-7 lg:p-8">
             <div className="relative">
               {/* Encabezado y pestañas comprimidos a la izquierda para dejar espacio al celular grande a la derecha */}
-              <div className="lg:pr-[340px] xl:pr-[370px]">
+              <div className="lg:pr-[370px] xl:pr-[430px]">
                 <div>
                   <p className="eyebrow text-[#1995ad]">Adaptable al giro comercial</p>
                   <h3 className="h-card mt-1 text-[1.35rem] text-[#0f172a] sm:text-[1.55rem]">
@@ -144,7 +144,7 @@ export function Sectors() {
                 <div
                   role="tablist"
                   aria-label="Tipo de establecimiento"
-                  className="no-scrollbar mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4"
+                  className="no-scrollbar mt-4 grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center"
                 >
                   {sectors.map((item, index) => {
                     const selected = item.id === activeId;
@@ -169,13 +169,13 @@ export function Sectors() {
                             : undefined
                         }
                         className={cn(
-                          "group relative flex items-center justify-between gap-2.5 rounded-2xl border-0 px-3.5 py-3 text-left transition-all duration-300",
+                          "group relative inline-flex items-center gap-2.5 rounded-2xl border-0 px-4 py-2.5 text-left transition-all duration-300",
                           selected
                             ? "bg-[#1995ad]/12 text-[#1e56a0] ring-1 ring-inset ring-[#1995ad]/45 shadow-[0_6px_18px_-6px_rgba(25,149,173,0.18)]"
                             : "shimmer-subtle bg-slate-50/80 text-[#475569] ring-1 ring-inset ring-slate-200/90 hover:-translate-y-0.5 hover:bg-white hover:text-[#0f172a] hover:ring-[#1995ad]/45 hover:shadow-xs",
                         )}
                       >
-                        <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex min-w-0 items-center gap-2">
                           <Icon
                             size={17}
                             className={cn(
@@ -187,7 +187,7 @@ export function Sectors() {
                           />
                           <span
                             className={cn(
-                              "truncate text-[0.94rem] tracking-[-0.01em]",
+                              "whitespace-nowrap text-[0.94rem] tracking-[-0.01em]",
                               selected ? "font-bold text-[#1e56a0]" : "font-medium",
                             )}
                           >
@@ -207,7 +207,7 @@ export function Sectors() {
                 aria-labelledby={`tab-${activeId}`}
                 className="mt-6"
               >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-900 sm:aspect-[16/10] lg:aspect-auto lg:h-[470px]">
+                <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl bg-slate-900 p-5 pb-[375px] sm:flex-row sm:items-center sm:justify-between sm:p-7 sm:pb-[395px] lg:block lg:h-[470px] lg:p-0">
                   <AnimatePresence initial={false}>
                     <motion.div
                       key={activeId}
@@ -228,11 +228,11 @@ export function Sectors() {
 
                   <div
                     aria-hidden
-                    className="absolute inset-0 bg-linear-to-b from-slate-950/75 via-slate-950/25 to-slate-950/80 lg:bg-linear-to-r lg:from-slate-950/80 lg:via-slate-950/30 lg:to-slate-950/45"
+                    className="absolute inset-0 bg-linear-to-b from-slate-950/75 via-slate-950/40 to-slate-950/85 lg:bg-linear-to-r lg:from-slate-950/80 lg:via-slate-950/30 lg:to-slate-950/45"
                   />
 
                   {/* Identidad visual en la app (arriba a la izquierda dentro del recuadro de fondo) */}
-                  <div className="absolute left-5 top-5 z-10 sm:left-7 sm:top-7">
+                  <div className="relative z-10 shrink-0 lg:absolute lg:left-7 lg:top-7">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={activeId}
@@ -240,7 +240,7 @@ export function Sectors() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.3, ease: EASE }}
-                        className="w-[260px] rounded-2xl border border-white/25 bg-white/92 p-3.5 shadow-lg backdrop-blur-md sm:w-[280px]"
+                        className="w-full max-w-[260px] rounded-2xl border border-white/25 bg-white/92 p-3.5 shadow-lg backdrop-blur-md sm:w-[260px] lg:w-[280px]"
                       >
                         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.13em] text-[#1995ad]">
                           Identidad visual en la app
@@ -310,19 +310,19 @@ export function Sectors() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.85, x: 12 }}
                         transition={{ duration: 0.22 }}
-                        className="pointer-events-none absolute right-[332px] top-8 z-20 hidden lg:flex xl:right-[362px]"
+                        className="pointer-events-none absolute right-[368px] top-8 z-20 hidden lg:flex xl:right-[426px]"
                       >
                         <InteractivePhoneCallout direction="right" />
                       </motion.div>
                     ) : null}
                   </AnimatePresence>
 
-                  {/* Descripción del giro (abajo a la izquierda dentro del recuadro de fondo) */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8 lg:max-w-[30rem] xl:max-w-[34rem]">
+                  {/* Descripción del giro (al lado del bloque de identidad visual en tablet/móvil, abajo a la izquierda en escritorio) */}
+                  <div className="relative z-10 min-w-0 flex-1 text-white lg:absolute lg:inset-x-0 lg:bottom-0 lg:max-w-[30rem] lg:p-8 xl:max-w-[34rem]">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.p
                         key={activeId}
-                        className="font-sans text-[1.18rem] font-normal leading-snug tracking-[-0.01em] sm:text-[1.35rem]"
+                        className="font-sans text-[1.05rem] font-normal leading-snug tracking-[-0.01em] sm:text-[1.15rem] lg:text-[1.35rem]"
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
@@ -334,12 +334,8 @@ export function Sectors() {
                   </div>
                 </div>
 
-                <p className="mt-2.5 text-xs font-normal text-slate-400">
-                  Marcas y datos ficticios.
-                </p>
-
-                {/* Celular en móvil */}
-                <div className="relative z-20 -mt-36 flex flex-col items-center sm:-mt-44 lg:hidden">
+                {/* Celular en móvil (enmarcado dentro del fondo alargado sin quedar flotando afuera) */}
+                <div className="relative z-20 -mt-[345px] flex flex-col items-center sm:-mt-[365px] lg:hidden">
                   <AnimatePresence>
                     {!hasInteracted ? (
                       <motion.div
@@ -359,18 +355,24 @@ export function Sectors() {
                     cart={cart}
                     onChange={changeQty}
                     onInteract={() => setHasInteracted(true)}
+                    hasInteracted={hasInteracted}
                     zoom={0.95}
                   />
                 </div>
+
+                <p className="mt-4 text-center text-xs font-normal text-slate-400 lg:mt-2.5 lg:text-left">
+                  Marcas y datos ficticios.
+                </p>
               </div>
 
-              {/* Celular grande en escritorio: pegado a la derecha, abarcando desde "Adaptable al giro" hasta abajo */}
-              <div className="pointer-events-auto absolute bottom-8 right-5 z-20 hidden flex-col items-center lg:flex xl:right-8">
+              {/* Celular grande en escritorio: recorrido hacia la izquierda para mejor encuadre */}
+              <div className="pointer-events-auto absolute bottom-8 right-12 z-20 hidden flex-col items-center lg:flex xl:right-24">
                 <SectorPhone
                   sectorId={activeId}
                   cart={cart}
                   onChange={changeQty}
                   onInteract={() => setHasInteracted(true)}
+                  hasInteracted={hasInteracted}
                   zoom={1.06}
                 />
               </div>
@@ -419,10 +421,18 @@ type SectorPhoneProps = {
   cart: Cart;
   onChange: (id: string, delta: number) => void;
   onInteract?: () => void;
+  hasInteracted?: boolean;
   zoom?: number;
 };
 
-function SectorPhone({ sectorId, cart, onChange, onInteract, zoom = 1 }: SectorPhoneProps) {
+function SectorPhone({
+  sectorId,
+  cart,
+  onChange,
+  onInteract,
+  hasInteracted,
+  zoom = 1,
+}: SectorPhoneProps) {
   const sector = sectorById(sectorId);
   return (
     <PhoneFrame label={`App de ejemplo: ${sector.theme.brand}`} zoom={zoom}>
@@ -441,6 +451,7 @@ function SectorPhone({ sectorId, cart, onChange, onInteract, zoom = 1 }: SectorP
             onAdd={(id) => onChange(id, 1)}
             onRemove={(id) => onChange(id, -1)}
             onInteract={onInteract}
+            hasInteracted={hasInteracted}
           />
         </motion.div>
       </AnimatePresence>

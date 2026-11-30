@@ -1,79 +1,67 @@
 "use client";
 
 import {
+  ArrowLeftRight,
   Bike,
   Check,
-  Info,
-  MessageCircle,
   Monitor,
   MousePointerClick,
-  Play,
   RotateCcw,
-  ShoppingBag,
   Smartphone,
   Store,
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AdminPanel } from "@/components/appui/AdminPanel";
-import { CartScreen, ConfirmedScreen } from "@/components/appui/CartScreen";
-import { CatalogScreen } from "@/components/appui/CatalogScreen";
 import { CourierScreen } from "@/components/appui/CourierScreen";
 import { ManagerScreen } from "@/components/appui/ManagerScreen";
+import { StepHintScope } from "@/components/appui/shared";
 import { TrackingScreen } from "@/components/appui/TrackingScreen";
 import { BrowserFrame } from "@/components/devices/BrowserFrame";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
-import { useDemo } from "@/components/providers/DemoProvider";
-import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { STATUS_FLOW, STATUS_META } from "@/data/orders";
+import { STATUS_FLOW, STATUS_META, seedOrder } from "@/data/orders";
 import { restaurant } from "@/data/sectors";
 import { OrderSimProvider, useOrderSim } from "@/lib/order-sim";
 import { cn } from "@/lib/utils";
 
 type ToolId = "cliente" | "panel" | "gestion" | "repartidor";
-type ClientSubView = "catalogo" | "carrito" | "seguimiento";
 
 const TOOLS: Array<{
   id: ToolId;
   name: string;
   short: string;
   text: string;
-  badge: string;
   icon: LucideIcon;
 }> = [
   {
     id: "cliente",
-    name: "Aplicación para consumidores finales",
-    short: "App Cliente",
-    badge: "Con la marca de tu negocio",
-    text: "Cuenta con la marca del establecimiento y permite consultar productos, realizar pedidos, dar seguimiento a las entregas y comunicarse con el repartidor.",
-    icon: Smartphone,
+    name: "App para consumidores",
+    short: "App Consumidores",
+    text: "Con la marca del establecimiento: el cliente consulta productos, pide y sigue su entrega.",
+    icon: Store,
   },
   {
     id: "panel",
-    name: "Panel web del establecimiento",
+    name: "Panel web de gestión",
     short: "Panel Web",
-    badge: "Administración y estadísticas",
-    text: "Permite administrar el catálogo de productos, precios, pedidos y organización de entregas, así como consultar datos y estadísticas de la actividad.",
+    text: "Panel web y app móvil (Android e iOS) para administrar catálogo, pedidos, entregas y estadísticas.",
     icon: Monitor,
   },
   {
     id: "gestion",
-    name: "Aplicación de gestión para el establecimiento",
+    name: "App de gestión",
     short: "App Gestión",
-    badge: "Operación en mostrador",
-    text: "Permite atender pedidos entrantes, actualizar su preparación, organizar entregas y supervisar la operación diaria según el rol asignado.",
-    icon: Store,
+    text: "Panel web y app móvil (Android e iOS) para administrar catálogo, pedidos, entregas y estadísticas.",
+    icon: Smartphone,
   },
   {
     id: "repartidor",
-    name: "Aplicación para repartidores",
-    short: "App Repartidor",
-    badge: "Seguimiento y chat en entrega",
-    text: "Permite participar en el seguimiento de los pedidos y mantener comunicación directa con el consumidor final durante la entrega.",
+    name: "App para repartidores",
+    short: "App Repartidores",
+    text: "El repartidor da seguimiento al pedido y se comunica con el cliente durante la entrega.",
     icon: Bike,
   },
 ];
@@ -94,11 +82,29 @@ export function Tools() {
 
 function ToolsInner() {
   const sim = useOrderSim();
-  const { openDemo } = useDemo();
+  const setSectionInView = sim.setSectionInView;
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [selected, setSelected] = useState<ToolId>("cliente");
-  const [clientView, setClientView] = useState<ClientSubView>("seguimiento");
-  const order = sim.order;
-  const status = order?.status ?? "nuevo";
+  // Por defecto siempre inicia con la App (celular) al frente y el Panel web detrás
+  const [activeMerchantView, setActiveMerchantView] = useState<"app" | "panel">("app");
+  const order = sim.order ?? seedOrder;
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSectionInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [setSectionInView]);
+  const status = order.status;
   const meta = STATUS_META[status];
   const position = STATUS_FLOW.indexOf(status);
   const theme = restaurant.theme;
@@ -110,104 +116,24 @@ function ToolsInner() {
         ? ["repartidor"]
         : [];
 
-  const renderClientScreen = () => {
-    if (clientView === "catalogo") {
-      return (
-        <CatalogScreen
-          sector={restaurant}
-          cart={sim.cart}
-          onAdd={sim.add}
-          onRemove={sim.remove}
-          onOpenCart={() => setClientView("carrito")}
-        />
-      );
-    }
-    if (clientView === "carrito") {
-      const justPlaced = sim.cartCount === 0 && sim.placed > 0 && sim.order;
-      if (justPlaced) {
-        return (
-          <ConfirmedScreen
-            theme={theme}
-            orderId={justPlaced.id}
-            total={justPlaced.total}
-            onTrack={() => setClientView("seguimiento")}
-            trackLabel="Ver seguimiento en vivo"
-          />
-        );
-      }
-      return (
-        <CartScreen
-          theme={theme}
-          products={restaurant.products}
-          items={sim.cartItems}
-          total={sim.cartTotal}
-          onAdd={sim.add}
-          onRemove={sim.remove}
-          onConfirm={() => {
-            sim.placeOrder();
-            setClientView("seguimiento");
-          }}
-          onBack={() => setClientView("catalogo")}
-          onSeed={sim.seedCart}
-        />
-      );
-    }
-    return order ? (
-      <TrackingScreen
-        theme={theme}
-        order={order}
-        onNewOrder={() => setClientView("catalogo")}
-      />
-    ) : (
-      <CatalogScreen
-        sector={restaurant}
-        cart={sim.cart}
-        onAdd={sim.add}
-        onRemove={sim.remove}
-        onOpenCart={() => setClientView("carrito")}
-      />
-    );
-  };
+  const renderClientScreen = () => (
+    <TrackingScreen
+      theme={theme}
+      order={order}
+      onNewOrder={() => sim.reset()}
+    />
+  );
 
   const device = (id: ToolId, zoom?: number): ReactNode => {
     if (id === "panel") {
       return (
-        <BrowserFrame label="Panel web de demostración" className="h-[472px] w-full">
+        <BrowserFrame label="Panel web de demostración" className="h-[532px] w-full">
           <AdminPanel order={order} onAdvance={sim.advance} onReject={sim.reject} className="h-full" />
         </BrowserFrame>
       );
     }
     return (
-      <div className="flex flex-col items-center gap-2.5">
-        {id === "cliente" ? (
-          <div
-            role="group"
-            aria-label="Pantalla de la app del cliente"
-            className="flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 p-1 text-[11px] font-semibold shadow-2xs"
-          >
-            {(
-              [
-                { key: "catalogo", label: "Catálogo" },
-                { key: "carrito", label: `Carrito (${sim.cartCount})` },
-                { key: "seguimiento", label: "Seguimiento" },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setClientView(tab.key)}
-                className={cn(
-                  "rounded-full px-2.5 py-1 transition-all",
-                  clientView === tab.key
-                    ? "brand-gradient-bg text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900",
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        ) : null}
+      <div className="flex flex-col items-center">
         <PhoneFrame label={`${TOOLS.find((tool) => tool.id === id)?.name} de demostración`} zoom={zoom}>
           {id === "cliente" ? renderClientScreen() : null}
           {id === "gestion" ? (
@@ -223,11 +149,18 @@ function ToolsInner() {
 
   return (
     <section
+      ref={sectionRef}
       id="como-funciona"
       aria-labelledby="herramientas-titulo"
       className="bg-section-plain relative border-b border-slate-200/80 text-[#0f172a]"
     >
       <span id="herramientas" className="sr-only" aria-hidden />
+      {/* Capa sin recorte donde flotan las pastillas "Siguiente paso" sobre cualquier dispositivo */}
+      <div
+        id="tools-step-pill-layer"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-40 overflow-visible"
+      />
 
       <div className="container-x py-20 sm:py-24 lg:py-28">
         <div className="flex flex-col items-center text-center">
@@ -235,140 +168,208 @@ function ToolsInner() {
             id="herramientas-titulo"
             tone="light"
             align="center"
-            eyebrow="¿Cómo funciona? · Las 4 herramientas de Apphouse"
-            title="Del catálogo a la puerta de tus clientes: cuatro herramientas conectadas."
-            subtitle="Arma un pedido desde el catálogo de la app del cliente o avanza el pedido activo (#A-1042) para ver cómo responden simultáneamente la app del consumidor, el panel web, la app de gestión y la app de repartidores."
+            eyebrow="¿Cómo funciona?"
+            title="De tu catálogo a la puerta de tu cliente"
+            subtitle="Herramientas conectadas para recibir pedidos, gestionar tu operación y coordinar cada envío en tiempo real."
           />
         </div>
 
-        {/* ---------- Barra de control interactiva con destello ---------- */}
-        <Reveal delay={0.08}>
-          <div className="mt-10 rounded-3xl border border-[#1995ad]/30 bg-slate-50/90 p-5 shadow-md sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="brand-gradient-bg rounded-xl px-3.5 py-1.5 font-mono text-sm font-bold text-white shadow-xs">
-                  Pedido #{order?.id}
+        {/* ---------- Escritorio amplio: encabezados arriba alineados + 3 interactivos abajo ---------- */}
+        <div className="mt-12 hidden grid-cols-[264px_minmax(0,1fr)_264px] items-stretch gap-x-7 gap-y-6 xl:grid">
+          {/* FILA 1 · Encabezado Columna 1: Consumidores */}
+          <Reveal delay={0} className="flex">
+            <div className="flex w-full flex-col items-center rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 text-center shadow-2xs">
+              <h3 className="flex items-center justify-center gap-2">
+                <Store size={19} className="shrink-0 text-[#1995ad]" />
+                <span className="h-card text-[1.1rem] leading-[1.22] text-[#0f172a]">
+                  {TOOLS[0].name}
                 </span>
-                <div>
-                  <p className="text-sm font-semibold text-[#0f172a]">
-                    Estado actual: <span className="text-[#1e56a0]">{meta.label}</span>
-                  </p>
-                  <p className="text-xs text-[#475569]">
-                    Avanza el estado con el botón con destello o cambia la vista de la App Cliente a «Catálogo» para armar otro pedido
-                  </p>
-                </div>
+              </h3>
+              <p className="mt-2.5 text-[0.88rem] leading-relaxed text-[#475569]">
+                {TOOLS[0].text}
+              </p>
+            </div>
+          </Reveal>
+
+          {/* FILA 1 · Encabezado Columna 2: Panel y app de gestión + Switch integrado */}
+          <Reveal delay={0.05} className="flex min-w-0 justify-center">
+            <div className="flex w-full max-w-[440px] flex-col items-center justify-between rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 text-center shadow-2xs">
+              <div className="flex flex-col items-center">
+                <h3 className="flex items-center justify-center gap-2">
+                  <Monitor size={19} className="shrink-0 text-[#1995ad]" />
+                  <Smartphone size={19} className="shrink-0 text-[#1995ad]" />
+                  <span className="h-card text-[1.1rem] leading-[1.22] text-[#0f172a]">
+                    Panel y app de gestión
+                  </span>
+                </h3>
+                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-[#475569]">
+                  Panel web y app móvil (Android e iOS) para administrar catálogo, pedidos,
+                  entregas y estadísticas.
+                </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                {meta.action ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setClientView("seguimiento");
-                      sim.advance();
-                    }}
-                    className="brand-gradient-bg shimmer-surface inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-                  >
-                    <MousePointerClick size={16} />
-                    <span>Siguiente paso: {meta.action}</span>
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setClientView("catalogo");
-                    setSelected("cliente");
-                  }}
-                  className="shimmer-subtle inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#1995ad]/40 bg-white px-4 text-sm font-semibold text-[#1e56a0] transition-colors hover:bg-[#f0fdfa]"
+              {/* Botón de Swap integrado: primero "Panel web" a la izquierda y "App" a la derecha */}
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveMerchantView((prev) => (prev === "app" ? "panel" : "app"))
+                }
+                aria-label={
+                  activeMerchantView === "app"
+                    ? "Pasar el Panel web al frente"
+                    : "Pasar la App al frente"
+                }
+                className="group mt-3.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200/90 bg-white p-1 text-xs font-semibold shadow-2xs transition-all hover:border-[#1995ad]/60"
+              >
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1 transition-all duration-200",
+                    activeMerchantView === "panel"
+                      ? "brand-gradient-bg text-white shadow-2xs"
+                      : "text-slate-600 group-hover:text-[#0f172a]",
+                  )}
                 >
-                  <ShoppingBag size={14} />
-                  Explorar catálogo / carrito
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sim.reset();
-                    setClientView("seguimiento");
-                  }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1995ad] hover:text-[#1e56a0]"
+                  <Monitor size={13} />
+                  <span>Panel web</span>
+                </span>
+
+                <span
+                  aria-hidden
+                  className="grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-[#1995ad] transition-transform duration-300 group-hover:rotate-180"
                 >
-                  <RotateCcw size={14} />
-                  Reiniciar
-                </button>
-                <button
-                  type="button"
-                  onClick={openDemo}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#1995ad]/40 bg-[#f0fdfa] px-4 text-sm font-semibold text-[#1e56a0] transition-colors hover:bg-[#1995ad]/15"
+                  <ArrowLeftRight size={12} strokeWidth={2.4} />
+                </span>
+
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1 transition-all duration-200",
+                    activeMerchantView === "app"
+                      ? "brand-gradient-bg text-white shadow-2xs"
+                      : "text-slate-600 group-hover:text-[#0f172a]",
+                  )}
                 >
-                  <Play size={14} />
-                  Pantalla completa
-                </button>
+                  <Smartphone size={13} />
+                  <span>App</span>
+                </span>
+              </button>
+            </div>
+          </Reveal>
+
+          {/* FILA 1 · Encabezado Columna 3: Repartidores */}
+          <Reveal delay={0.1} className="flex">
+            <div className="flex w-full flex-col items-center rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 text-center shadow-2xs">
+              <h3 className="flex items-center justify-center gap-2">
+                <Bike size={19} className="shrink-0 text-[#1995ad]" />
+                <span className="h-card text-[1.1rem] leading-[1.22] text-[#0f172a]">
+                  {TOOLS[3].name}
+                </span>
+              </h3>
+              <p className="mt-2.5 text-[0.88rem] leading-relaxed text-[#475569]">
+                {TOOLS[3].text}
+              </p>
+            </div>
+          </Reveal>
+
+          {/* FILA 2 · Dispositivo Columna 1: App Consumidores */}
+          <Reveal delay={0.04} className="flex justify-center">
+            {device("cliente", 0.94)}
+          </Reveal>
+
+          {/* FILA 2 · Dispositivos Columna 2: App Establecimiento al frente + Panel Web detrás */}
+          <Reveal delay={0.08} className="flex min-w-0">
+            <div className="relative flex h-[555px] w-full items-center justify-center">
+              <div className="relative flex h-full w-full items-center justify-center">
+                {/* Capa A: Panel Web del Establecimiento */}
+                <motion.div
+                  initial={false}
+                  animate={
+                    activeMerchantView === "panel"
+                      ? {
+                          x: -16,
+                          y: 8,
+                          scale: 1,
+                          opacity: 1,
+                        }
+                      : {
+                          x: -24,
+                          y: 4,
+                          scale: 0.91,
+                          opacity: 0.74,
+                        }
+                  }
+                  transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    "absolute w-[93%] max-w-[548px]",
+                    activeMerchantView === "panel" ? "z-20" : "z-10",
+                  )}
+                >
+                  <div className={cn(activeMerchantView !== "panel" && "pointer-events-none")}>
+                    <StepHintScope active={activeMerchantView === "panel"}>
+                      {device("panel")}
+                    </StepHintScope>
+                  </div>
+
+                  {/* Si está atrás, permitir clic directo sobre la ventana asomada para traerla al frente */}
+                  {activeMerchantView !== "panel" ? (
+                    <button
+                      type="button"
+                      aria-label="Traer Panel web al frente"
+                      title="Haz clic para traer el Panel web al frente"
+                      onClick={() => setActiveMerchantView("panel")}
+                      className="absolute inset-0 z-30 rounded-[18px] transition-colors hover:bg-[#1995ad]/[0.04]"
+                    />
+                  ) : null}
+                </motion.div>
+
+                {/* Capa B: Celular App de Establecimiento (por defecto al frente) */}
+                <motion.div
+                  initial={false}
+                  animate={
+                    activeMerchantView === "app"
+                      ? {
+                          x: 68,
+                          y: 0,
+                          scale: 1,
+                          opacity: 1,
+                        }
+                      : {
+                          x: 184,
+                          y: 12,
+                          scale: 0.82,
+                          opacity: 0.8,
+                        }
+                  }
+                  transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    "relative",
+                    activeMerchantView === "app" ? "z-20" : "z-10",
+                  )}
+                >
+                  <div className={cn(activeMerchantView !== "app" && "pointer-events-none")}>
+                    <StepHintScope active={activeMerchantView === "app"}>
+                      {device("gestion", 0.94)}
+                    </StepHintScope>
+                  </div>
+
+                  {/* Si el celular está atrás asomado a la derecha, clic directo lo trae al frente */}
+                  {activeMerchantView !== "app" ? (
+                    <button
+                      type="button"
+                      aria-label="Traer App de establecimiento al frente"
+                      title="Haz clic para traer la App de establecimiento al frente"
+                      onClick={() => setActiveMerchantView("app")}
+                      className="absolute inset-0 z-30 rounded-[42px] transition-colors hover:bg-[#1995ad]/[0.04]"
+                    />
+                  ) : null}
+                </motion.div>
               </div>
             </div>
+          </Reveal>
 
-            {/* Línea de progreso de los 6 estados */}
-            <ol
-              className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
-              aria-label="Recorrido de estados del pedido"
-            >
-              {STATUS_FLOW.map((item, index) => {
-                const done = status !== "rechazado" && index < position;
-                const current = status !== "rechazado" && index === position;
-                return (
-                  <li
-                    key={item}
-                    aria-current={current ? "step" : undefined}
-                    className={cn(
-                      "rounded-xl border px-3 py-2.5 transition-all duration-300",
-                      current
-                        ? "border-[#1995ad] bg-white shadow-xs"
-                        : done
-                          ? "border-[#2dd4bf]/40 bg-[#f0fdfa]/70"
-                          : "border-slate-200 bg-white/60",
-                    )}
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "block h-1.5 rounded-full transition-colors duration-500",
-                        done || current ? "brand-gradient-bg" : "bg-slate-200",
-                      )}
-                    />
-                    <span
-                      className={cn(
-                        "mt-2 flex items-center gap-1.5 text-[0.78rem] font-semibold leading-tight",
-                        current ? "text-[#1e56a0]" : done ? "text-[#0f172a]" : "text-slate-400",
-                      )}
-                    >
-                      {done ? (
-                        <Check size={13} className="shrink-0 text-[#1995ad]" />
-                      ) : (
-                        <span className="font-mono text-[0.7rem]">0{index + 1}</span>
-                      )}
-                      {STATUS_META[item].label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-
-            {status === "rechazado" ? (
-              <p className="mt-4 text-sm font-medium text-rose-700" role="status">
-                El establecimiento rechazó el pedido. Haz clic en «Reiniciar» para volver a probar.
-              </p>
-            ) : null}
-          </div>
-        </Reveal>
-
-        {/* ---------- Escritorio amplio: las cuatro herramientas sincronizadas ---------- */}
-        <div className="mt-12 hidden grid-cols-[auto_minmax(0,1fr)_auto_auto] items-end gap-x-6 xl:grid">
-          {TOOLS.map((tool, index) => (
-            <Reveal key={tool.id} delay={index * 0.06}>
-              <ToolColumn tool={tool} active={turn.includes(tool.id)}>
-                {device(tool.id, 0.8)}
-              </ToolColumn>
-            </Reveal>
-          ))}
+          {/* FILA 2 · Dispositivo Columna 3: App Repartidores */}
+          <Reveal delay={0.12} className="flex justify-center">
+            {device("repartidor", 0.94)}
+          </Reveal>
         </div>
 
         {/* ---------- Móvil, tablet y laptop: selector de pestañas interactivo ---------- */}
@@ -450,75 +451,121 @@ function ToolsInner() {
           </div>
         </div>
 
-        {/* ---------- Notas clave del PDF: Comunicación y Repartidores ---------- */}
-        <Reveal delay={0.12}>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <div className="flex items-start gap-3.5 rounded-2xl border border-[#1995ad]/25 bg-[#f0fdfa] p-5">
-              <MessageCircle size={20} className="mt-0.5 shrink-0 text-[#1995ad]" />
-              <div className="text-sm leading-relaxed text-[#0f172a]">
-                <strong className="font-semibold">Comunicación directa durante la entrega:</strong>{" "}
-                <span className="text-[#475569]">
-                  Tanto la aplicación para consumidores finales como la aplicación para repartidores
-                  permiten dar seguimiento al pedido y mantener comunicación directa entre ambos
-                  durante el trayecto de entrega.
-                </span>
+        {/* ---------- Barra inferior de etapas y botón de avance ---------- */}
+        <Reveal delay={0.14}>
+          <div className="mt-12 rounded-3xl border border-slate-200/90 bg-slate-50/90 p-4 shadow-sm sm:p-5">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+              {/* Línea de progreso interactiva de las 5 etapas */}
+              <ol
+                className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
+                aria-label="Recorrido de estados del pedido"
+              >
+                {STATUS_FLOW.map((item, index) => {
+                  const done = status !== "rechazado" && index < position;
+                  const current = status !== "rechazado" && index === position;
+                  return (
+                    <li key={item}>
+                      <button
+                        type="button"
+                        aria-current={current ? "step" : undefined}
+                        onClick={() => {
+                          sim.setStatus(item);
+                        }}
+                        className={cn(
+                          "w-full rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
+                          current
+                            ? "border-[#1995ad] bg-[#1995ad]/12 shadow-2xs"
+                            : done
+                              ? "border-[#2dd4bf]/45 bg-[#f0fdfa]/80 hover:border-[#1995ad]/60"
+                              : "border-slate-200 bg-white/80 hover:border-slate-300 hover:bg-white",
+                        )}
+                      >
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "block h-1.5 rounded-full transition-colors duration-300",
+                            done || current ? "brand-gradient-bg" : "bg-slate-200",
+                          )}
+                        />
+                        <span
+                          className={cn(
+                            "mt-2 flex items-center gap-1.5 text-[0.78rem] font-semibold leading-tight",
+                            current ? "font-bold text-[#1e56a0]" : done ? "text-[#0f172a]" : "text-slate-400",
+                          )}
+                        >
+                          {done ? (
+                            <Check size={13} className="shrink-0 text-[#1995ad]" />
+                          ) : (
+                            <span className="text-[0.7rem]">0{index + 1}</span>
+                          )}
+                          <span className="truncate">{STATUS_META[item].label}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {/* Botón único de acción principal (+ Reiniciar discreto solo si ya avanzó) */}
+              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                {meta.action ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (status === "preparando" && !sim.kitchenReady) {
+                        sim.markKitchenReady();
+                        return;
+                      }
+                      sim.advance();
+                    }}
+                    className="brand-gradient-bg shimmer-surface inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    <MousePointerClick size={16} />
+                    <span>Siguiente paso</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sim.reset();
+                    }}
+                    className="brand-gradient-bg shimmer-surface inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    <RotateCcw size={15} />
+                    <span>Volver a empezar</span>
+                  </button>
+                )}
+
+                {position > 0 && meta.action ? (
+                  <button
+                    type="button"
+                    aria-label="Reiniciar recorrido"
+                    title="Reiniciar recorrido"
+                    onClick={() => {
+                      sim.reset();
+                    }}
+                    className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#1995ad] hover:text-[#1e56a0]"
+                  >
+                    <RotateCcw size={15} />
+                  </button>
+                ) : null}
               </div>
             </div>
 
-            <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <Info size={20} className="mt-0.5 shrink-0 text-[#1e56a0]" />
-              <div className="text-sm leading-relaxed text-[#0f172a]">
-                <strong className="font-semibold">Organización de entregas por el establecimiento:</strong>{" "}
-                <span className="text-[#475569]">
-                  El establecimiento contrata Apphouse y organiza sus entregas. Apphouse proporciona
-                  la tecnología; no suministra repartidores ni realiza el reparto físico.
-                </span>
-              </div>
-            </div>
+            {status === "rechazado" ? (
+              <p className="mt-3 text-sm font-medium text-rose-700" role="status">
+                El establecimiento rechazó el pedido. Haz clic en «Volver a empezar» para probar de nuevo.
+              </p>
+            ) : null}
           </div>
         </Reveal>
+
+        {/* ---------- Nota legal discreta ---------- */}
+        <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-slate-500">
+          Apphouse proporciona la tecnología: no suministra repartidores ni realiza el reparto
+          físico, y apoya las decisiones del establecimiento sin garantizar su resultado.
+        </p>
       </div>
     </section>
-  );
-}
-
-type ToolColumnProps = {
-  tool: (typeof TOOLS)[number];
-  active: boolean;
-  children: ReactNode;
-};
-
-function ToolColumn({ tool, active, children }: ToolColumnProps) {
-  const Icon = tool.icon;
-  return (
-    <div className={cn(tool.id === "panel" ? "min-w-0" : "w-[224px]")}>
-      <div className="relative">
-        {children}
-        <AnimatePresence>
-          {active ? (
-            <motion.span
-              key="turn"
-              className="brand-gradient-bg shimmer-surface absolute -top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[0.7rem] font-bold text-white shadow-md"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-            >
-              <span aria-hidden className="size-1.5 rounded-full bg-white" />
-              Siguiente acción aquí
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </div>
-      <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/90 p-4">
-        <span className="inline-block rounded-full bg-[#1995ad]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1e56a0]">
-          {tool.badge}
-        </span>
-        <p className="mt-2 flex items-start gap-2">
-          <Icon size={17} className="mt-0.5 shrink-0 text-[#1995ad]" />
-          <span className="h-card text-[1rem] text-[#0f172a]">{tool.name}</span>
-        </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{tool.text}</p>
-      </div>
-    </div>
   );
 }

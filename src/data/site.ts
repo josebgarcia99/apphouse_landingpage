@@ -5,15 +5,14 @@ export const site = {
   concept: "Tu propio canal de pedidos, con tu marca",
   officialUrl: OFFICIAL_URL,
   prototypeNotice:
-    "Prototipo independiente de demostración. No es la página oficial de Apphouse, no procesa pagos ni recopila datos. Marcas de ejemplo, pedidos, cifras e imágenes son ilustrativos.",
+    "Las marcas de comercios, menús, pedidos y direcciones mostrados en los simuladores interactivos son ejemplos ilustrativos.",
 };
 
 export const navLinks = [
   { id: "establecimientos", label: "¿Qué incluye?" },
-  { id: "como-funciona", label: "Las 4 herramientas" },
+  { id: "como-funciona", label: "¿Cómo funciona?" },
   { id: "beneficios", label: "Pilares" },
-  { id: "datos", label: "Estadísticas" },
-  { id: "planes", label: "Planes y precios" },
+  { id: "planes", label: "Paquete y precio" },
   { id: "preguntas", label: "Preguntas frecuentes" },
 ] as const;
 
@@ -22,8 +21,7 @@ export const footerLinks = [
   { id: "establecimientos", label: "Tu marca y giros" },
   { id: "como-funciona", label: "Cómo funciona y herramientas" },
   { id: "beneficios", label: "Los cuatro pilares" },
-  { id: "datos", label: "Información que aporta valor" },
-  { id: "planes", label: "Paquetes y precios" },
+  { id: "planes", label: "Paquete y precio" },
   { id: "activacion", label: "Activación del servicio" },
   { id: "preguntas", label: "Preguntas frecuentes" },
 ] as const;

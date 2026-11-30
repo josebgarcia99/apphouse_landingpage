@@ -1,7 +1,17 @@
 "use client";
 
-import { BatteryFull, Minus, Plus, Signal, Wifi } from "lucide-react";
-import type { CSSProperties } from "react";
+import { BatteryFull, Minus, MousePointerClick, Plus, Signal, Wifi } from "lucide-react";
+import { motion } from "motion/react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { STATUS_META, type OrderStatus } from "@/data/orders";
 import type { AppTheme } from "@/data/sectors";
@@ -59,7 +69,7 @@ type ProductThumbProps = { src: string; alt?: string; className?: string; sizes?
 /** Fotografía de producto con respaldo si el archivo no existe. */
 export function ProductThumb({ src, alt = "", className, sizes = "96px" }: ProductThumbProps) {
   return (
-    <span className={cn("relative block shrink-0 overflow-hidden bg-[var(--app-line)]", className)}>
+    <span className={cn("pointer-events-none relative block shrink-0 overflow-hidden bg-[var(--app-line)]", className)}>
       <SmartImage
         src={src}
         alt={alt}
@@ -152,5 +162,158 @@ export function StatusPill({ status, surface = "light", className }: StatusPillP
       {meta.tone === "new" ? <span aria-hidden className="size-1.5 rounded-full bg-current" /> : null}
       {meta.label}
     </span>
+  );
+}
+
+const StepHintScopeContext = createContext<boolean>(true);
+
+/**
+ * Controla si las pastillas "Siguiente paso" dentro de un dispositivo deben mostrarse
+ * (por ejemplo, entre App y Panel Web solo se muestra en el dispositivo activo al frente).
+ */
+export function StepHintScope({
+  active,
+  children,
+}: {
+  active: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <StepHintScopeContext.Provider value={active}>
+      {children}
+    </StepHintScopeContext.Provider>
+  );
+}
+
+type NextStepPillProps = {
+  /** Dirección hacia donde apunta la flechita centrada ("down" = pastilla arriba del botón, "up" = debajo). */
+  direction?: "down" | "up";
+  label?: string;
+  className?: string;
+};
+
+/**
+ * Pastilla flotante animada ("Siguiente paso") del mismo tamaño y diseño que "¡Pruébala aquí!".
+ * Se proyecta mediante portal en la capa superior de la sección para que la flechita quede
+ * siempre centrada respecto al botón aunque la pastilla sobresalga del borde del celular.
+ */
+export function NextStepPill({
+  direction = "down",
+  label = "Siguiente paso",
+  className,
+}: NextStepPillProps) {
+  const isScopeActive = useContext(StepHintScopeContext);
+  const anchorRef = useRef<HTMLSpanElement | null>(null);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setPortalRoot(document.getElementById("tools-step-pill-layer"));
+  }, []);
+
+  useEffect(() => {
+    if (!isScopeActive || !portalRoot) return;
+    let rafId = 0;
+
+    const syncPosition = () => {
+      const anchor = anchorRef.current;
+      const wrapper = wrapperRef.current;
+      if (anchor && wrapper) {
+        const rects = anchor.getClientRects();
+        if (rects.length === 0) {
+          wrapper.style.display = "none";
+        } else {
+          const anchorRect = anchor.getBoundingClientRect();
+          const layerRect = portalRoot.getBoundingClientRect();
+          const screenEl = anchor.closest("[data-device-screen]");
+          let verticallyVisible = true;
+          if (screenEl) {
+            const sRect = screenEl.getBoundingClientRect();
+            verticallyVisible =
+              anchorRect.top >= sRect.top + 16 && anchorRect.bottom <= sRect.bottom - 6;
+          }
+
+          const x = Math.round(anchorRect.left - layerRect.left);
+          const y = Math.round(
+            anchorRect.top - layerRect.top + (direction === "up" ? 7 : -7),
+          );
+
+          wrapper.style.display = "block";
+          wrapper.style.left = `${x}px`;
+          wrapper.style.top = `${y}px`;
+          wrapper.style.opacity = verticallyVisible ? "1" : "0";
+        }
+      }
+      rafId = window.requestAnimationFrame(syncPosition);
+    };
+
+    syncPosition();
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isScopeActive, portalRoot, direction]);
+
+  if (!isScopeActive) return null;
+
+  return (
+    <>
+      <span
+        ref={anchorRef}
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute left-1/2 h-0 w-0",
+          direction === "up" ? "bottom-0" : "top-0",
+          className,
+        )}
+      />
+      {portalRoot
+        ? createPortal(
+            <div
+              ref={wrapperRef}
+              style={{
+                display: "none",
+                position: "absolute",
+                transform:
+                  direction === "up"
+                    ? "translate(-50%, 0%)"
+                    : "translate(-50%, -100%)",
+              }}
+              className="pointer-events-none z-40 select-none transition-opacity duration-150"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{
+                  opacity: 1,
+                  y: direction === "up" ? [0, 6, 0] : [0, -6, 0],
+                  scale: [1, 1.04, 1],
+                }}
+                transition={{
+                  opacity: { duration: 0.18 },
+                  y: { duration: 1.7, repeat: Infinity, ease: "easeInOut" },
+                  scale: { duration: 1.7, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className={cn(
+                  "relative inline-flex items-center",
+                  direction === "down" ? "flex-col" : "flex-col-reverse",
+                )}
+              >
+                <div className="relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#2dd4bf]/75 bg-white px-4 py-2 text-[0.82rem] font-bold text-[#1e56a0] shadow-[0_10px_24px_rgba(15,23,42,0.28),0_0_16px_rgba(45,212,191,0.45)]">
+                  <MousePointerClick size={16} className="shrink-0 text-[#1995ad]" />
+                  <span>{label}</span>
+                </div>
+
+                <span
+                  aria-hidden
+                  className={cn(
+                    "z-20 size-3 self-center rotate-45 bg-white",
+                    direction === "down"
+                      ? "-mt-[7px] border-b border-r border-[#2dd4bf]/75"
+                      : "-mb-[7px] border-l border-t border-[#2dd4bf]/75",
+                  )}
+                />
+              </motion.div>
+            </div>,
+            portalRoot,
+          )
+        : null}
+    </>
   );
 }

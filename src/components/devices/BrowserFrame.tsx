@@ -1,6 +1,9 @@
+"use client";
+
 import { Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useContainDeviceWheel } from "./PhoneFrame";
 
 type BrowserFrameProps = {
   children: ReactNode;
@@ -14,15 +17,19 @@ type BrowserFrameProps = {
 export function BrowserFrame({
   children,
   label,
-  address = "panel de administración · demo local",
+  address = "Panel de establecimientos / pedidos",
   className,
 }: BrowserFrameProps) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  useContainDeviceWheel(frameRef);
+
   return (
     <div
+      ref={frameRef}
       role="group"
       aria-label={label}
       className={cn(
-        "flex flex-col overflow-hidden rounded-[18px] bg-[#1b2221] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_40px_80px_-35px_rgba(0,0,0,0.8)]",
+        "flex flex-col overflow-hidden rounded-[18px] bg-[#1b2221] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_40px_80px_-35px_rgba(0,0,0,0.8)] overscroll-contain",
         className,
       )}
     >
@@ -38,7 +45,12 @@ export function BrowserFrame({
         </span>
         <span className="w-[42px]" />
       </div>
-      <div className="relative min-h-0 flex-1">{children}</div>
+      <div
+        data-device-screen
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
+      >
+        {children}
+      </div>
     </div>
   );
 }
