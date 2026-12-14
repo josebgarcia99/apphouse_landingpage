@@ -1,8 +1,8 @@
 "use client";
 
 import { Car, Hammer, MousePointerClick, Sparkles, Utensils, type LucideIcon } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CatalogScreen } from "@/components/appui/CatalogScreen";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
 import { useMotionPref } from "@/components/providers/MotionProvider";
@@ -68,11 +68,42 @@ const WHAT_YOU_GET: ReadonlyArray<{
 export function Sectors() {
   const { reduced } = useMotionPref();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "48%"]);
+  const bgRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const bgEl = bgRef.current;
+    const secEl = sectionRef.current;
+    if (!bgEl || !secEl) return;
+    if (reduced) {
+      bgEl.style.transform = "translate3d(0, 0, 0)";
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const rect = secEl.getBoundingClientRect();
+      // Cuánto ha avanzado la sección hacia arriba desde que entró por arriba del viewport
+      const scrolled = Math.max(0, -rect.top);
+      // 35% de compensación = el fondo sube al 65% de la velocidad del contenido (semifijo, nunca al revés)
+      const maxOffset = Math.max(0, secEl.offsetHeight - bgEl.offsetHeight * 0.65);
+      const offsetY = Math.min(scrolled * 0.35, maxOffset);
+      bgEl.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reduced]);
 
   const [activeId, setActiveId] = useState<SectorId>("restaurante");
   const [carts, setCarts] = useState<Partial<Record<SectorId, Cart>>>({});
@@ -112,10 +143,10 @@ export function Sectors() {
       aria-labelledby="establecimientos-titulo"
       className="bg-lucha-dark relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      {/* Fondo ilustrado de la arena al 100% del ancho con parallax semifijo y difuminado inferior hacia #1b1433 */}
-      <motion.div
+      {/* Fondo ilustrado de la arena al 100% del ancho con parallax semifijo (sube al 65% de velocidad) y difuminado inferior hacia #1b1433 */}
+      <div
+        ref={bgRef}
         aria-hidden
-        style={reduced ? undefined : { y: bgY }}
         className="pointer-events-none absolute left-0 top-0 w-full will-change-transform"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -131,7 +162,7 @@ export function Sectors() {
             background: "linear-gradient(to bottom, rgba(27,20,51,0) 0%, #1b1433 100%)",
           }}
         />
-      </motion.div>
+      </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#1b1433]/48" />
 
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
