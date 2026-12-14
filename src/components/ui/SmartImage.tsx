@@ -43,8 +43,7 @@ export function SmartImage({
         aria-hidden={alt ? undefined : true}
         className={cn(
           "absolute inset-0",
-          fallbackClassName ??
-            "bg-[radial-gradient(120%_90%_at_72%_18%,#33443f_0%,#1a2321_48%,#0a0e0e_100%)]",
+          fallbackClassName ?? "bg-[#1b1433]",
         )}
       />
     );

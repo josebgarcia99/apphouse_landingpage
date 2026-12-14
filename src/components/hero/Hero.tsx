@@ -3,36 +3,43 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useMotionPref } from "@/components/providers/MotionProvider";
 import { Button } from "@/components/ui/Button";
+import { LuchadorSpin360 } from "@/components/ui/LuchadorSpin360";
+import { HeroSlideIcon, type HeroSlideIconId } from "@/components/ui/PonteIcons";
 import { SmartImage } from "@/components/ui/SmartImage";
 import type { ResolvedHeroScene } from "@/lib/media.server";
 import { cn } from "@/lib/utils";
 
-const HERO_SLIDES = [
+const HERO_SLIDES: ReadonlyArray<{
+  png: string;
+  iconId: HeroSlideIconId;
+  caption: string;
+  durationMs: number;
+}> = [
   {
     png: "/media/brand/home_01.png",
-    icon: "/media/brand/home_01.svg",
-    caption: "Tu marca y tu identidad en una app propia con tu logo y colores.",
+    iconId: "marca",
+    caption: "Tu propia app con el nombre, logo y colores de tu changarro.",
     durationMs: 6000,
   },
   {
     png: "/media/brand/home_02.png",
-    icon: "/media/brand/home_02.svg",
-    caption: "Catálogo digital autogestionable y recepción directa de pedidos.",
+    iconId: "catalogo",
+    caption: "Sube tus productos y mueve tus precios al instante, sin pedir permiso.",
     durationMs: 6000,
   },
   {
     png: "/media/brand/home_03.png",
-    icon: "/media/brand/home_03.svg",
-    caption: "Panel administrativo, reportes y estadísticas en un solo lugar.",
+    iconId: "panel",
+    caption: "Despacha pedidos desde el cel o la compu y checa tus cuentas claras.",
     durationMs: 6000,
   },
   {
     png: "/media/brand/home_04.png",
-    icon: "/media/brand/home_04.svg",
-    caption: "Soporte tecnológico incluido y 0% de comisión sobre tus ventas.",
+    iconId: "cero-comision",
+    caption: "0% de comisión sobre tus ventas: tu ganancia se queda en tu bolsa.",
     durationMs: 6000,
   },
-] as const;
+];
 
 function subscribeMobile(callback: () => void) {
   const query = window.matchMedia("(max-width: 767px)");
@@ -60,10 +67,8 @@ const useTabVisible = () =>
 type HeroProps = { scenes: ResolvedHeroScene[] };
 
 /**
- * Sección 1 · Portada (Hero):
- * Usa propiedades `transform` y `opacity` explícitas con curvas suaves `ease-in-out`
- * (`cubic-bezier(0.4, 0, 0.2, 1)`) para que tanto el inicio como el final de cada
- * transición sean fluidos y progresivos.
+ * Sección 1 · Homebanner con las fotografías/videos originales de negocios de fondo
+ * y velo plano #1b1433 (morado oscuro oficial, sin degradados ni figuras extra).
  */
 export function Hero({ scenes }: HeroProps) {
   const { reduced } = useMotionPref();
@@ -132,33 +137,30 @@ export function Hero({ scenes }: HeroProps) {
           ? {
               opacity: 1,
               transform: "translate3d(0px, 0px, 0px)",
-              filter: "blur(0px)",
               transition:
-                "opacity 850ms cubic-bezier(0.4, 0, 0.2, 1) 120ms, transform 950ms cubic-bezier(0.4, 0, 0.2, 1) 120ms, filter 750ms ease-in-out 120ms",
+                "opacity 750ms cubic-bezier(0.4, 0, 0.2, 1) 100ms, transform 850ms cubic-bezier(0.4, 0, 0.2, 1) 100ms",
             }
           : isPrev
             ? {
                 opacity: 0,
                 transform: "translate3d(-16px, 0px, 0px)",
-                filter: "blur(4px)",
                 transition:
-                  "opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 700ms cubic-bezier(0.4, 0, 0.2, 1), filter 600ms ease-in-out",
+                  "opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
               }
             : {
                 opacity: 0,
                 transform: "translate3d(20px, 0px, 0px)",
-                filter: "blur(5px)",
                 transition: "none",
               };
 
         const iconStyle: CSSProperties = isActive
           ? {
               transform: "translate3d(0px, 0px, 0px) scale(1)",
-              transition: "transform 850ms cubic-bezier(0.34, 1.4, 0.64, 1) 100ms",
+              transition: "transform 750ms cubic-bezier(0.34, 1.4, 0.64, 1) 80ms",
             }
           : {
               transform: "translate3d(0px, 6px, 0px) scale(0.84)",
-              transition: "transform 500ms ease-in-out",
+              transition: "transform 450ms ease-in-out",
             };
 
         return (
@@ -167,21 +169,15 @@ export function Hero({ scenes }: HeroProps) {
             aria-hidden={!isActive}
             style={slideStyle}
             className={cn(
-              "col-start-1 row-start-1 flex w-full items-center gap-4 will-change-[transform,opacity,filter]",
+              "col-start-1 row-start-1 flex w-full items-center gap-4 will-change-[transform,opacity]",
               centered && "justify-center",
               isActive ? "z-10" : "pointer-events-none z-0",
             )}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={item.icon}
-              alt=""
-              width={48}
-              height={48}
-              style={iconStyle}
-              className="size-11 shrink-0 object-contain brightness-125"
-            />
-            <p className="h-card max-w-lg text-[1.08rem] font-semibold leading-snug text-white sm:text-[1.22rem] xl:text-[1.32rem]">
+            <div style={iconStyle} className="shrink-0">
+              <HeroSlideIcon id={item.iconId} />
+            </div>
+            <p className="h-card max-w-lg text-[1.08rem] font-extrabold leading-snug text-[#f6f2f9] sm:text-[1.2rem] xl:text-[1.28rem]">
               {item.caption}
             </p>
           </div>
@@ -195,9 +191,9 @@ export function Hero({ scenes }: HeroProps) {
       id="inicio"
       ref={sectionRef}
       aria-labelledby="hero-titulo"
-      className="relative isolate flex min-h-svh flex-col justify-between overflow-hidden bg-[#0a0f1a] text-white"
+      className="bg-lucha-dark relative isolate flex min-h-svh flex-col justify-between overflow-hidden border-b-4 border-[#fbd304] text-[#f6f2f9]"
     >
-      {/* ---------- Fondos de los tipos de negocio ---------- */}
+      {/* ---------- Fotografías / videos originales de fondo ---------- */}
       <div className="absolute inset-0">
         {heroScenes.map((item, index) => {
           const isActive = index === active;
@@ -261,74 +257,53 @@ export function Hero({ scenes }: HeroProps) {
         })}
       </div>
 
-      {/* ---------- Velos oscuros para legibilidad y contraste ---------- */}
-      <div
-        aria-hidden
-        className="absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(10,15,26,0.88)_0%,rgba(10,15,26,0.5)_38%,rgba(10,15,26,0.2)_72%,rgba(10,15,26,0.45)_100%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(10,15,26,0.82)_0%,rgba(10,15,26,0.38)_52%,rgba(10,15,26,0.1)_100%)]"
-      />
+      {/* ---------- Velo plano #1b1433 (cero degradados, permite ver las fotos con legibilidad) ---------- */}
+      <div aria-hidden className="absolute inset-0 z-[1] bg-[#1b1433]/72" />
 
       {/* ---------- Contenido principal ---------- */}
-      <div className="container-x relative z-10 my-auto pt-22 pb-4 lg:pt-24">
+      <div className="container-x relative z-10 my-auto pb-4 pt-24 lg:pt-28">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Columna izquierda */}
           <div className="flex flex-col lg:col-span-5">
-            <div className="inline-flex self-start items-center gap-2.5 rounded-full border border-[#2dd4bf]/50 bg-[#0f172a]/70 px-4 py-1.5 text-xs font-semibold tracking-wider text-[#2dd4bf] backdrop-blur-md">
-              <span aria-hidden className="size-2 rounded-full bg-[#2dd4bf]" />
-              Abre las puertas de tu sucursal digital
+            <div className="inline-flex self-start rounded-xl border-2 border-[#fbd304] bg-[#6c25c7] px-4 py-2.5 shadow-[3px_3px_0px_#fbd304]">
+              <p className="font-display text-[0.76rem] font-extrabold uppercase leading-snug tracking-[0.07em] text-[#fbd304] sm:text-[0.82rem]">
+                <span className="block">Lánzate desde la tercera cuerda con tu app,</span>
+                <span className="mt-0.5 block text-[#f6f2f9]">sin comisiones gandallas.</span>
+              </p>
             </div>
 
             <h1
               id="hero-titulo"
-              className="h-display mt-5 text-[clamp(2.35rem,4.4vw,4rem)] font-bold leading-[1.06] text-white"
+              className="h-display font-gin mt-5 text-[clamp(3rem,5.6vw,5rem)] font-normal uppercase leading-[1.02] tracking-[0.025em]"
             >
-              <span className="font-normal">Tu negocio merece su</span>{" "}
-              <span className="bg-[linear-gradient(135deg,#60a5fa_0%,#2dd4bf_100%)] bg-clip-text text-transparent">
-                propio canal de pedidos.
-              </span>
+              <span className="block text-[#f62566]">Manda a la lona</span>
+              <span className="block text-[#fbd304]">a las apps encajosas.</span>
             </h1>
 
-            <p className="lede mt-4 max-w-xl text-white/85">
-              Una aplicación con tu marca, tus productos y un canal directo para recibir pedidos de
-              tus clientes, sin intermediarios.
+            <p className="lede mt-4 max-w-xl font-medium text-[#f6f2f9]/92">
+              Deja de mantener aplicaciones extranjeras que te tumban hasta el 30% de cada pedido.
+              Sube tu negocio al ring con tu propia app, tus precios y trato directo con tu barrio.
             </p>
 
-            {/* En escritorio (lg+), el icono + frase que cambia va aquí */}
             <div className="mt-6 hidden lg:block">{renderCaptions(false)}</div>
 
-            {/* Botones de acción */}
             <div className="mt-6 flex flex-wrap items-center gap-3.5 lg:mt-7">
-              <Button href="#establecimientos" variant="light" size="lg">
-                Explorar la experiencia
+              <Button href="#establecimientos" variant="yellow" size="lg">
+                Ver cómo jala
               </Button>
-              <Button
-                href="#planes"
-                variant="outline-light"
-                size="lg"
-                icon="none"
-                className="border-white/35 bg-white/10 text-white backdrop-blur-md hover:border-[#2dd4bf] hover:bg-white/20 hover:text-white"
-              >
-                Ver paquete y precio
+              <Button href="#planes" variant="pink" size="lg" icon="none">
+                Ver cuánto sale
               </Button>
             </div>
           </div>
 
-          {/* Columna derecha: Carrusel superpuesto de PNGs con transición ease-in-out real */}
+          {/* Columna derecha: Carrusel superpuesto de PNGs */}
           <div className="relative flex flex-col items-center justify-center lg:col-span-7">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(45,212,191,0.22),transparent)] blur-2xl"
-            />
-
-            {/* En versión vertical / móvil (< lg), el icono y texto que cambia va unido directamente arriba del PNG */}
             <div className="mb-3 w-full max-w-md lg:hidden">{renderCaptions(true)}</div>
 
             <div
-              aria-label="Vista previa del panel administrativo y de tu app personalizada"
-              className="relative z-10 h-[44vh] max-h-[490px] min-h-[300px] w-full sm:h-[48vh] lg:h-[66vh] lg:max-h-[660px]"
+              aria-label="Vista previa del panel y de tu propia app"
+              className="relative z-10 h-[44vh] max-h-[490px] min-h-[300px] w-full sm:h-[48vh] lg:h-[65vh] lg:max-h-[650px]"
             >
               {HERO_SLIDES.map((item, index) => {
                 const pos =
@@ -374,17 +349,22 @@ export function Hero({ scenes }: HeroProps) {
                     <img
                       src={item.png}
                       alt={item.caption}
-                      className="h-full w-auto max-w-full object-contain drop-shadow-[0_32px_60px_rgba(0,0,0,0.8)]"
+                      className="h-full w-auto max-w-full object-contain"
                     />
                   </div>
                 );
               })}
+
+              {/* Moto giratoria 360° flotando encima de las capturas */}
+              <div className="absolute -bottom-5 -right-2 z-30 sm:right-0 lg:-bottom-8 lg:-right-4">
+                <LuchadorSpin360 className="w-44 sm:w-56 lg:w-72 xl:w-80" />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ---------- Indicador inferior estilo apphouse.tupide.mx ---------- */}
+      {/* ---------- Indicador inferior ---------- */}
       <div className="container-x relative z-10 shrink-0 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
         <div
           role="tablist"
@@ -402,16 +382,16 @@ export function Hero({ scenes }: HeroProps) {
                 aria-label={`Diapositiva ${index + 1}: ${HERO_SLIDES[index].caption}`}
                 onClick={() => goTo(index)}
                 className={cn(
-                  "relative h-2.5 rounded-full transition-[width,background-color,transform] duration-500 ease-in-out hover:scale-115",
+                  "relative h-3 rounded-full border border-[#fbd304]/70 transition-[width,background-color,transform] duration-300 hover:scale-110",
                   isActive
-                    ? "w-9 overflow-hidden bg-[#2dd4bf]/25 shadow-[0_0_14px_rgba(45,212,191,0.4)]"
-                    : "w-2.5 bg-white/35 hover:bg-white/65",
+                    ? "w-10 overflow-hidden bg-[#6c25c7]"
+                    : "w-3 bg-[#f6f2f9]/30 hover:bg-[#f62566]",
                 )}
               >
                 {isActive ? (
                   <span
                     key={cycle}
-                    className="scene-progress absolute inset-0 w-full rounded-full bg-[linear-gradient(90deg,#1995ad_0%,#2dd4bf_100%)] will-change-transform"
+                    className="scene-progress absolute inset-0 w-full rounded-full bg-[#fbd304] will-change-transform"
                     style={{
                       animationDuration: `${currentSlide.durationMs}ms`,
                       animationPlayState: playing ? "running" : "paused",

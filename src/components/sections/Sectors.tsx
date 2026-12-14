@@ -5,14 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { CatalogScreen } from "@/components/appui/CatalogScreen";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
-import { AnimatedPolyBg } from "@/components/ui/AnimatedPolyBg";
+import { ObtienesIcon } from "@/components/ui/PonteIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { sectorMedia } from "@/config/media";
 import { sectorById, sectors, type SectorId } from "@/data/sectors";
 import type { Cart } from "@/lib/order-sim";
-import { cn, formatMXN } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -23,42 +23,46 @@ const SECTOR_ICONS: Record<SectorId, LucideIcon> = {
   autopartes: Car,
 };
 
-const WHAT_YOU_GET = [
+const WHAT_YOU_GET: ReadonlyArray<{
+  index: 1 | 2 | 3 | 4 | 5;
+  eyebrow: string;
+  title: string;
+  text: string;
+}> = [
   {
-    svg: "/media/brand/obtienes_01.svg",
-    titleDark: "App personalizada",
-    titleTeal: "con tu marca",
-    text: "Configurada con tu nombre comercial, logotipo oficial y colores. Tu marca es la única protagonista frente al consumidor final.",
+    index: 1,
+    eyebrow: "Tu propia marca",
+    title: "Tu app con tu nombre y colores",
+    text: "Nada de salir revuelto entre cien negocios iguales. Tu cliente descarga TU aplicación con tu logo y tu estilo.",
   },
   {
-    svg: "/media/brand/obtienes_02.svg",
-    titleDark: "Catálogo digital",
-    titleTeal: "de productos",
-    text: "Muestra tus productos, precios, categorías y fotos siempre actualizados.",
+    index: 2,
+    eyebrow: "Vitrina al día",
+    title: "Tus productos y precios al tiro",
+    text: "Sube tus platillos o mercancía, arma combos y mueve precios cuando quieras sin pedirle permiso a nadie.",
   },
   {
-    svg: "/media/brand/obtienes_03.svg",
-    titleDark: "Panel de gestión y",
-    titleTeal: "app de repartidores",
-    text: "Recibe, administra y da seguimiento a todos tus pedidos y entregas en un solo lugar, incluyendo la app para tus repartidores.",
+    index: 3,
+    eyebrow: "Despacho directo",
+    title: "Pantalla de control y app de reparto",
+    text: "Recibe pedidos en tu cel o compu y mándalos con tu propio repartidor siguiendo el camino en vivo.",
   },
   {
-    svg: "/media/brand/obtienes_04.svg",
-    titleDark: "Reportes y",
-    titleTeal: "estadísticas",
-    text: "Consulta tus ventas, horarios pico y volumen de pedidos para tomar decisiones y planear el crecimiento de tu negocio.",
+    index: 4,
+    eyebrow: "Sin cuentas chuecas",
+    title: "Tus ventas claritas al momento",
+    text: "Mira cuánto vendiste hoy, a qué hora se pone bueno el movimiento y qué productos son los que más salen.",
   },
   {
-    svg: "/media/brand/obtienes_05.svg",
-    titleDark: "Soporte",
-    titleTeal: "tecnológico",
-    text: "Recibe orientación y asistencia técnica para resolver dudas sobre el funcionamiento de Apphouse.",
+    index: 5,
+    eyebrow: "En tu esquina",
+    title: "Respaldo sin hablarte en chino",
+    text: "Si te atoras al subir una foto o configurar algo, nuestro equipo te echa la mano clarito y al grano.",
   },
-] as const;
+];
 
 /**
- * Sección 2 (Fondo con diseño geométrico `back_obtienes.png`):
- * ¿Qué obtienes con Apphouse? + Selector interactivo de establecimientos con marca propia.
+ * Sección 2 · Fondo sólido #6c25c7 (Morado Claro oficial), limpio sin formas de fondo.
  */
 export function Sectors() {
   const [activeId, setActiveId] = useState<SectorId>("restaurante");
@@ -96,31 +100,41 @@ export function Sectors() {
     <section
       id="establecimientos"
       aria-labelledby="establecimientos-titulo"
-      className="relative overflow-hidden border-b border-slate-200/80 text-[#0f172a]"
+      className="bg-lucha-dark relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      <AnimatedPolyBg />
+      {/* Fondo ilustrado de la arena ajustado al contenedor y moviéndose con el scroll */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/media/backgrounds/fondo-lucha.jpg"
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#1b1433]/48" />
+
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
         <SectionHeading
           id="establecimientos-titulo"
-          tone="light"
+          theme="on-purple"
           align="center"
-          eyebrow="¿Qué obtienes con Apphouse?"
-          title="Tu negocio, tu marca, tu propia app de pedidos"
-          subtitle="Ofrece a tus clientes una forma directa de consultar tu catálogo y realizar pedidos desde una aplicación con tu identidad."
+          eyebrow="¡Ponte al pedo con tu negocio!"
+          title="Todo el equipo en tu esquina pa' vender directo"
+          subtitle="Sin enredos ni mordidas: te armamos tu propio canal para que tus clientes del barrio te pidan directo a ti y toda la ganancia se quede en casa."
         />
 
-        {/* ---------- 5 tarjetas del alcance de Apphouse ---------- */}
+        {/* ---------- 5 tarjetas del equipo Ponte al Pedo ---------- */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {WHAT_YOU_GET.map((item, idx) => (
-            <Reveal key={item.titleDark} delay={idx * 0.05} className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-xs transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-md">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.svg} alt="" aria-hidden className="size-12 shrink-0 object-contain" />
-                <h3 className="h-card mt-5 text-[1.1rem] leading-[1.22]">
-                  <span className="block text-[#0f172a]">{item.titleDark}</span>
-                  <span className="block text-[#1995ad]">{item.titleTeal}</span>
+            <Reveal key={item.title} delay={idx * 0.05} className="h-full">
+              <article className="cartel-card flex h-full flex-col rounded-2xl bg-[#f6f2f9] p-5 transition-transform duration-200 hover:-translate-y-1">
+                <ObtienesIcon index={item.index} />
+                <p className="font-display mt-4 text-[0.76rem] font-extrabold uppercase tracking-[0.07em] text-[#f62566]">
+                  {item.eyebrow}
+                </p>
+                <h3 className="h-card mt-1 text-[1.12rem] leading-[1.2] text-[#1b1433]">
+                  {item.title}
                 </h3>
-                <p className="mt-3 text-[0.88rem] leading-relaxed text-[#475569]">{item.text}</p>
+                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-[#1b1433]/80">{item.text}</p>
               </article>
             </Reveal>
           ))}
@@ -128,23 +142,24 @@ export function Sectors() {
 
         {/* ---------- Selector interactivo de giros ---------- */}
         <Reveal delay={0.1}>
-          <div className="mt-8 rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-md backdrop-blur-xs sm:p-7 lg:p-8">
+          <div className="cartel-card mt-10 rounded-3xl bg-[#f6f2f9] p-5 sm:p-7 lg:p-8">
             <div className="relative">
-              {/* Encabezado y pestañas comprimidos a la izquierda para dejar espacio al celular grande a la derecha */}
               <div className="lg:pr-[370px] xl:pr-[430px]">
                 <div>
-                  <p className="eyebrow text-[#1995ad]">Adaptable al giro comercial</p>
-                  <h3 className="h-card mt-1 text-[1.35rem] text-[#0f172a] sm:text-[1.55rem]">
-                    Tu negocio es diferente.
+                  <p className="font-display text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[#f62566]">
+                    Pa&apos; todo tipo de changarro
+                  </p>
+                  <h3 className="h-card mt-1 text-[1.4rem] text-[#1b1433] sm:text-[1.65rem]">
+                    Fonda, estética, tlapalería o refaccionaria:
                     <br />
-                    Tu aplicación también debería serlo.
+                    tu app se viste con los colores de tu negocio.
                   </h3>
                 </div>
 
                 <div
                   role="tablist"
-                  aria-label="Tipo de establecimiento"
-                  className="no-scrollbar mt-4 grid grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:items-center"
+                  aria-label="Tipo de negocio"
+                  className="no-scrollbar mt-4 grid grid-cols-2 gap-2.5 lg:flex lg:flex-wrap lg:items-center"
                 >
                   {sectors.map((item, index) => {
                     const selected = item.id === activeId;
@@ -163,16 +178,11 @@ export function Sectors() {
                         tabIndex={selected ? 0 : -1}
                         onClick={() => setActiveId(item.id)}
                         onKeyDown={(event) => onTabKeyDown(event, index)}
-                        style={
-                          !selected
-                            ? ({ "--shimmer-delay": `${index * 0.7}s` } as React.CSSProperties)
-                            : undefined
-                        }
                         className={cn(
-                          "group relative inline-flex items-center gap-2.5 rounded-2xl border-0 px-4 py-2.5 text-left transition-all duration-300",
+                          "group relative inline-flex items-center gap-2.5 rounded-xl border-2 px-4 py-2.5 text-left transition-all duration-150",
                           selected
-                            ? "bg-[#1995ad]/12 text-[#1e56a0] ring-1 ring-inset ring-[#1995ad]/45 shadow-[0_6px_18px_-6px_rgba(25,149,173,0.18)]"
-                            : "shimmer-subtle bg-slate-50/80 text-[#475569] ring-1 ring-inset ring-slate-200/90 hover:-translate-y-0.5 hover:bg-white hover:text-[#0f172a] hover:ring-[#1995ad]/45 hover:shadow-xs",
+                            ? "border-[#1b1433] bg-[#fbd304] text-[#1b1433] shadow-[3px_3px_0px_#1b1433]"
+                            : "border-[#1b1433]/25 bg-[#f6f2f9] text-[#1b1433]/80 hover:-translate-y-0.5 hover:border-[#1b1433] hover:text-[#1b1433]",
                         )}
                       >
                         <span className="flex min-w-0 items-center gap-2">
@@ -181,14 +191,14 @@ export function Sectors() {
                             className={cn(
                               "shrink-0 transition-colors",
                               selected
-                                ? "text-[#1e56a0]"
-                                : "text-[#1995ad]/75 group-hover:text-[#1995ad]",
+                                ? "text-[#1b1433]"
+                                : "text-[#6c25c7] group-hover:text-[#f62566]",
                             )}
                           />
                           <span
                             className={cn(
-                              "whitespace-nowrap text-[0.94rem] tracking-[-0.01em]",
-                              selected ? "font-bold text-[#1e56a0]" : "font-medium",
+                              "whitespace-nowrap text-[0.93rem] tracking-[-0.01em]",
+                              selected ? "font-extrabold text-[#1b1433]" : "font-semibold",
                             )}
                           >
                             {item.name}
@@ -200,14 +210,14 @@ export function Sectors() {
                 </div>
               </div>
 
-              {/* ---------- Panel del sector: Fotografía a todo lo ancho + Identidad arriba-izquierda + Celular grande sobresaliendo a la derecha ---------- */}
+              {/* ---------- Panel del sector ---------- */}
               <div
                 role="tabpanel"
                 id="panel-establecimiento"
                 aria-labelledby={`tab-${activeId}`}
                 className="mt-6"
               >
-                <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl bg-slate-900 p-5 pb-[375px] sm:flex-row sm:items-center sm:justify-between sm:p-7 sm:pb-[395px] lg:block lg:h-[470px] lg:p-0">
+                <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl border-2 border-[#1b1433] bg-[#1b1433] p-5 pb-[375px] sm:flex-row sm:items-center sm:justify-between sm:p-7 sm:pb-[395px] lg:block lg:h-[470px] lg:p-0">
                   <AnimatePresence initial={false}>
                     <motion.div
                       key={activeId}
@@ -226,12 +236,9 @@ export function Sectors() {
                     </motion.div>
                   </AnimatePresence>
 
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 bg-linear-to-b from-slate-950/75 via-slate-950/40 to-slate-950/85 lg:bg-linear-to-r lg:from-slate-950/80 lg:via-slate-950/30 lg:to-slate-950/45"
-                  />
+                  <div aria-hidden className="absolute inset-0 bg-[#1b1433]/65" />
 
-                  {/* Identidad visual en la app (arriba a la izquierda dentro del recuadro de fondo) */}
+                  {/* Identidad visual en la app */}
                   <div className="relative z-10 shrink-0 lg:absolute lg:left-7 lg:top-7">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div
@@ -240,10 +247,10 @@ export function Sectors() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.3, ease: EASE }}
-                        className="w-full max-w-[260px] rounded-2xl border border-white/25 bg-white/92 p-3.5 shadow-lg backdrop-blur-md sm:w-[260px] lg:w-[280px]"
+                        className="cartel-card-sm w-full max-w-[260px] rounded-2xl bg-[#f6f2f9] p-3.5 sm:w-[260px] lg:w-[280px]"
                       >
-                        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.13em] text-[#1995ad]">
-                          Identidad visual en la app
+                        <p className="font-gin text-[0.78rem] tracking-wider text-[#6c25c7]">
+                          Así luce tu marca en la app
                         </p>
                         <div className="mt-2 flex items-center gap-3">
                           {sector.theme.logo ? (
@@ -251,12 +258,12 @@ export function Sectors() {
                             <img
                               src={sector.theme.logo}
                               alt={`Logotipo de ${sector.theme.brand}`}
-                              className="size-12 shrink-0 rounded-xl object-cover shadow-xs"
+                              className="size-12 shrink-0 rounded-xl border border-[#1b1433]/15 object-cover"
                             />
                           ) : (
                             <span
                               aria-hidden
-                              className="grid size-11 shrink-0 place-items-center rounded-xl font-display text-base font-bold shadow-xs"
+                              className="grid size-11 shrink-0 place-items-center rounded-xl font-display text-base font-extrabold"
                               style={{
                                 backgroundColor: sector.theme.primary,
                                 color: sector.theme.onPrimary,
@@ -266,42 +273,42 @@ export function Sectors() {
                             </span>
                           )}
                           <div className="min-w-0">
-                            <p className="h-card truncate text-[1.2rem] text-[#0f172a]">
+                            <p className="h-card truncate text-[1.2rem] text-[#1b1433]">
                               {sector.theme.brand}
                             </p>
-                            <p className="truncate text-xs font-medium text-[#475569]">
+                            <p className="truncate text-xs font-medium text-[#1b1433]/75">
                               {sector.theme.tagline}
                             </p>
                           </div>
                         </div>
 
-                        <div className="mt-3 flex items-center gap-2.5 border-t border-slate-200/80 pt-2.5">
+                        <div className="mt-3 flex items-center gap-2.5 border-t border-[#1b1433]/15 pt-2.5">
                           <span className="flex -space-x-1.5" aria-hidden>
                             {[
                               sector.theme.primary,
-                              sector.products[0]?.photoColor ?? "#a48367",
-                              "#ffffff",
-                              "#111827",
+                              sector.products[0]?.photoColor ?? "#6c25c7",
+                              "#f6f2f9",
+                              "#1b1433",
                             ].map((color, index) => (
                               <span
                                 key={`${color}-${index}`}
-                                className="size-5 rounded-full ring-2 ring-white"
+                                className="size-5 rounded-full ring-2 ring-[#f6f2f9]"
                                 style={{
                                   backgroundColor: color,
-                                  boxShadow: "inset 0 0 0 1px rgba(15,23,42,0.15)",
+                                  boxShadow: "inset 0 0 0 1px rgba(27,20,51,0.25)",
                                 }}
                               />
                             ))}
                           </span>
-                          <span className="text-[11px] font-medium text-[#475569]">
-                            Colores de tu marca en la app
+                          <span className="text-[11px] font-semibold text-[#1b1433]/80">
+                            Los colores propios de tu negocio
                           </span>
                         </div>
                       </motion.div>
                     </AnimatePresence>
                   </div>
 
-                  {/* Indicador animado "¡Pruébala aquí!" a la izquierda del celular sobre el recuadro de fondo */}
+                  {/* Indicador animado "¡Pícale aquí!" */}
                   <AnimatePresence>
                     {!hasInteracted ? (
                       <motion.div
@@ -317,12 +324,12 @@ export function Sectors() {
                     ) : null}
                   </AnimatePresence>
 
-                  {/* Descripción del giro (al lado del bloque de identidad visual en tablet/móvil, abajo a la izquierda en escritorio) */}
-                  <div className="relative z-10 min-w-0 flex-1 text-white lg:absolute lg:inset-x-0 lg:bottom-0 lg:max-w-[30rem] lg:p-8 xl:max-w-[34rem]">
+                  {/* Descripción del giro */}
+                  <div className="relative z-10 min-w-0 flex-1 text-[#f6f2f9] lg:absolute lg:inset-x-0 lg:bottom-0 lg:max-w-[30rem] lg:p-8 xl:max-w-[34rem]">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.p
                         key={activeId}
-                        className="font-sans text-[1.05rem] font-normal leading-snug tracking-[-0.01em] sm:text-[1.15rem] lg:text-[1.35rem]"
+                        className="font-sans text-[1.05rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.15rem] lg:text-[1.32rem]"
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
@@ -334,7 +341,7 @@ export function Sectors() {
                   </div>
                 </div>
 
-                {/* Celular en móvil (enmarcado dentro del fondo alargado sin quedar flotando afuera) */}
+                {/* Celular en móvil */}
                 <div className="relative z-20 -mt-[345px] flex flex-col items-center sm:-mt-[365px] lg:hidden">
                   <AnimatePresence>
                     {!hasInteracted ? (
@@ -360,12 +367,12 @@ export function Sectors() {
                   />
                 </div>
 
-                <p className="mt-4 text-center text-xs font-normal text-slate-400 lg:mt-2.5 lg:text-left">
-                  Marcas y datos ficticios.
+                <p className="mt-4 text-center text-xs font-medium text-[#1b1433]/65 lg:mt-2.5 lg:text-left">
+                  Negocios y precios de ejemplo para que la cales.
                 </p>
               </div>
 
-              {/* Celular grande en escritorio: recorrido hacia la izquierda para mejor encuadre */}
+              {/* Celular grande en escritorio */}
               <div className="pointer-events-auto absolute bottom-8 right-12 z-20 hidden flex-col items-center lg:flex xl:right-24">
                 <SectorPhone
                   sectorId={activeId}
@@ -395,21 +402,21 @@ function InteractivePhoneCallout({ direction = "right" }: { direction?: "right" 
       }
       transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
       className={cn(
-        "relative flex items-center drop-shadow-[0_10px_22px_rgba(0,0,0,0.42)]",
+        "relative flex items-center",
         isRight ? "flex-row" : "mb-2.5 flex-col",
       )}
     >
-      <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/70 bg-white px-4 py-2 text-[0.82rem] font-bold text-[#1e56a0] shadow-[0_0_16px_rgba(45,212,191,0.4)]">
-        <MousePointerClick size={16} className="text-[#1995ad]" />
-        <span>¡Pruébala aquí!</span>
+      <div className="relative z-10 inline-flex items-center gap-2 rounded-full border-2 border-[#1b1433] bg-[#fbd304] px-4 py-2 text-[0.82rem] font-extrabold text-[#1b1433] shadow-[3px_3px_0px_#1b1433]">
+        <MousePointerClick size={16} className="text-[#f62566]" />
+        <span>¡Pícale aquí!</span>
       </div>
       <span
         aria-hidden
         className={cn(
-          "z-20 size-3 rotate-45 bg-white",
+          "z-20 size-3 rotate-45 bg-[#fbd304]",
           isRight
-            ? "-ml-[9px] border-r border-t border-[#2dd4bf]/70"
-            : "-mt-[7px] border-b border-r border-[#2dd4bf]/70",
+            ? "-ml-[8px] border-r-2 border-t-2 border-[#1b1433]"
+            : "-mt-[7px] border-b-2 border-r-2 border-[#1b1433]",
         )}
       />
     </motion.div>

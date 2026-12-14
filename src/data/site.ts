@@ -1,27 +1,29 @@
 import { OFFICIAL_URL } from "./plans";
 
 export const site = {
-  name: "Apphouse",
-  concept: "Tu propio canal de pedidos, con tu marca",
+  name: "Ponte al Pedo",
+  slogan: "Lánzate desde la tercera cuerda con tu app, sin comisiones gandallas.",
+  concept: "Sube tu negocio al ring con tu propia app de pedidos",
   officialUrl: OFFICIAL_URL,
   prototypeNotice:
-    "Las marcas de comercios, menús, pedidos y direcciones mostrados en los simuladores interactivos son ejemplos ilustrativos.",
+    "Los nombres de negocios, menús, pedidos y direcciones de los simuladores son ejemplos ficticios para que veas cómo se luce tu marca.",
 };
 
 export const navLinks = [
-  { id: "establecimientos", label: "¿Qué incluye?" },
-  { id: "como-funciona", label: "¿Cómo funciona?" },
-  { id: "beneficios", label: "Pilares" },
-  { id: "planes", label: "Paquete y precio" },
-  { id: "preguntas", label: "Preguntas frecuentes" },
+  { id: "establecimientos", label: "¿Qué te llevas?" },
+  { id: "como-funciona", label: "¿Cómo jala?" },
+  { id: "beneficios", label: "Las 4 llaves" },
+  { id: "planes", label: "Cuánto sale" },
+  { id: "activacion", label: "Cómo arrancas" },
+  { id: "preguntas", label: "Dudas" },
 ] as const;
 
 export const footerLinks = [
   { id: "inicio", label: "Inicio" },
-  { id: "establecimientos", label: "Tu marca y giros" },
-  { id: "como-funciona", label: "Cómo funciona y herramientas" },
-  { id: "beneficios", label: "Los cuatro pilares" },
+  { id: "establecimientos", label: "¿Qué te llevas y giros?" },
+  { id: "como-funciona", label: "¿Cómo jala el sistema?" },
+  { id: "beneficios", label: "Las cuatro llaves" },
   { id: "planes", label: "Paquete y precio" },
-  { id: "activacion", label: "Activación del servicio" },
-  { id: "preguntas", label: "Preguntas frecuentes" },
+  { id: "activacion", label: "Cómo arrancas" },
+  { id: "preguntas", label: "Dudas frecuentes" },
 ] as const;

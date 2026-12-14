@@ -1,11 +1,15 @@
 "use client";
 
-import { AnimatedActivacionBg } from "@/components/ui/AnimatedActivacionBg";
+import { LuchaCheckBadge, PilarIcon } from "@/components/ui/PonteIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Sticker } from "@/components/ui/Sticker";
 
 type PillarItem = {
-  svg: string;
+  index: 1 | 2 | 3 | 4;
+  stripeColor: string;
+  checkTone: "yellow" | "pink" | "purple";
+  eyebrowColor: string;
   eyebrow: string;
   title: string;
   bullets: readonly [string, string, string];
@@ -13,93 +17,121 @@ type PillarItem = {
 
 const PILLARS: readonly PillarItem[] = [
   {
-    svg: "/media/brand/pilar_01_control.svg",
-    eyebrow: "Autogestión total",
-    title: "Control del establecimiento",
+    index: 1,
+    stripeColor: "#6c25c7",
+    checkTone: "purple",
+    eyebrowColor: "text-[#6c25c7]",
+    eyebrow: "Tú mandas en tu esquina",
+    title: "Control total de tu changarro",
     bullets: [
-      "Catálogo y precios al día.",
-      "Pedidos y entregas en orden.",
-      "Accesos definidos para cada colaborador.",
+      "Cambias productos, fotos y precios al momento.",
+      "Tus pedidos y entregas en orden, sin papelitos perdidos.",
+      "Permisos separados para tu cajero, cocina o encargado.",
     ],
   },
   {
-    svg: "/media/brand/pilar_02_sin_comisiones.svg",
-    eyebrow: "Directo hacia el cliente",
-    title: "Canal propio de venta",
+    index: 2,
+    stripeColor: "#f62566",
+    checkTone: "pink",
+    eyebrowColor: "text-[#f62566]",
+    eyebrow: "Cero apps vividoras",
+    title: "Trato directo con tu cliente",
     bullets: [
-      "Venta directa en su app.",
-      "Con la marca del establecimiento.",
-      "Sin comisiones de intermediación.",
+      "El vecino te compra directo en tu propia app.",
+      "Tu nombre y tus colores al frente, sin anunciar a tu competencia.",
+      "0% de comisión por venta: toda tu ganancia es tuya.",
     ],
   },
   {
-    svg: "/media/brand/pilar_03_decisiones.svg",
-    eyebrow: "Estadísticas reales",
-    title: "Información para tomar decisiones",
+    index: 3,
+    stripeColor: "#1b1433",
+    checkTone: "yellow",
+    eyebrowColor: "text-[#6c25c7]",
+    eyebrow: "Cuentas claras",
+    title: "Números reales pa' decidir mejor",
     bullets: [
-      "Ventas y ticket promedio.",
-      "Productos más vendidos.",
-      "Horas pico y consumidores.",
+      "Checa cuánto vendiste en el día y cuánto gasta cada cliente.",
+      "Mira qué productos vuelan y cuáles nomás no se mueven.",
+      "Conoce tus horas pico y quiénes son tus clientes de siempre.",
     ],
   },
   {
-    svg: "/media/brand/pilar_04_crecimiento.svg",
-    eyebrow: "Expansión con datos",
-    title: "Un aliado para planear el crecimiento",
+    index: 4,
+    stripeColor: "#f62566",
+    checkTone: "pink",
+    eyebrowColor: "text-[#f62566]",
+    eyebrow: "Sube de categoría",
+    title: "Un aliado pa' crecer el negocio",
     bullets: [
-      "Mejorar la oferta y colocar promociones.",
-      "Organizar recursos y turnos.",
-      "Evaluar zonas.",
+      "Arma promociones en los días flojos para mover la caja.",
+      "Organiza mejor tus turnos, tu cocina y a tus repartidores.",
+      "Ubica por qué colonias te piden más para abrir nueva ruta.",
     ],
   },
 ];
 
 /**
- * Sección 4 (Fondo con diseño geométrico `back_activacion.png`):
- * Los cuatro pilares de Apphouse alineados con la presentación comercial (2026-11-25),
- * usando los iconos SVG oficiales y lectura limpia en bullets sin saturar de mockups.
+ * Sección 4 · Fondo sólido #fbd304 (Amarillo oficial) + Giro 360° animado del isotipo.
  */
 export function Benefits() {
   return (
     <section
       id="beneficios"
       aria-labelledby="beneficios-titulo"
-      className="relative overflow-hidden border-b border-slate-200/80 text-[#0f172a]"
+      className="bg-lucha-yellow relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      <AnimatedActivacionBg />
+      {/* Stickers distribuidos en márgenes */}
+      <Sticker
+        name="sticker-12"
+        className="absolute left-4 top-12 z-0 hidden w-24 -rotate-12 lg:block xl:left-12 xl:w-32"
+      />
+      <Sticker
+        name="sparkle-3"
+        className="absolute left-32 top-8 z-0 hidden w-7 xl:left-44 xl:block"
+      />
+      <Sticker
+        name="sticker-14"
+        className="absolute right-4 top-12 z-0 hidden w-24 rotate-10 lg:block xl:right-12 xl:w-32"
+      />
+      <Sticker
+        name="sticker-27"
+        className="absolute bottom-10 left-4 z-0 hidden w-24 -rotate-6 xl:left-10 xl:block xl:w-28"
+      />
+      <Sticker
+        name="sticker-28"
+        className="absolute bottom-10 right-4 z-0 hidden w-24 rotate-12 xl:right-10 xl:block xl:w-28"
+      />
+
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
         <div className="flex flex-col items-center text-center">
           <SectionHeading
             id="beneficios-titulo"
-            tone="light"
+            theme="on-yellow"
             align="center"
-            eyebrow="¿Para qué sirve?"
-            title="Los cuatro pilares de Apphouse"
-            subtitle="Control total de tu operación, un canal directo con tu marca e información clara para impulsar tu establecimiento."
+            eyebrow="¿Pa' qué te sirve?"
+            title="Las cuatro llaves de Ponte al Pedo"
+            subtitle="Hazles la quebradora a las comisiones pasadas de lanza y toma las riendas completas de tus pedidos."
           />
         </div>
 
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
           {PILLARS.map((pillar, idx) => (
             <Reveal key={pillar.title} delay={(idx % 2) * 0.06} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 shadow-[0_12px_32px_-14px_rgba(15,23,42,0.12)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1995ad]/45 hover:shadow-md">
-                {/* Franja superior con el degradado oficial igual que en la diapositiva */}
-                <span aria-hidden className="brand-gradient-bg block h-2 w-full shrink-0" />
+              <article className="cartel-card group flex h-full flex-col overflow-hidden rounded-3xl bg-[#f6f2f9] transition-transform duration-200 hover:-translate-y-1">
+                <span
+                  aria-hidden
+                  style={{ backgroundColor: pillar.stripeColor }}
+                  className="block h-2.5 w-full shrink-0 border-b-2 border-[#1b1433]"
+                />
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex items-center gap-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={pillar.svg}
-                      alt=""
-                      aria-hidden
-                      className="size-[52px] shrink-0 object-contain"
-                    />
+                    <PilarIcon index={pillar.index} />
                     <div className="min-w-0">
-                      <p className="text-[0.82rem] font-bold tracking-tight text-[#1995ad]">
+                      <p className={`font-display text-[0.78rem] font-extrabold uppercase tracking-[0.08em] ${pillar.eyebrowColor}`}>
                         {pillar.eyebrow}
                       </p>
-                      <h3 className="h-card mt-0.5 text-[1.25rem] leading-[1.2] text-[#0f172a] sm:text-[1.35rem]">
+                      <h3 className="h-card mt-0.5 text-[1.28rem] leading-[1.18] text-[#1b1433] sm:text-[1.38rem]">
                         {pillar.title}
                       </h3>
                     </div>
@@ -109,17 +141,9 @@ export function Benefits() {
                     {pillar.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-center gap-3 text-[0.94rem] leading-snug text-[#334155]"
+                        className="flex items-center gap-3 text-[0.95rem] font-medium leading-snug text-[#1b1433]"
                       >
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#1995ad]/14">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/media/brand/check.svg"
-                            alt=""
-                            aria-hidden
-                            className="h-2.5 w-3 object-contain"
-                          />
-                        </span>
+                        <LuchaCheckBadge tone={pillar.checkTone} />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -131,9 +155,8 @@ export function Benefits() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <p className="max-w-2xl rounded-2xl border border-slate-200/85 bg-white/90 px-4 py-1.5 text-center text-xs leading-relaxed text-slate-600 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.18)] backdrop-blur-md sm:rounded-full">
-            Apphouse apoya la planeación y las decisiones del establecimiento; no garantiza su
-            resultado.
+          <p className="max-w-2xl rounded-2xl border-2 border-[#1b1433] bg-[#1b1433] px-5 py-2 text-center text-xs font-medium leading-relaxed text-[#fbd304] sm:rounded-full">
+            Ponte al Pedo te da las herramientas y números para organizar tu negocio; los resultados dependen de tu operación diaria.
           </p>
         </div>
       </div>

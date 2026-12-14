@@ -1,10 +1,8 @@
 /**
- * ESTABLECIMIENTOS DE EJEMPLO
+ * ESTABLECIMIENTOS DE EJEMPLO · PONTE AL PEDO
  * ------------------------------------------------------------------
  * Todas las marcas, productos y precios de este archivo son FICTICIOS y se
- * usan solo para ilustrar cómo una app puede adoptar la identidad de un
- * negocio. No describen clientes reales de Apphouse ni afirman compatibilidad
- * con requisitos especializados de ningún giro.
+ * usan solo para ilustrar cómo una app adopta la identidad del negocio.
  */
 
 export type SectorId = "restaurante" | "belleza" | "ferreteria" | "autopartes";
@@ -68,9 +66,9 @@ export const sectors: Sector[] = [
   {
     id: "restaurante",
     index: "01",
-    name: "Restaurante",
+    name: "Fonda y comida",
     description:
-      "El menú del día, las categorías y las fotografías de cada platillo, presentados con el carácter de la casa.",
+      "Tu menú del día, tus paquetes y tus fotos antojables, listos para que los vecinos te pidan directo sin regalarle tajada a nadie.",
     accent: "#ee8260",
     userName: "Jorge",
     branch: "Av. Reforma",
@@ -173,9 +171,9 @@ export const sectors: Sector[] = [
   {
     id: "belleza",
     index: "02",
-    name: "Cosméticos",
+    name: "Estética y belleza",
     description:
-      "Un catálogo cuidado, ordenado por línea y con el tono de la marca, para que cada producto se vea como en el aparador.",
+      "Tus cremas, tintes y productos ordenaditos con tu marca, para que tus clientas de siempre te compren desde su celular.",
     accent: "#c2587c",
     userName: "Sofía",
     branch: "Centro",
@@ -242,9 +240,9 @@ export const sectors: Sector[] = [
   {
     id: "ferreteria",
     index: "03",
-    name: "Ferretería",
+    name: "Tlapalería y ferre",
     description:
-      "Herramientas y materiales organizados por categoría, con precios visibles y pedidos listos para preparar en mostrador.",
+      "Herramienta y material con precios al día para que el maestro o el vecino pida lo que le urge y salga directo de tu mostrador.",
     accent: "#e2a21b",
     userName: "Carlos",
     branch: "Mayorazgo",
@@ -311,9 +309,9 @@ export const sectors: Sector[] = [
   {
     id: "autopartes",
     index: "04",
-    name: "Autopartes",
+    name: "Refaccionaria",
     description:
-      "Refacciones presentadas con claridad, para que tus clientes encuentren la pieza y la pidan directamente a tu mostrador.",
+      "Balatas, aceites y piezas bien acomodadas para que el taller de la colonia te pida de volada sin andar dando vueltas.",
     accent: "#5b8def",
     userName: "Mateo",
     branch: "4 Poniente",

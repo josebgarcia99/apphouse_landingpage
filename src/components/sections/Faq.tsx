@@ -4,16 +4,14 @@ import { Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useMotionPref } from "@/components/providers/MotionProvider";
-import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Sticker } from "@/components/ui/Sticker";
 import { faq } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
 /**
- * Sección 8 (Fondo con diseño geométrico `back_preguntas.png`):
- * Preguntas frecuentes en cuadrícula de 2 columnas con tarjetas blancas,
- * fiel a la maqueta oficial de Apphouse.
+ * Sección 7 · Fondo sólido #fbd304 (Amarillo oficial), limpio sin formas de fondo.
  */
 export function Faq() {
   const { reduced } = useMotionPref();
@@ -23,21 +21,40 @@ export function Faq() {
     <section
       id="preguntas"
       aria-labelledby="preguntas-titulo"
-      className="bg-section-plain relative border-b border-slate-200/80 text-[#0f172a]"
+      className="bg-lucha-yellow relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      <div className="container-x py-20 sm:py-24 lg:py-28">
+      {/* Stickers distribuidos en márgenes */}
+      <Sticker
+        name="sticker-29"
+        className="absolute left-4 top-10 z-0 hidden w-24 -rotate-10 lg:block xl:left-12 xl:w-28"
+      />
+      <Sticker
+        name="sticker-30"
+        className="absolute right-4 top-10 z-0 hidden w-28 rotate-8 lg:block xl:right-12 xl:w-36"
+      />
+      <Sticker
+        name="sparkle-6"
+        className="absolute right-36 top-12 z-0 hidden w-7 xl:right-52 xl:block"
+      />
+      <Sticker
+        name="sticker-21"
+        className="absolute bottom-8 left-4 z-0 hidden w-28 rotate-6 xl:left-10 xl:block xl:w-36"
+      />
+      <Sticker
+        name="sticker-13"
+        className="absolute bottom-8 right-4 z-0 hidden w-28 -rotate-8 xl:right-10 xl:block xl:w-36"
+      />
+
+      <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
         <div className="flex flex-col items-center text-center">
           <SectionHeading
             id="preguntas-titulo"
-            tone="light"
+            theme="on-yellow"
             align="center"
-            eyebrow="Resolvemos tus dudas antes de contratar"
-            title="Preguntas frecuentes"
-            subtitle="Haz clic en cada pregunta para conocer los detalles sobre tu marca, las herramientas, el paquete y la operación."
+            eyebrow="Hablando al chile"
+            title="Dudas frecuentes antes de subir al ring"
+            subtitle="Pícale a cada pregunta para ver cómo funciona tu app, cuánto sale y cómo despachas tus pedidos."
           />
-          <div className="mt-4">
-            <DemoBadge tone="light">Interactivo · Haz clic en «+» para desplegar cada respuesta</DemoBadge>
-          </div>
         </div>
 
         <Reveal delay={0.08}>
@@ -48,10 +65,10 @@ export function Faq() {
                 <li
                   key={item.id}
                   className={cn(
-                    "self-start rounded-2xl border bg-white/95 shadow-xs backdrop-blur-xs transition-all duration-300",
+                    "self-start rounded-2xl border-2 border-[#1b1433] bg-[#f6f2f9] transition-all duration-200",
                     isOpen
-                      ? "border-[#1995ad] shadow-md"
-                      : "border-slate-200/90 hover:border-[#1995ad]/50 hover:shadow-sm",
+                      ? "shadow-[5px_5px_0px_#1b1433]"
+                      : "shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5",
                   )}
                 >
                   <h3>
@@ -63,19 +80,19 @@ export function Faq() {
                       onClick={() => setOpen((state) => ({ ...state, [item.id]: !isOpen }))}
                       className="group flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
                     >
-                      <span className="h-card text-[1.02rem] text-[#0f172a] sm:text-[1.1rem]">
+                      <span className="h-card text-[1.04rem] text-[#1b1433] sm:text-[1.12rem]">
                         {item.question}
                       </span>
                       <span
                         aria-hidden
                         className={cn(
-                          "grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300",
+                          "grid size-9 shrink-0 place-items-center rounded-xl border-2 border-[#1b1433] transition-all duration-200",
                           isOpen
-                            ? "brand-gradient-bg rotate-45 border-transparent text-white shadow-xs"
-                            : "border-slate-300 bg-slate-50 text-[#1995ad] group-hover:border-[#1995ad] group-hover:bg-[#f0fdfa]",
+                            ? "rotate-45 bg-[#f62566] text-[#f6f2f9]"
+                            : "bg-[#fbd304] text-[#1b1433] group-hover:bg-[#6c25c7] group-hover:text-[#f6f2f9]",
                         )}
                       >
-                        <Plus size={17} />
+                        <Plus size={18} strokeWidth={2.6} />
                       </span>
                     </button>
                   </h3>
@@ -89,9 +106,9 @@ export function Faq() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: reduced ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: reduced ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <div className="space-y-2.5 border-t border-slate-100 px-5 pb-6 pt-4 text-sm leading-relaxed text-[#475569] sm:px-6">
+                        <div className="space-y-2.5 border-t-2 border-[#1b1433]/15 px-5 pb-6 pt-4 text-sm leading-relaxed text-[#1b1433]/85 sm:px-6">
                           {item.answer.map((paragraph) => (
                             <p key={paragraph}>{paragraph}</p>
                           ))}

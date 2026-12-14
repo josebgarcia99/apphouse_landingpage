@@ -3,15 +3,6 @@ import localFont from "next/font/local";
 import { Providers } from "@/components/providers/Providers";
 import "./globals.css";
 
-// Tipografías locales de respaldo por si no hay conexión a Google Fonts.
-const bricolage = localFont({
-  src: "../fonts/BricolageGrotesque-Variable.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
-
 const figtree = localFont({
   src: "../fonts/Figtree-Variable.woff2",
   variable: "--font-figtree",
@@ -21,14 +12,14 @@ const figtree = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Apphouse · Tu propio canal de pedidos, con tu marca",
+  title: "Ponte al Pedo · Lánzate desde la tercera cuerda con tu app, sin comisiones gandallas",
   description:
-    "Servicio tecnológico por licenciamiento mensual: aplicación con la marca de tu establecimiento, aplicación para repartidores, panel web y aplicación de gestión.",
+    "Sube tu negocio al ring con tu propia app de pedidos, con tu nombre y tus colores. Cero comisiones gandallas sobre tus ventas, panel de control y app para tus repartidores.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ececec",
+  themeColor: "#1b1433",
   width: "device-width",
   initialScale: 1,
 };
@@ -39,13 +30,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-MX" className={`${bricolage.variable} ${figtree.variable}`}>
+    <html lang="es-MX" className={figtree.variable}>
       <head>
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://use.typekit.net/mcn8kpa.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
         />
       </head>
       <body>

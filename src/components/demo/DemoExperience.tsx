@@ -10,20 +10,14 @@ import { CourierScreen } from "@/components/appui/CourierScreen";
 import { TrackingScreen } from "@/components/appui/TrackingScreen";
 import { BrowserFrame } from "@/components/devices/BrowserFrame";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
-import { ApphouseLogo } from "@/components/ui/ApphouseLogo";
 import { DemoBadge } from "@/components/ui/DemoBadge";
+import { PonteLogo } from "@/components/ui/PonteLogo";
 import { restaurant } from "@/data/sectors";
 import { OrderSimProvider, useOrderSim } from "@/lib/order-sim";
 import { cn } from "@/lib/utils";
 
 type DemoExperienceProps = { open: boolean; onClose: () => void };
 
-/**
- * DEMOSTRACIÓN LOCAL
- * Experiencia navegable a pantalla completa: catálogo → carrito → pedido →
- * panel de gestión → cambios de estado → seguimiento. Todo ocurre en el estado
- * local del navegador; no se piden datos ni se envía nada a ningún servidor.
- */
 export default function DemoExperience({ open, onClose }: DemoExperienceProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -34,7 +28,6 @@ export default function DemoExperience({ open, onClose }: DemoExperienceProps) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  // Evita que la página de fondo se desplace mientras la demo está abierta.
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -57,7 +50,7 @@ export default function DemoExperience({ open, onClose }: DemoExperienceProps) {
 type CustomerView = "catalog" | "cart" | "tracking";
 type DeviceTab = "cliente" | "panel" | "repartidor";
 
-const GUIDE_STEPS = ["Catálogo", "Carrito", "Pedido", "Gestión", "Seguimiento"];
+const GUIDE_STEPS = ["Menú", "Carrito", "Pedido", "Tu negocio", "Reparto"];
 
 function DemoInner({ onClose }: { onClose: () => void }) {
   const sim = useOrderSim();
@@ -66,29 +59,28 @@ function DemoInner({ onClose }: { onClose: () => void }) {
   const order = sim.order;
   const theme = restaurant.theme;
 
-  // Paso de la guía e instrucción según el estado de la simulación.
   let step = 0;
-  let instruction = "Explora el catálogo de Brasa Norte y agrega productos con el botón «+».";
+  let instruction = "Cala el menú de Brasa Norte y agrega platillos con el botón «+».";
   if (!order && sim.cartCount > 0) {
     step = 1;
-    instruction = "Abre el carrito, ajusta las cantidades y confirma tu pedido ficticio.";
+    instruction = "Abre el carrito, ajusta lo que vas a pedir y manda tu pedido de prueba.";
   }
   if (order) {
     if (order.status === "nuevo") {
       step = 2;
-      instruction = "El pedido llegó al panel de gestión. Acéptalo (o recházalo) desde el panel.";
+      instruction = "¡Ya cayó el pedido a la pantalla de tu negocio! Confírmalo para pasarlo a cocina.";
     } else if (order.status === "preparando") {
       step = 3;
-      instruction = "El pedido está en preparación. Recógelo desde la app de repartidores para salir a entregar.";
+      instruction = "El pedido se está preparando. Márcalo listo y recógelo en la app del repartidor.";
     } else if (order.status === "en_camino" || order.status === "llegando") {
       step = 4;
-      instruction = "El pedido va en camino. Observa el seguimiento en la app del cliente y confirma la entrega.";
+      instruction = "El repartidor ya va en ruta. Checa el mapa del cliente y cierra la entrega con el código.";
     } else if (order.status === "entregado") {
       step = 5;
-      instruction = "Pedido entregado. Puedes hacer otro pedido o reiniciar la demostración.";
+      instruction = "¡Pedido entregado sin soltar ni un peso de comisión por venta! Puedes reiniciar cuando quieras.";
     } else {
       step = 2;
-      instruction = "El establecimiento rechazó el pedido. Haz otro pedido o reinicia la demostración.";
+      instruction = "El negocio rechazó el pedido. Reinicia la demo para volver a calarlo.";
     }
   }
 
@@ -131,8 +123,8 @@ function DemoInner({ onClose }: { onClose: () => void }) {
   const zoom = "var(--phone-zoom, 1)";
   const devices: Record<DeviceTab, { label: string; hint: string; node: ReactNode; alert: boolean }> = {
     cliente: {
-      label: "App del cliente",
-      hint: "Catálogo, carrito y seguimiento",
+      label: "App de tu cliente",
+      hint: "Menú, carrito y mapa en vivo",
       alert: false,
       node: (
         <div className="flex flex-col items-center gap-3">
@@ -154,7 +146,7 @@ function DemoInner({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => setView("tracking")}
-              className="min-h-11 rounded-full border border-white/15 px-4 text-sm font-semibold transition-colors hover:bg-white/8"
+              className="min-h-11 rounded-full border-2 border-[#fbd304] bg-[#1b1433] px-4 text-sm font-bold text-[#fbd304] transition-colors hover:bg-[#fbd304] hover:text-[#1b1433]"
             >
               Ver seguimiento del pedido #{order.id}
             </button>
@@ -163,12 +155,12 @@ function DemoInner({ onClose }: { onClose: () => void }) {
       ),
     },
     panel: {
-      label: "Panel de gestión",
-      hint: "Recibe el pedido y cambia su estado",
+      label: "Pantalla de tu negocio",
+      hint: "Recibe el pedido y mándalo a cocina",
       alert: order?.status === "nuevo",
       node: (
         <BrowserFrame
-          label="Panel administrativo (demostración)"
+          label="Pantalla de control (demostración)"
           className="h-[min(560px,calc(590px*var(--phone-zoom,1)))] w-full max-w-[720px] max-xl:h-[540px]"
         >
           <AdminPanel order={order} onAdvance={sim.advance} onReject={sim.reject} className="h-full" />
@@ -176,14 +168,14 @@ function DemoInner({ onClose }: { onClose: () => void }) {
       ),
     },
     repartidor: {
-      label: "App de repartidores",
-      hint: "Recoge y entrega el pedido",
+      label: "App de tu repartidor",
+      hint: "Recoge y entrega con código",
       alert:
         order?.status === "preparando" ||
         order?.status === "en_camino" ||
         order?.status === "llegando",
       node: (
-        <PhoneFrame label="App de repartidores (demostración)" zoom={zoom}>
+        <PhoneFrame label="App de repartidor (demostración)" zoom={zoom}>
           <CourierScreen order={order} onAdvance={sim.advance} />
         </PhoneFrame>
       ),
@@ -192,38 +184,37 @@ function DemoInner({ onClose }: { onClose: () => void }) {
   const order3: DeviceTab[] = ["cliente", "panel", "repartidor"];
 
   return (
-    <div className="flex h-full flex-col bg-ink-950 text-paper [--phone-zoom:1] xl:[@media(max-height:900px)]:[--phone-zoom:0.86] xl:[@media(max-height:790px)]:[--phone-zoom:0.74]">
-      {/* ---------- Barra superior ---------- */}
-      <div className="shrink-0 border-b border-white/10">
+    <div className="flex h-full flex-col bg-[#1b1433] text-[#f6f2f9] [--phone-zoom:1] xl:[@media(max-height:900px)]:[--phone-zoom:0.86] xl:[@media(max-height:790px)]:[--phone-zoom:0.74]">
+      <div className="shrink-0 border-b-2 border-[#6c25c7]">
         <div className="container-x flex h-16 items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-4">
-            <ApphouseLogo className="h-7 shrink-0" markOnly title="" />
-            <h2 id="demo-titulo" className="h-card truncate text-lg sm:text-xl">
-              Demostración local
-            </h2>
+          <div className="flex min-w-0 items-center gap-3.5">
+            <PonteLogo surface="dark" className="h-9 shrink-0" title="" />
             <span className="hidden md:block">
               <DemoBadge tone="dark" interactive={false}>
-                Datos ficticios · sin datos personales
+                Simulador en vivo · Datos de ejemplo
               </DemoBadge>
             </span>
           </div>
+          <h2 id="demo-titulo" className="sr-only">
+            Simulador interactivo Ponte al Pedo
+          </h2>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={restart}
-              className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-semibold transition-colors hover:bg-white/8"
+              className="flex min-h-10 items-center gap-2 rounded-xl border-2 border-[#fbd304] bg-[#1b1433] px-4 text-sm font-bold text-[#fbd304] transition-colors hover:bg-[#fbd304] hover:text-[#1b1433]"
             >
               <RotateCcw size={14} />
-              <span className="hidden sm:inline">Reiniciar demostración</span>
+              <span className="hidden sm:inline">Reiniciar demo</span>
               <span className="sm:hidden">Reiniciar</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Cerrar la demostración"
-              className="grid size-11 place-items-center rounded-full bg-paper text-ink-950 transition-colors hover:bg-white"
+              className="grid size-10 place-items-center rounded-xl border-2 border-[#1b1433] bg-[#f62566] text-[#f6f2f9] transition-colors hover:bg-[#fbd304] hover:text-[#1b1433]"
             >
-              <X size={18} />
+              <X size={18} strokeWidth={2.6} />
             </button>
           </div>
         </div>
@@ -231,8 +222,7 @@ function DemoInner({ onClose }: { onClose: () => void }) {
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="container-x py-5 lg:py-7">
-          {/* ---------- Guía ---------- */}
-          <div className="rounded-3xl border border-white/10 bg-white/4 p-4 sm:p-5">
+          <div className="rounded-2xl border-2 border-[#6c25c7] bg-[#1b1433] p-4 sm:p-5">
             <ol className="flex gap-1.5 sm:gap-3" aria-label="Progreso de la demostración">
               {GUIDE_STEPS.map((label, index) => {
                 const done = index < step;
@@ -242,30 +232,29 @@ function DemoInner({ onClose }: { onClose: () => void }) {
                     <span
                       aria-hidden
                       className={cn(
-                        "block h-1 rounded-full transition-colors duration-500",
-                        done || current ? "bg-aqua" : "bg-white/12",
+                        "block h-1.5 rounded-full transition-colors duration-300",
+                        current ? "bg-[#fbd304]" : done ? "bg-[#f62566]" : "bg-[#f6f2f9]/15",
                       )}
                     />
                     <span
                       className={cn(
-                        "mt-2 flex items-center gap-1 truncate text-[0.72rem] font-semibold sm:text-[0.8rem]",
-                        current ? "text-paper" : done ? "text-stone" : "text-stone/80",
+                        "mt-2 flex items-center gap-1 truncate text-[0.74rem] font-bold sm:text-[0.82rem]",
+                        current ? "text-[#fbd304]" : done ? "text-[#f6f2f9]" : "text-[#f6f2f9]/55",
                       )}
                     >
-                      {done ? <Check size={12} className="shrink-0 text-aqua" /> : null}
+                      {done ? <Check size={13} strokeWidth={2.8} className="shrink-0 text-[#f62566]" /> : null}
                       <span className="truncate">{label}</span>
                     </span>
                   </li>
                 );
               })}
             </ol>
-            <p role="status" className="mt-3.5 text-[0.95rem] leading-snug text-paper/90 sm:text-base">
-              <span className="font-semibold text-aqua">Siguiente paso: </span>
+            <p role="status" className="mt-3.5 text-[0.95rem] leading-snug text-[#f6f2f9] sm:text-base">
+              <span className="font-gin tracking-wider text-[#fbd304]">Qué sigue: </span>
               {instruction}
             </p>
           </div>
 
-          {/* ---------- Escritorio amplio: tres herramientas a la vez ---------- */}
           <div className="mt-7 hidden grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-8 xl:grid">
             {order3.map((id) => (
               <div key={id} role="group" aria-label={devices[id].label} className={id === "panel" ? "min-w-0" : undefined}>
@@ -275,9 +264,8 @@ function DemoInner({ onClose }: { onClose: () => void }) {
             ))}
           </div>
 
-          {/* ---------- Móvil, tablet y laptop: una herramienta a la vez ---------- */}
           <div className="mt-5 xl:hidden">
-            <div role="tablist" aria-label="Herramientas de la demostración" className="grid grid-cols-3 gap-1 rounded-full bg-white/6 p-1">
+            <div role="tablist" aria-label="Herramientas de la demostración" className="grid grid-cols-3 gap-1.5 rounded-2xl border-2 border-[#6c25c7] bg-[#1b1433] p-1.5">
               {order3.map((id) => (
                 <button
                   key={id}
@@ -288,17 +276,17 @@ function DemoInner({ onClose }: { onClose: () => void }) {
                   aria-controls="demo-panel"
                   onClick={() => setTab(id)}
                   className={cn(
-                    "relative flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[0.8rem] font-semibold transition-colors duration-200 sm:text-sm",
-                    tab === id ? "bg-paper text-ink-950" : "text-stone hover:text-paper",
+                    "relative flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-[0.82rem] font-extrabold transition-colors duration-150 sm:text-sm",
+                    tab === id ? "bg-[#fbd304] text-[#1b1433]" : "text-[#f6f2f9]/80 hover:text-[#f6f2f9]",
                   )}
                 >
                   <span className="truncate">
-                    {id === "cliente" ? "Cliente" : id === "panel" ? "Panel" : "Repartidor"}
+                    {id === "cliente" ? "Cliente" : id === "panel" ? "Tu negocio" : "Repartidor"}
                   </span>
                   {devices[id].alert && tab !== id ? (
-                    <span className="relative flex size-2 shrink-0">
-                      <span className="motion-ambient absolute inset-0 animate-pulse-ring rounded-full bg-terra" />
-                      <span className="relative size-2 rounded-full bg-terra" />
+                    <span className="relative flex size-2.5 shrink-0">
+                      <span className="motion-ambient absolute inset-0 animate-pulse-ring rounded-full bg-[#f62566]" />
+                      <span className="relative size-2.5 rounded-full bg-[#f62566]" />
                       <span className="sr-only">Acción pendiente</span>
                     </span>
                   ) : null}
@@ -324,13 +312,13 @@ function DeviceCaption({ label, hint, alert }: { label: string; hint: string; al
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
       <div>
-        <p className="h-card text-[1.05rem]">{label}</p>
-        <p className="text-sm text-stone">{hint}</p>
+        <p className="h-card text-[1.08rem] text-[#f6f2f9]">{label}</p>
+        <p className="text-sm text-[#f6f2f9]/70">{hint}</p>
       </div>
       {alert ? (
-        <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-terra px-3 py-1 text-[0.7rem] font-bold text-ink-950">
-          <span aria-hidden className="size-1.5 rounded-full bg-ink-950" />
-          Acción aquí
+        <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#fbd304] bg-[#f62566] px-3 py-1 text-[0.72rem] font-extrabold text-[#f6f2f9]">
+          <span aria-hidden className="size-1.5 rounded-full bg-[#fbd304]" />
+          Muévele aquí
         </span>
       ) : null}
     </div>

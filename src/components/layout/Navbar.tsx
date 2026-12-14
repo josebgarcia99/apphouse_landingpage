@@ -4,12 +4,11 @@ import { Menu, X } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useDemo } from "@/components/providers/DemoProvider";
-import { ApphouseLogo } from "@/components/ui/ApphouseLogo";
 import { Button } from "@/components/ui/Button";
-import { navLinks } from "@/data/site";
+import { PonteLogo } from "@/components/ui/PonteLogo";
+import { navLinks, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Barra de navegación superior con franja de degradado y logotipo a color. */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -44,18 +43,13 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
-          scrolled
-            ? "border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md"
-            : "border-slate-200/70 bg-[#eef2f6]/95 backdrop-blur-sm",
+          "fixed inset-x-0 top-0 z-50 border-b-2 bg-[#1b1433] transition-colors duration-200",
+          scrolled ? "border-[#fbd304]" : "border-[#6c25c7]",
         )}
       >
-        {/* Franja superior con el degradado oficial */}
-        <div aria-hidden className="brand-gradient-bg h-1 w-full" />
-
-        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[4.25rem]">
-          <a href="#inicio" aria-label="Apphouse: ir al inicio" className="shrink-0 rounded-lg">
-            <ApphouseLogo tone="color" className="h-8 lg:h-9" title="" />
+        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+          <a href="#inicio" aria-label="Ponte al Pedo: ir al inicio" className="shrink-0 rounded-lg">
+            <PonteLogo surface="dark" className="h-10 lg:h-11" title="" />
           </a>
 
           <nav aria-label="Secciones de la página" className="hidden lg:block">
@@ -66,10 +60,10 @@ export function Navbar() {
                     href={`#${link.id}`}
                     aria-current={active === link.id ? "true" : undefined}
                     className={cn(
-                      "whitespace-nowrap rounded-full px-3 py-1.5 text-[0.86rem] font-medium transition-colors duration-200 xl:px-3.5",
+                      "whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.88rem] font-bold transition-colors duration-150 xl:px-3.5",
                       active === link.id
-                        ? "bg-[#1995ad]/12 font-semibold text-[#1e56a0]"
-                        : "text-[#475569] hover:bg-slate-200/60 hover:text-[#0f172a]",
+                        ? "bg-[#fbd304] text-[#1b1433]"
+                        : "text-[#f6f2f9] hover:bg-[#6c25c7] hover:text-[#fbd304]",
                     )}
                   >
                     {link.label}
@@ -81,8 +75,8 @@ export function Navbar() {
 
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:block">
-              <Button variant="light" size="md" icon="play" onClick={openDemo} className="whitespace-nowrap">
-                Probar la demo
+              <Button variant="pink" size="md" icon="play" onClick={openDemo} className="whitespace-nowrap">
+                Calar la demo
               </Button>
             </div>
             <button
@@ -90,7 +84,7 @@ export function Navbar() {
               aria-label="Abrir menú"
               aria-haspopup="dialog"
               onClick={() => menuRef.current?.showModal()}
-              className="grid size-10 place-items-center rounded-xl border border-slate-300 bg-white text-slate-800 transition-colors hover:bg-slate-100 lg:hidden"
+              className="grid size-10 place-items-center rounded-xl border-2 border-[#fbd304] bg-[#1b1433] text-[#fbd304] transition-colors hover:bg-[#fbd304] hover:text-[#1b1433] lg:hidden"
             >
               <Menu size={20} />
             </button>
@@ -99,15 +93,14 @@ export function Navbar() {
       </header>
 
       <dialog ref={menuRef} aria-label="Menú principal" className="dialog-full">
-        <div className="flex h-full flex-col bg-white text-[#0f172a]">
-          <div aria-hidden className="brand-gradient-bg h-1 w-full" />
-          <div className="container-x flex h-16 shrink-0 items-center justify-between border-b border-slate-200">
-            <ApphouseLogo tone="color" className="h-8" />
+        <div className="flex h-full flex-col bg-[#1b1433] text-[#f6f2f9]">
+          <div className="container-x flex h-16 shrink-0 items-center justify-between border-b-2 border-[#6c25c7]">
+            <PonteLogo surface="dark" className="h-10" />
             <button
               type="button"
               aria-label="Cerrar menú"
               onClick={closeMenu}
-              className="grid size-10 place-items-center rounded-xl border border-slate-300 bg-slate-50"
+              className="grid size-10 place-items-center rounded-xl border-2 border-[#fbd304] bg-[#1b1433] text-[#fbd304]"
             >
               <X size={20} />
             </button>
@@ -115,24 +108,22 @@ export function Navbar() {
           <nav aria-label="Secciones de la página" className="container-x min-h-0 flex-1 overflow-y-auto pt-4">
             <ul>
               {navLinks.map((link, index) => (
-                <li key={link.id} className="border-b border-slate-200">
+                <li key={link.id} className="border-b border-[#f6f2f9]/15">
                   <a
                     href={`#${link.id}`}
                     onClick={closeMenu}
-                    className="h-card flex items-baseline gap-4 py-4 text-[1.45rem] text-[#0f172a] hover:text-[#1e56a0]"
+                    className="h-card flex items-baseline gap-4 py-4 text-[1.45rem] text-[#f6f2f9] hover:text-[#fbd304]"
                   >
-                    <span className="tabular w-6 font-mono text-xs font-semibold text-[#1995ad]">
-                      0{index + 1}
-                    </span>
+                    <span className="font-gin w-7 text-sm text-[#f62566]">0{index + 1}</span>
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="container-x flex shrink-0 flex-col gap-3 border-t border-slate-200 pb-8 pt-5">
+          <div className="container-x flex shrink-0 flex-col gap-3 border-t-2 border-[#6c25c7] pb-8 pt-5">
             <Button
-              variant="light"
+              variant="yellow"
               icon="play"
               onClick={() => {
                 closeMenu();
@@ -140,10 +131,10 @@ export function Navbar() {
               }}
               className="w-full justify-between"
             >
-              Probar la demo interactiva
+              Calar la demo interactiva
             </Button>
-            <p className="text-center text-xs text-slate-500">
-              Tu propio canal de pedidos, con la marca de tu establecimiento
+            <p className="font-gin text-center text-xs tracking-wider text-[#fbd304]">
+              {site.slogan}
             </p>
           </div>
         </div>

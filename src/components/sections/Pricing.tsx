@@ -1,33 +1,32 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus, ShieldCheck, Smartphone, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { LuchaCheckBadge } from "@/components/ui/PonteIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Sticker } from "@/components/ui/Sticker";
 import { SINGLE_PACKAGE } from "@/data/plans";
-import { cn } from "@/lib/utils";
+import { cn, formatMXN } from "@/lib/utils";
 
 type TaxRegime = "fisica" | "moral";
 
 const INPUT_CLASS =
-  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#0f172a] placeholder:text-slate-400 transition-colors focus:border-[#1995ad] focus:outline-none focus:ring-2 focus:ring-[#2dd4bf]/25";
+  "mt-1.5 w-full rounded-xl border-2 border-[#1b1433]/25 bg-[#f6f2f9] px-3.5 py-2.5 text-sm text-[#1b1433] placeholder:text-[#1b1433]/45 transition-colors focus:border-[#6c25c7] focus:outline-none";
 
 /**
- * Sección 5 (Fondo blanco plano):
- * Un solo paquete + ventana modal de «Contratación en línea» con datos del negocio,
- * tipo de persona y resumen de pago protegido con Stripe.
+ * Sección 5 · Fondo sólido #f62566 (Rosa Mexicano oficial), limpio sin formas de fondo.
  */
 export function Pricing() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [hasStoreAccounts, setHasStoreAccounts] = useState(false);
   const [taxRegime, setTaxRegime] = useState<TaxRegime>("fisica");
-  const [businessName, setBusinessName] = useState("");
+  const [brands, setBrands] = useState<string[]>([""]);
   const [firstName, setFirstName] = useState("");
   const [lastNameP, setLastNameP] = useState("");
   const [lastNameM, setLastNameM] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [city, setCity] = useState("");
-  const [branchesCount, setBranchesCount] = useState("1 sucursal");
   const [rfc, setRfc] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -46,9 +45,21 @@ export function Pricing() {
       setSubmitted(false);
       dialogRef.current?.showModal();
     };
-    window.addEventListener("apphouse:open-checkout", handleOpen);
-    return () => window.removeEventListener("apphouse:open-checkout", handleOpen);
+    window.addEventListener("pontealpedo:open-checkout", handleOpen);
+    return () => window.removeEventListener("pontealpedo:open-checkout", handleOpen);
   }, []);
+
+  const updateBrand = (index: number, value: string) => {
+    setBrands((prev) => prev.map((item, idx) => (idx === index ? value : item)));
+  };
+
+  const addBrand = () => {
+    setBrands((prev) => [...prev, ""]);
+  };
+
+  const removeBrand = (index: number) => {
+    setBrands((prev) => (prev.length <= 1 ? prev : prev.filter((_, idx) => idx !== index)));
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,52 +67,81 @@ export function Pricing() {
     setSubmitted(true);
   };
 
+  const brandsCount = brands.length;
+  const monthlyFee = 400 * brandsCount;
+  const annualStoreFee = hasStoreAccounts ? 0 : 2500;
+  const subtotal = monthlyFee + annualStoreFee;
+  const iva = subtotal * 0.16;
+  const totalToday = subtotal + iva;
+  const brandsSummaryLabel =
+    brands
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .join(", ") || "tu negocio";
+
   return (
     <section
       id="planes"
       aria-labelledby="planes-titulo"
-      className="bg-section-plain relative border-b border-slate-200/80 text-[#0f172a]"
+      className="bg-lucha-pink relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      <div className="container-x py-20 sm:py-24 lg:py-28">
+      {/* Stickers distribuidos en márgenes */}
+      <Sticker
+        name="sticker-16"
+        className="absolute left-3 top-14 z-0 hidden w-32 -rotate-8 lg:block xl:left-10 xl:w-44"
+      />
+      <Sticker
+        name="sticker-15"
+        className="absolute right-4 top-10 z-0 hidden w-28 rotate-10 lg:block xl:right-12 xl:w-36"
+      />
+      <Sticker
+        name="sparkle-4"
+        className="absolute right-36 top-12 z-0 hidden w-7 xl:right-52 xl:block"
+      />
+      <Sticker
+        name="sticker-25"
+        className="absolute bottom-10 left-4 z-0 hidden w-24 rotate-8 xl:left-10 xl:block xl:w-28"
+      />
+      <Sticker
+        name="sticker-26"
+        className="absolute bottom-10 right-4 z-0 hidden w-24 -rotate-10 xl:right-10 xl:block xl:w-28"
+      />
+
+      <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
         <SectionHeading
           id="planes-titulo"
-          tone="light"
+          theme="on-pink"
           align="center"
-          eyebrow="Paquete y precio"
-          title="Un solo paquete"
-          subtitle="El mismo precio para cada establecimiento; lo que varía es su volumen de pedidos."
+          eyebrow="Cuánto sale el tiro"
+          title="Un solo paquete, parejo y sin letras chiquitas"
+          subtitle="El mismo precio justo para cada negocio; lo único que cambia mes a mes son los pedidos que despaches."
         />
 
         {/* ---------- Bloque principal 50% / 50% ---------- */}
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-2">
-          {/* Izquierda: Qué incluye */}
+          {/* Izquierda: Qué te llevas */}
           <Reveal delay={0.04} className="h-full">
-            <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_14px_36px_-14px_rgba(15,23,42,0.12)]">
-              <span aria-hidden className="brand-gradient-bg block h-2 w-full shrink-0" />
+            <article className="cartel-card flex h-full flex-col overflow-hidden rounded-3xl bg-[#f6f2f9]">
+              <span
+                aria-hidden
+                className="block h-2.5 w-full shrink-0 border-b-2 border-[#1b1433] bg-[#fbd304]"
+              />
 
               <div className="flex flex-1 flex-col p-7 sm:p-9">
-                <p className="text-[0.8rem] font-bold uppercase tracking-[0.06em] text-[#1995ad]">
-                  Qué incluye
+                <p className="font-display text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[#6c25c7]">
+                  Qué te llevas
                 </p>
-                <h3 className="h-card mt-1 text-[1.55rem] leading-[1.18] text-[#0f172a] sm:text-[1.75rem]">
-                  El ecosistema completo
+                <h3 className="h-card mt-1 text-[1.6rem] leading-[1.15] text-[#1b1433] sm:text-[1.8rem]">
+                  Todo el equipo completo
                 </h3>
 
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-7 space-y-5">
                   {SINGLE_PACKAGE.includes.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-3.5 text-[0.98rem] leading-snug text-[#334155]"
+                      className="flex items-center gap-3.5 text-[0.98rem] font-medium leading-snug text-[#1b1433]"
                     >
-                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#1995ad]/14">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/media/brand/check.svg"
-                          alt=""
-                          aria-hidden
-                          className="h-2.5 w-3 object-contain"
-                        />
-                      </span>
+                      <LuchaCheckBadge tone="yellow" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -110,29 +150,34 @@ export function Pricing() {
             </article>
           </Reveal>
 
-          {/* Derecha: Cuánto cuesta · Tres conceptos */}
+          {/* Derecha: Cuánto cuesta · Fondo #1b1433 sólido */}
           <Reveal delay={0.1} className="h-full">
-            <article className="flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-[linear-gradient(115deg,#071636_0%,#11326e_52%,#1c549e_100%)] p-7 text-white shadow-[0_20px_44px_-16px_rgba(11,25,56,0.42)] sm:p-9">
+            <article className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-[#1b1433] bg-[#1b1433] p-7 text-[#f6f2f9] shadow-[6px_6px_0px_#fbd304] sm:p-9">
               <div>
-                <p className="text-[0.8rem] font-bold uppercase tracking-[0.06em] text-[#4ee2c0]">
+                <p className="font-display text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[#fbd304]">
                   Cuánto cuesta
                 </p>
-                <h3 className="h-card mt-1 text-[1.55rem] leading-[1.18] text-white sm:text-[1.75rem]">
-                  Tres conceptos
+                <h3 className="h-card mt-1 text-[1.6rem] leading-[1.15] text-[#f6f2f9] sm:text-[1.8rem]">
+                  Tres pagos claros, cero mordidas
                 </h3>
 
-                <dl className="mt-6 divide-y divide-white/12">
+                <dl className="mt-6 divide-y divide-[#f6f2f9]/15">
                   {SINGLE_PACKAGE.concepts.map((concept) => (
                     <div
                       key={concept.label}
-                      className="flex items-baseline justify-between gap-4 py-3.5 first:pt-1 last:pb-1"
+                      className="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1"
                     >
-                      <dt className="text-[1.05rem] font-medium text-white/92 sm:text-[1.12rem]">
-                        {concept.label}
+                      <dt className="min-w-0">
+                        <span className="block text-[1.08rem] font-bold text-[#f6f2f9] sm:text-[1.15rem]">
+                          {concept.label}
+                        </span>
+                        <span className="mt-0.5 block text-[0.8rem] leading-snug text-[#f6f2f9]/75">
+                          {concept.detail}
+                        </span>
                       </dt>
-                      <dd className="tabular whitespace-nowrap text-right font-display font-extrabold tracking-tight text-[#4ee2c0]">
-                        <span className="text-[1.45rem] sm:text-[1.68rem]">{concept.amount}</span>{" "}
-                        <span className="text-[1.02rem] font-bold sm:text-[1.15rem]">
+                      <dd className="tabular shrink-0 whitespace-nowrap text-right font-display font-extrabold tracking-tight text-[#fbd304]">
+                        <span className="text-[1.5rem] sm:text-[1.72rem]">{concept.amount}</span>{" "}
+                        <span className="text-[1.02rem] font-bold text-[#f6f2f9] sm:text-[1.14rem]">
                           {concept.suffix}
                         </span>
                       </dd>
@@ -141,14 +186,18 @@ export function Pricing() {
                 </dl>
               </div>
 
-              <div className="mt-7 border-t border-white/14 pt-5">
+              <div className="mt-6 border-t border-[#f6f2f9]/15 pt-4">
+                <p className="mb-3.5 flex items-center justify-center gap-2 text-center text-[0.78rem] font-medium text-[#f6f2f9]/85">
+                  <ShieldCheck size={16} className="shrink-0 text-[#fbd304]" />
+                  <span>Precios en MXN · Te damos factura · Pago seguro con Stripe</span>
+                </p>
                 <button
                   type="button"
                   onClick={openCheckout}
-                  className="brand-gradient-bg inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-[0.95rem] font-bold text-white shadow-[0_10px_25px_-8px_rgba(45,212,191,0.55)] transition-all duration-200 hover:brightness-105"
+                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#fbd304] bg-[#fbd304] px-5 text-[0.98rem] font-extrabold text-[#1b1433] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#f6f2f9]"
                 >
-                  Contratar ahora
-                  <ArrowRight size={17} />
+                  ¡Subir mi app al ring!
+                  <ArrowRight size={18} strokeWidth={2.6} />
                 </button>
               </div>
             </article>
@@ -165,61 +214,198 @@ export function Pricing() {
           if (event.target === event.currentTarget) closeCheckout();
         }}
       >
-        <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fafc] text-[#0f172a] shadow-2xl">
-          {/* Encabezado fijo de la ventana */}
-          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/90 bg-white px-6 py-4 sm:px-8 sm:py-5">
+        <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-3xl border-3 border-[#1b1433] bg-[#f6f2f9] text-[#1b1433] shadow-[8px_8px_0px_#1b1433]">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-[#1b1433] bg-[#1b1433] px-6 py-4 text-[#f6f2f9] sm:px-8 sm:py-5">
             <div>
-              <p className="text-[0.75rem] font-bold uppercase tracking-[0.08em] text-[#1995ad]">
-                Contratación en línea
+              <p className="font-gin text-[0.88rem] tracking-wider text-[#fbd304]">
+                Contratación directa
               </p>
               <h3
                 id="contratacion-modal-titulo"
-                className="h-card mt-0.5 text-[1.4rem] leading-tight text-[#0f172a] sm:text-[1.65rem]"
+                className="h-card mt-0.5 text-[1.45rem] leading-tight text-[#f6f2f9] sm:text-[1.7rem]"
               >
-                Contrata tu app en línea
+                Sube tu negocio al ring
               </h3>
-              <p className="mt-1 text-xs text-[#475569] sm:text-sm">
-                Completa los datos de tu establecimiento, selecciona tu tipo de persona y realiza tu pago de forma segura.
+              <p className="mt-1 text-xs text-[#f6f2f9]/80 sm:text-sm">
+                Anota los datos de tu changarro, dinos si facturas como persona física o empresa y haz tu pago seguro.
               </p>
             </div>
             <button
               type="button"
               aria-label="Cerrar ventana de contratación"
               onClick={closeCheckout}
-              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-[#fbd304] bg-[#1b1433] text-[#fbd304] transition-colors hover:bg-[#fbd304] hover:text-[#1b1433]"
             >
-              <X size={18} />
+              <X size={18} strokeWidth={2.6} />
             </button>
           </div>
 
-          {/* Cuerpo desplazable */}
           <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7 lg:p-8">
             <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-12 lg:items-start">
-              {/* Columna izquierda: Datos del negocio y datos fiscales */}
               <div className="space-y-5 lg:col-span-7">
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs sm:p-6">
-                  <h4 className="h-card text-[1.1rem] text-[#0f172a]">Datos de tu negocio</h4>
+                {/* Verificación de cuentas Google Play y App Store */}
+                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
+                  <div className="flex items-start gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433]"
+                    >
+                      <Smartphone size={17} strokeWidth={2.5} />
+                    </span>
+                    <div>
+                      <h4 className="h-card text-[1.14rem] text-[#1b1433]">
+                        Subida a Google Play y App Store
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#1b1433]/80">
+                        ¿Tu negocio ya tiene cuentas propias de desarrollador pagadas en{" "}
+                        <strong className="font-bold text-[#1b1433]">Google Play Console</strong> y{" "}
+                        <strong className="font-bold text-[#1b1433]">Apple Developer</strong> para publicar apps?
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setHasStoreAccounts(false)}
+                      className={cn(
+                        "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
+                        !hasStoreAccounts
+                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
+                      )}
+                    >
+                      <span className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="flex items-center gap-2 text-xs font-extrabold text-[#1b1433]">
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "size-2.5 shrink-0 rounded-full",
+                              !hasStoreAccounts ? "bg-[#f62566]" : "border border-[#1b1433]/40 bg-[#f6f2f9]",
+                            )}
+                          />
+                          No tengo esas cuentas
+                        </span>
+                        <span className="rounded-md border border-[#1b1433] bg-[#fbd304] px-2 py-0.5 text-[0.65rem] font-extrabold text-[#1b1433]">
+                          Lo más común
+                        </span>
+                      </span>
+                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#1b1433]/80">
+                        Encárguense ustedes de subir mi app a Google Play y App Store (
+                        <strong className="font-bold text-[#1b1433]">+$2,500 + I.V.A. al año</strong>).
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setHasStoreAccounts(true)}
+                      className={cn(
+                        "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
+                        hasStoreAccounts
+                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
+                      )}
+                    >
+                      <span className="flex items-center gap-2 text-xs font-extrabold text-[#1b1433]">
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "size-2.5 shrink-0 rounded-full",
+                            hasStoreAccounts ? "bg-[#f62566]" : "border border-[#1b1433]/40 bg-[#f6f2f9]",
+                          )}
+                        />
+                        Ya tengo cuentas activas
+                      </span>
+                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#1b1433]/80">
+                        Ya cuento con membresías vigentes en Google Play Console y Apple Developer (
+                        <strong className="font-bold text-[#6c25c7]">te ahorras la anualidad</strong>).
+                      </span>
+                    </button>
+                  </div>
+
+                  {hasStoreAccounts ? (
+                    <div className="mt-3.5 rounded-xl border-2 border-[#6c25c7] bg-[#f6f2f9] px-3.5 py-2.5 text-[0.74rem] leading-relaxed text-[#1b1433]">
+                      <strong className="font-extrabold">Ojo, para que no haya confusión:</strong>{" "}
+                      Son cuentas especiales de desarrollador (Google Play Console y Apple Developer Program), no la cuenta normal con la que bajas juegos en tu cel. Nuestro equipo de sistemas revisará tus accesos al armar tu app.
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Datos de tu negocio y marcas */}
+                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
+                  <h4 className="h-card text-[1.14rem] text-[#1b1433]">Datos de tu changarro</h4>
 
                   <div className="mt-4 space-y-4">
                     <div>
-                      <label htmlFor="chk-negocio" className="block text-xs font-semibold text-[#0f172a]">
-                        Nombre comercial de tu negocio <span className="text-[#1995ad]">*</span>
-                      </label>
-                      <input
-                        id="chk-negocio"
-                        type="text"
-                        required
-                        value={businessName}
-                        onChange={(e) => setBusinessName(e.target.value)}
-                        placeholder="Ej. Pizzería Napoli, Café Origen, Panadería Central..."
-                        className={INPUT_CLASS}
-                      />
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label
+                          htmlFor="chk-marca-0"
+                          className="block text-xs font-bold text-[#1b1433]"
+                        >
+                          {brandsCount === 1
+                            ? "¿Cómo se llama tu negocio?"
+                            : `Marcas distintas a registrar (${brandsCount})`}{" "}
+                          <span className="text-[#f62566]">*</span>
+                        </label>
+                      </div>
+
+                      <div className="mt-1.5 space-y-2.5">
+                        {brands.map((brand, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            {brandsCount > 1 ? (
+                              <span className="grid h-10 shrink-0 place-items-center rounded-xl border-2 border-[#1b1433] bg-[#fbd304] px-2.5 font-display text-[0.76rem] font-extrabold text-[#1b1433]">
+                                #{idx + 1}
+                              </span>
+                            ) : null}
+                            <input
+                              id={`chk-marca-${idx}`}
+                              type="text"
+                              required
+                              value={brand}
+                              onChange={(e) => updateBrand(idx, e.target.value)}
+                              placeholder={
+                                idx === 0
+                                  ? "Ej. Tacos El Campeón, Estética Lupita, Ferretería Central..."
+                                  : `Nombre de tu otro negocio distinto #${idx + 1}...`
+                              }
+                              className="w-full rounded-xl border-2 border-[#1b1433]/25 bg-[#f6f2f9] px-3.5 py-2.5 text-sm text-[#1b1433] placeholder:text-[#1b1433]/45 transition-colors focus:border-[#6c25c7] focus:outline-none"
+                            />
+                            {brandsCount > 1 ? (
+                              <button
+                                type="button"
+                                aria-label={`Quitar marca ${idx + 1}`}
+                                onClick={() => removeBrand(idx)}
+                                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-[#1b1433]/25 bg-[#f6f2f9] text-[#1b1433] transition-colors hover:border-[#f62566] hover:bg-[#f62566] hover:text-[#f6f2f9]"
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+                        <p className="text-[0.74rem] leading-relaxed text-[#1b1433]/80">
+                          <strong className="font-bold text-[#1b1433]">
+                            ¿Tienes varias sucursales del mismo negocio?
+                          </strong>{" "}
+                          Ya entran todas sin costo extra. Solo agrega otra marca si es un giro o nombre aparte (ej. unos tacos y una cafetería · +$400 + I.V.A./mes).
+                        </p>
+                        <button
+                          type="button"
+                          onClick={addBrand}
+                          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-lg border-2 border-[#1b1433] bg-[#fbd304] px-3 py-1.5 text-xs font-extrabold text-[#1b1433] transition-transform hover:-translate-y-0.5"
+                        >
+                          <Plus size={14} strokeWidth={2.6} />
+                          Agregar otra marca
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid gap-3.5 sm:grid-cols-3">
                       <div>
-                        <label htmlFor="chk-nombre" className="block text-xs font-semibold text-[#0f172a]">
-                          Nombre(s) del titular <span className="text-[#1995ad]">*</span>
+                        <label htmlFor="chk-nombre" className="block text-xs font-bold text-[#1b1433]">
+                          Nombre(s) del titular <span className="text-[#f62566]">*</span>
                         </label>
                         <input
                           id="chk-nombre"
@@ -232,8 +418,8 @@ export function Pricing() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="chk-ap-pat" className="block text-xs font-semibold text-[#0f172a]">
-                          Apellido paterno <span className="text-[#1995ad]">*</span>
+                        <label htmlFor="chk-ap-pat" className="block text-xs font-bold text-[#1b1433]">
+                          Apellido paterno <span className="text-[#f62566]">*</span>
                         </label>
                         <input
                           id="chk-ap-pat"
@@ -246,8 +432,8 @@ export function Pricing() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="chk-ap-mat" className="block text-xs font-semibold text-[#0f172a]">
-                          Apellido materno <span className="font-normal text-slate-400">(opcional)</span>
+                        <label htmlFor="chk-ap-mat" className="block text-xs font-bold text-[#1b1433]">
+                          Apellido materno <span className="font-normal text-[#1b1433]/55">(opcional)</span>
                         </label>
                         <input
                           id="chk-ap-mat"
@@ -261,8 +447,8 @@ export function Pricing() {
                     </div>
 
                     <div>
-                      <label htmlFor="chk-correo" className="block text-xs font-semibold text-[#0f172a]">
-                        Correo electrónico <span className="text-[#1995ad]">*</span>
+                      <label htmlFor="chk-correo" className="block text-xs font-bold text-[#1b1433]">
+                        Correo electrónico <span className="text-[#f62566]">*</span>
                       </label>
                       <input
                         id="chk-correo"
@@ -270,18 +456,18 @@ export function Pricing() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="contacto@tunegocio.com"
+                        placeholder="tunegocio@correo.com"
                         className={INPUT_CLASS}
                       />
-                      <p className="mt-1.5 text-[0.74rem] font-medium text-[#1995ad]">
-                        Usaremos tu correo electrónico para enviarte la confirmación de contratación y los datos de acceso.
+                      <p className="mt-1.5 text-[0.74rem] font-semibold text-[#6c25c7]">
+                        A este correo te mandaremos tu confirmación y tus llaves de acceso al sistema.
                       </p>
                     </div>
 
                     <div className="grid gap-3.5 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="chk-whatsapp" className="block text-xs font-semibold text-[#0f172a]">
-                          Número de WhatsApp <span className="text-[#1995ad]">*</span>
+                        <label htmlFor="chk-whatsapp" className="block text-xs font-bold text-[#1b1433]">
+                          Tu WhatsApp <span className="text-[#f62566]">*</span>
                         </label>
                         <input
                           id="chk-whatsapp"
@@ -294,40 +480,8 @@ export function Pricing() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="chk-ciudad" className="block text-xs font-semibold text-[#0f172a]">
-                          Ciudad donde opera tu negocio <span className="text-[#1995ad]">*</span>
-                        </label>
-                        <input
-                          id="chk-ciudad"
-                          type="text"
-                          required
-                          value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          placeholder="Ej. Puebla, Pue."
-                          className={INPUT_CLASS}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid gap-3.5 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="chk-sucursales" className="block text-xs font-semibold text-[#0f172a]">
-                          ¿Cuántas sucursales tienes?
-                        </label>
-                        <select
-                          id="chk-sucursales"
-                          value={branchesCount}
-                          onChange={(e) => setBranchesCount(e.target.value)}
-                          className={INPUT_CLASS}
-                        >
-                          <option value="1 sucursal">1 sucursal</option>
-                          <option value="2 sucursales">2 sucursales</option>
-                          <option value="3 o más sucursales">3 o más sucursales</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="chk-rfc" className="block text-xs font-semibold text-[#0f172a]">
-                          RFC <span className="font-normal text-slate-400">(opcional, para factura)</span>
+                        <label htmlFor="chk-rfc" className="block text-xs font-bold text-[#1b1433]">
+                          RFC <span className="font-normal text-[#1b1433]/55">(opcional, si requieres factura)</span>
                         </label>
                         <input
                           id="chk-rfc"
@@ -344,10 +498,10 @@ export function Pricing() {
                 </div>
 
                 {/* Datos fiscales del titular */}
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs sm:p-6">
-                  <h4 className="h-card text-[1.1rem] text-[#0f172a]">Datos fiscales del titular</h4>
-                  <p className="mt-1 text-xs text-[#475569]">
-                    Selecciona el tipo de persona que contratará el servicio y revisa los documentos requeridos.
+                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
+                  <h4 className="h-card text-[1.14rem] text-[#1b1433]">¿Cómo contratas?</h4>
+                  <p className="mt-1 text-xs text-[#1b1433]/80">
+                    Elige si entras a tu nombre o a nombre de una empresa registrada.
                   </p>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -355,24 +509,24 @@ export function Pricing() {
                       type="button"
                       onClick={() => setTaxRegime("fisica")}
                       className={cn(
-                        "flex cursor-pointer flex-col rounded-xl border p-3.5 text-left transition-all",
+                        "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         taxRegime === "fisica"
-                          ? "border-[#1995ad] bg-[#f0fdfa] ring-1 ring-[#2dd4bf]/50"
-                          : "border-slate-200 bg-white hover:border-slate-300",
+                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
-                      <span className="flex items-center gap-2 text-xs font-bold text-[#0f172a]">
+                      <span className="flex items-center gap-2 text-xs font-extrabold text-[#1b1433]">
                         <span
                           aria-hidden
                           className={cn(
                             "size-2.5 rounded-full",
-                            taxRegime === "fisica" ? "bg-[#1995ad]" : "border border-slate-300 bg-white",
+                            taxRegime === "fisica" ? "bg-[#f62566]" : "border border-[#1b1433]/40 bg-[#f6f2f9]",
                           )}
                         />
                         Persona física
                       </span>
-                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#475569]">
-                        Contratas a título personal, con actividad empresarial o profesional.
+                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#1b1433]/80">
+                        Contratas a tu propio nombre como dueño del negocio.
                       </span>
                     </button>
 
@@ -380,114 +534,161 @@ export function Pricing() {
                       type="button"
                       onClick={() => setTaxRegime("moral")}
                       className={cn(
-                        "flex cursor-pointer flex-col rounded-xl border p-3.5 text-left transition-all",
+                        "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         taxRegime === "moral"
-                          ? "border-[#1995ad] bg-[#f0fdfa] ring-1 ring-[#2dd4bf]/50"
-                          : "border-slate-200 bg-white hover:border-slate-300",
+                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
-                      <span className="flex items-center gap-2 text-xs font-bold text-[#0f172a]">
+                      <span className="flex items-center gap-2 text-xs font-extrabold text-[#1b1433]">
                         <span
                           aria-hidden
                           className={cn(
                             "size-2.5 rounded-full",
-                            taxRegime === "moral" ? "bg-[#1995ad]" : "border border-slate-300 bg-white",
+                            taxRegime === "moral" ? "bg-[#f62566]" : "border border-[#1b1433]/40 bg-[#f6f2f9]",
                           )}
                         />
-                        Persona moral
+                        Persona moral (empresa)
                       </span>
-                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#475569]">
-                        Contratas a nombre de una empresa o sociedad constituida legalmente.
+                      <span className="mt-1.5 text-[0.76rem] leading-snug text-[#1b1433]/80">
+                        Contratas a nombre de una sociedad o empresa constituida.
                       </span>
                     </button>
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-[#475569]">
-                    <strong className="font-semibold text-[#0f172a]">
-                      Documentos a preparar antes del pago:
+                  <div className="mt-4 rounded-xl border-2 border-[#1b1433]/15 bg-[#f6f2f9] px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-[#1b1433]/80">
+                    <strong className="font-bold text-[#1b1433]">
+                      Ten a la mano antes del pago:
                     </strong>
                     <br />
-                    1. Identificación oficial vigente{" "}
-                    <span className="font-semibold text-[#1995ad]">[Obligatorio]</span> · 2. Constancia
+                    1. Tu INE o identificación vigente{" "}
+                    <span className="font-bold text-[#f62566]">[Obligatorio]</span> · 2. Constancia
                     de Situación Fiscal{" "}
-                    <span className="text-slate-500">[Opcional para factura]</span>
+                    <span className="text-[#1b1433]/65">[Opcional, solo para factura]</span>
                   </div>
                 </div>
               </div>
 
               {/* Columna derecha: Resumen de contratación + Pago seguro Stripe */}
               <div className="lg:col-span-5 lg:sticky lg:top-0">
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
-                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-slate-500">
-                    Resumen de contratación
+                <div className="cartel-card rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
+                  <p className="font-gin text-[0.84rem] tracking-wider text-[#f62566]">
+                    Tu cuenta clara
                   </p>
-                  <h4 className="h-card mt-1 text-[1.35rem] text-[#0f172a]">
-                    Ecosistema completo Apphouse
+                  <h4 className="h-card mt-0.5 text-[1.38rem] text-[#1b1433]">
+                    Paquete completo Ponte al Pedo
                   </h4>
-                  <p className="mt-0.5 text-xs text-[#475569]">
-                    Licencia anual · {branchesCount}
+                  <p className="mt-0.5 text-xs font-medium text-[#1b1433]/80">
+                    {brandsCount === 1
+                      ? "1 marca · Todas sus sucursales incluidas"
+                      : `${brandsCount} marcas del mismo titular · Sucursales incluidas`}
                   </p>
 
-                  <dl className="mt-4 space-y-2.5 border-y border-slate-200 py-4 text-sm">
+                  <dl className="mt-4 space-y-2.5 border-y-2 border-[#1b1433]/15 py-4 text-sm">
                     <div className="flex items-baseline justify-between gap-3">
-                      <dt className="text-[#475569]">Anualidad</dt>
-                      <dd className="tabular font-semibold text-[#0f172a]">$2,500.00 MXN</dd>
+                      <dt className="text-[#1b1433]/80">
+                        1.ª Mensualidad
+                        <span className="block text-[0.72rem] text-[#1b1433]/55">
+                          {brandsCount === 1
+                            ? "1 marca · Sucursales sin costo extra"
+                            : `${brandsCount} marcas × $400.00 · Sucursales sin costo extra`}
+                        </span>
+                      </dt>
+                      <dd className="tabular shrink-0 font-bold text-[#1b1433]">
+                        {formatMXN(monthlyFee, 2)} MXN
+                      </dd>
                     </div>
+
                     <div className="flex items-baseline justify-between gap-3">
-                      <dt className="text-[#475569]">I.V.A. (16%)</dt>
-                      <dd className="tabular font-semibold text-[#0f172a]">$400.00 MXN</dd>
+                      <dt className="text-[#1b1433]/80">
+                        Anualidad{" "}
+                        <span className="block text-[0.72rem] text-[#1b1433]/55">
+                          {brandsCount > 1 && !hasStoreAccounts
+                            ? "Cuenta única del titular (cubre tus marcas)"
+                            : "Subida a Google Play y App Store"}
+                        </span>
+                      </dt>
+                      <dd className="tabular shrink-0 text-right font-bold text-[#1b1433]">
+                        {hasStoreAccounts ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="rounded-md border border-[#1b1433] bg-[#fbd304] px-2 py-0.5 text-[0.68rem] font-extrabold text-[#1b1433]">
+                              No aplica
+                            </span>
+                            <span className="text-xs font-normal text-[#1b1433]/50 line-through">
+                              $2,500.00
+                            </span>
+                            <span>$0.00 MXN</span>
+                          </span>
+                        ) : (
+                          `${formatMXN(annualStoreFee, 2)} MXN`
+                        )}
+                      </dd>
+                    </div>
+
+                    <div className="flex items-baseline justify-between gap-3 border-t border-[#1b1433]/10 pt-2.5">
+                      <dt className="text-[#1b1433]/80">Subtotal</dt>
+                      <dd className="tabular font-bold text-[#1b1433]">
+                        {formatMXN(subtotal, 2)} MXN
+                      </dd>
+                    </div>
+
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="text-[#1b1433]/80">I.V.A. (16%)</dt>
+                      <dd className="tabular font-bold text-[#1b1433]">
+                        {formatMXN(iva, 2)} MXN
+                      </dd>
                     </div>
                   </dl>
 
                   <div className="mt-4 flex items-baseline justify-between gap-3">
                     <div>
-                      <p className="text-sm font-bold text-[#0f172a]">Total a pagar</p>
-                      <p className="text-[0.72rem] text-slate-500">
+                      <p className="text-sm font-extrabold text-[#1b1433]">Total a pagar hoy</p>
+                      <p className="text-[0.72rem] text-[#1b1433]/70">
                         I.V.A. incluido · Facturación disponible
                       </p>
                     </div>
-                    <p className="tabular text-right font-display text-[1.7rem] font-extrabold text-[#1e56a0]">
-                      $2,900{" "}
-                      <span className="text-xs font-bold text-[#475569]">MXN</span>
+                    <p className="tabular text-right font-display text-[1.75rem] font-extrabold text-[#6c25c7]">
+                      {formatMXN(totalToday)}{" "}
+                      <span className="text-xs font-bold text-[#1b1433]">MXN</span>
                     </p>
                   </div>
 
                   {submitted ? (
                     <div
                       role="status"
-                      className="mt-5 rounded-2xl border border-[#2dd4bf]/60 bg-[#f0fdfa] p-4 text-sm text-[#0f172a]"
+                      className="mt-5 rounded-2xl border-2 border-[#1b1433] bg-[#fbd304]/30 p-4 text-sm text-[#1b1433]"
                     >
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#1995ad]" />
+                        <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#6c25c7]" />
                         <div>
-                          <p className="font-bold text-[#0f172a]">
-                            Datos listos para {businessName || "tu negocio"}
+                          <p className="font-extrabold text-[#1b1433]">
+                            ¡Listo el registro para {brandsSummaryLabel}!
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                            Redirigiendo a la pasarela segura de Stripe para completar el pago y enviar tus accesos a{" "}
-                            <strong className="font-semibold text-[#0f172a]">{email}</strong>.
+                          <p className="mt-1 text-xs leading-relaxed text-[#1b1433]/80">
+                            Pasando al cobro seguro con Stripe para mandarte tus llaves de acceso a{" "}
+                            <strong className="font-bold text-[#1b1433]">{email}</strong>.
                           </p>
                         </div>
                       </div>
                     </div>
                   ) : (
                     <>
-                      <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#475569]">
+                      <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#1b1433]/80">
                         <input
                           type="checkbox"
                           required
                           checked={acceptedTerms}
                           onChange={(e) => setAcceptedTerms(e.target.checked)}
-                          className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-[#1995ad]"
+                          className="mt-0.5 size-4 shrink-0 rounded border-[#1b1433] accent-[#f62566]"
                         />
                         <span>
                           Acepto los{" "}
-                          <strong className="font-semibold text-[#0f172a]">
-                            Términos y Condiciones de Apphouse
+                          <strong className="font-bold text-[#1b1433]">
+                            Términos y Condiciones de Ponte al Pedo
                           </strong>{" "}
                           y el{" "}
-                          <strong className="font-semibold text-[#0f172a]">
-                            Aviso de Privacidad de Apphouse
+                          <strong className="font-bold text-[#1b1433]">
+                            Aviso de Privacidad de Ponte al Pedo
                           </strong>
                           .
                         </span>
@@ -495,28 +696,21 @@ export function Pricing() {
 
                       <button
                         type="submit"
-                        className="brand-gradient-bg mt-5 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:brightness-105"
+                        className="mt-5 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#1b1433] bg-[#f62566] px-5 text-sm font-extrabold text-[#f6f2f9] shadow-[3px_3px_0px_#1b1433] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#fbd304] hover:text-[#1b1433]"
                       >
-                        Continuar a contratación
-                        <ArrowRight size={16} />
+                        Continuar al pago seguro
+                        <ArrowRight size={17} strokeWidth={2.6} />
                       </button>
                     </>
                   )}
 
-                  {/* Sello de pago protegido con Stripe y tarjetas */}
-                  <div className="mt-5 border-t border-slate-100 pt-4">
+                  <div className="mt-5 border-t border-[#1b1433]/15 pt-4">
                     <div className="flex items-start gap-2">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/media/brand/protegido.svg"
-                        alt=""
-                        aria-hidden
-                        className="mt-0.5 h-3.5 w-auto shrink-0 object-contain"
-                      />
+                      <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#6c25c7]" />
                       <div>
-                        <p className="text-xs font-semibold text-[#0f172a]">Tu pago está protegido</p>
-                        <p className="mt-0.5 text-[0.73rem] leading-relaxed text-[#475569]">
-                          Realiza tu pago de forma segura mediante Stripe. Aceptamos tarjetas de crédito y débito.
+                        <p className="text-xs font-bold text-[#1b1433]">Tu pago está 100% protegido</p>
+                        <p className="mt-0.5 text-[0.73rem] leading-relaxed text-[#1b1433]/80">
+                          Cobro seguro procesado por Stripe. Aceptamos tarjetas de débito y crédito.
                         </p>
                       </div>
                     </div>

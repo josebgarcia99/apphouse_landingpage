@@ -1,86 +1,77 @@
 "use client";
 
-import { MotionConfig, useReducedMotion } from "motion/react";
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
-  useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 
-/**
- * Preferencia de movimiento del sitio.
- * `reduced` es verdadero si el sistema pide menos movimiento o si la persona
- * activó «Reducir movimiento» en la página. La preferencia se guarda en
- * localStorage (no es un dato sensible) y se refleja en <html data-motion>.
- */
-type MotionPref = {
+type MotionContextValue = {
+  /** true cuando conviene desactivar animaciones continuas. */
   reduced: boolean;
+  /** Preferencia manual elegida desde el interruptor del pie de página. */
   userReduced: boolean;
   setUserReduced: (value: boolean) => void;
 };
 
-const MotionPrefContext = createContext<MotionPref>({
+const MotionContext = createContext<MotionContextValue>({
   reduced: false,
   userReduced: false,
   setUserReduced: () => {},
 });
 
-const STORAGE_KEY = "apphouse:movimiento";
-const listeners = new Set<() => void>();
-let memoryValue: boolean | null = null;
+const QUERY = "(prefers-reduced-motion: reduce)";
+const STORAGE_KEY = "pontealpedo:movimiento";
 
-function readPreference(): boolean {
-  if (memoryValue !== null) return memoryValue;
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "reducido";
-  } catch {
-    return false;
-  }
-}
-
-function writePreference(value: boolean) {
-  memoryValue = value;
-  try {
-    if (value) window.localStorage.setItem(STORAGE_KEY, "reducido");
-    else window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Sin almacenamiento disponible: la preferencia dura lo que dure la sesión.
-  }
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
+function subscribeSystemMotion(callback: () => void) {
+  const media = window.matchMedia(QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const systemReduced = useReducedMotion() ?? false;
-  const userReduced = useSyncExternalStore(subscribe, readPreference, () => false);
+  const systemReduced = useSyncExternalStore(
+    subscribeSystemMotion,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  );
+  const [userReduced, setUserReducedState] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(STORAGE_KEY) === "reducido") {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setUserReducedState(true);
+      }
+    } catch {
+      /* almacenamiento bloqueado */
+    }
+  }, []);
+
+  const setUserReduced = (value: boolean) => {
+    setUserReducedState(value);
+    try {
+      if (value) window.localStorage.setItem(STORAGE_KEY, "reducido");
+      else window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* almacenamiento bloqueado */
+    }
+  };
+
   const reduced = systemReduced || userReduced;
 
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? "reduced" : "full";
   }, [reduced]);
 
-  const setUserReduced = useCallback((value: boolean) => writePreference(value), []);
-
-  const value = useMemo(
-    () => ({ reduced, userReduced, setUserReduced }),
-    [reduced, userReduced, setUserReduced],
-  );
-
   return (
-    <MotionPrefContext.Provider value={value}>
-      <MotionConfig reducedMotion={userReduced ? "always" : "user"}>{children}</MotionConfig>
-    </MotionPrefContext.Provider>
+    <MotionContext.Provider value={{ reduced, userReduced, setUserReduced }}>
+      {children}
+    </MotionContext.Provider>
   );
 }
 
-export const useMotionPref = () => useContext(MotionPrefContext);
+export const useMotionPref = () => useContext(MotionContext);

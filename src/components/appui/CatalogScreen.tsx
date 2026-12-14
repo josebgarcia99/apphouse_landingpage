@@ -49,7 +49,7 @@ const IOS_FONT_STYLE: CSSProperties = {
 };
 
 /**
- * Simulación interactiva fiel a las capturas reales de la app cliente de Apphouse.
+ * Simulación interactiva de la aplicación para clientes con la marca del negocio.
  */
 export function CatalogScreen({ sector, onAdd, onInteract, hasInteracted = false }: CatalogScreenProps) {
   const { theme, products, categories, userName, branch, sizes } = sector;

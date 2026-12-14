@@ -4,11 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Barra de desplazamiento flotante sobre fondo 100% transparente:
- * - En reposo (`0% 0%`): muestra del 0% al 60% del degradado (#1e56a0 -> #1995ad).
- * - En hover o mientras se mantiene presionado el clic (`isDragging`, incluso si el
- *   cursor se aleja de la barra): mantiene el degradado del 40% al 100% (#1995ad -> #2dd4bf)
- *   y el glow luminoso activo.
+ * Barra de desplazamiento flotante con colores planos oficiales de Ponte al Pedo
+ * (cero degradados y cero glows).
  */
 export function FloatingScrollbar() {
   const [thumb, setThumb] = useState({ top: 0, height: 0, visible: false });
@@ -18,7 +15,7 @@ export function FloatingScrollbar() {
   useEffect(() => {
     const getHeaderOffset = () => {
       const header = document.querySelector("header");
-      return (header ? Math.round(header.getBoundingClientRect().height) : 73) + 6;
+      return (header ? Math.round(header.getBoundingClientRect().height) : 76) + 6;
     };
 
     const update = () => {
@@ -60,7 +57,7 @@ export function FloatingScrollbar() {
       const winH = window.innerHeight;
       const scrollH = doc.scrollHeight;
       const header = document.querySelector("header");
-      const topOffset = (header ? Math.round(header.getBoundingClientRect().height) : 73) + 6;
+      const topOffset = (header ? Math.round(header.getBoundingClientRect().height) : 76) + 6;
       const bottomPad = 6;
       const trackH = Math.max(80, winH - topOffset - bottomPad);
       const thumbH = Math.max(48, Math.round((winH / scrollH) * trackH));
@@ -95,7 +92,7 @@ export function FloatingScrollbar() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-y-0 right-1.5 z-[70] w-2 bg-transparent"
+      className="pointer-events-none fixed inset-y-0 right-1.5 z-[70] w-2.5 bg-transparent"
     >
       <div
         onPointerDown={(e) => {
@@ -110,10 +107,10 @@ export function FloatingScrollbar() {
           transform: `translate3d(0, ${thumb.top}px, 0)`,
         }}
         className={cn(
-          "pointer-events-auto w-2 rounded-full bg-[linear-gradient(180deg,#1e56a0_0%,#1995ad_50%,#2dd4bf_100%)] bg-[length:100%_166.67%] transition-[background-position,box-shadow,opacity] duration-300 ease-in-out",
+          "pointer-events-auto w-2.5 rounded-full border border-[#1b1433] transition-colors duration-200",
           isDragging
-            ? "cursor-grabbing bg-[position:0%_100%] opacity-100 shadow-[0_0_16px_2px_rgba(45,212,191,0.75)]"
-            : "cursor-grab bg-[position:0%_0%] opacity-90 shadow-[0_2px_8px_rgba(25,149,173,0.35)] hover:bg-[position:0%_100%] hover:opacity-100 hover:shadow-[0_0_16px_2px_rgba(45,212,191,0.75)]",
+            ? "cursor-grabbing bg-[#fbd304]"
+            : "cursor-grab bg-[#f62566] hover:bg-[#fbd304]",
         )}
       />
     </div>

@@ -2,26 +2,36 @@ import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "light" | "dark" | "accent" | "outline-light" | "outline-dark";
+type Variant = "yellow" | "pink" | "purple" | "dark" | "light" | "accent" | "outline-light" | "outline-dark";
 type Size = "md" | "lg";
 type Icon = "arrow" | "external" | "play" | "none";
 
+/**
+ * Botones planos usando EXCLUSIVAMENTE los 5 colores oficiales:
+ * #1b1433, #6c25c7, #f62566, #fbd304, #f6f2f9.
+ */
 const variants: Record<Variant, string> = {
-  light:
-    "brand-gradient-bg shimmer-surface text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(25,149,173,0.6)] hover:-translate-y-0.5",
+  yellow:
+    "border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#f6f2f9]",
+  pink:
+    "border-2 border-[#1b1433] bg-[#f62566] text-[#f6f2f9] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#fbd304] hover:text-[#1b1433]",
+  purple:
+    "border-2 border-[#1b1433] bg-[#6c25c7] text-[#f6f2f9] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#fbd304] hover:text-[#1b1433]",
   dark:
-    "brand-gradient-bg shimmer-surface text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(25,149,173,0.6)] hover:-translate-y-0.5",
+    "border-2 border-[#1b1433] bg-[#1b1433] text-[#fbd304] shadow-[3px_3px_0px_#f62566] hover:-translate-y-0.5 hover:bg-[#6c25c7] hover:text-[#f6f2f9]",
+  light:
+    "border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433] shadow-[3px_3px_0px_#f62566] hover:-translate-y-0.5 hover:bg-[#f6f2f9]",
   accent:
-    "brand-gradient-bg shimmer-surface text-white shadow-[0_10px_25px_-6px_rgba(25,149,173,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(25,149,173,0.6)] hover:-translate-y-0.5",
+    "border-2 border-[#1b1433] bg-[#f62566] text-[#f6f2f9] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#fbd304] hover:text-[#1b1433]",
   "outline-light":
-    "border border-slate-300 bg-white text-slate-900 shadow-xs hover:border-[#1995ad] hover:text-[#1e56a0] hover:-translate-y-0.5",
+    "border-2 border-[#f6f2f9] bg-transparent text-[#f6f2f9] hover:-translate-y-0.5 hover:border-[#fbd304] hover:bg-[#fbd304] hover:text-[#1b1433]",
   "outline-dark":
-    "border border-slate-300 bg-white text-slate-900 shadow-xs hover:border-[#1995ad] hover:text-[#1e56a0] hover:-translate-y-0.5",
+    "border-2 border-[#1b1433] bg-[#f6f2f9] text-[#1b1433] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#fbd304]",
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-5 text-[0.88rem]",
-  lg: "min-h-13 px-6 text-[0.96rem]",
+  md: "min-h-11 px-5 text-[0.9rem]",
+  lg: "min-h-13 px-6 text-[0.98rem]",
 };
 
 type CommonProps = {
@@ -46,18 +56,17 @@ type ButtonProps = CommonProps &
 
 const iconMap = { arrow: ArrowRight, external: ArrowUpRight, play: Play } as const;
 
-/** Botón principal con degradado oficial Apphouse, reflejo interactivo e icono limpio sin recuadro. */
 export function Button({
   children,
-  variant = "light",
+  variant = "yellow",
   size = "lg",
   icon = "arrow",
   className,
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold tracking-[-0.01em]",
-    "transition-all duration-300 ease-expo active:scale-[0.98]",
+    "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl font-bold tracking-[-0.01em]",
+    "transition-all duration-200 active:translate-y-0 active:scale-[0.98]",
     "disabled:pointer-events-none disabled:opacity-45",
     variants[variant],
     sizes[size],
@@ -72,10 +81,10 @@ export function Button({
       {IconComponent ? (
         <IconComponent
           aria-hidden
-          size={16}
-          strokeWidth={2.4}
+          size={17}
+          strokeWidth={2.6}
           className={cn(
-            "relative z-10 shrink-0 transition-transform duration-300 ease-expo",
+            "relative z-10 shrink-0 transition-transform duration-200",
             icon === "play" ? "group-hover:scale-110" : "group-hover:translate-x-1",
           )}
         />

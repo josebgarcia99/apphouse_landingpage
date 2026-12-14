@@ -99,13 +99,13 @@ export const heroScenes: HeroSceneConfig[] = [
     drift: "b",
   },
   {
-    id: "apphouse-experiencia",
+    id: "tu-propia-app",
     label: "Tu app",
     brief:
-      "Un cliente utiliza su teléfono y aparece la aplicación de un establecimiento de ejemplo, con una identidad visual personalizada.",
-    video: "/media/hero/apphouse-experiencia.mp4",
-    videoMobile: "/media/hero/apphouse-experiencia-movil.mp4",
-    poster: "/media/posters/apphouse-experiencia.jpg",
+      "Un cliente utiliza su teléfono y aparece la aplicación de un negocio con su propia identidad.",
+    video: "/media/hero/experiencia.mp4",
+    videoMobile: "/media/hero/experiencia-movil.mp4",
+    poster: "/media/posters/experiencia.jpg",
     alt: "Manos de un cliente usando su teléfono junto a un vaso de té.",
     durationMs: 5400,
     focal: { desktop: "52% 67%", mobile: "76% 60%" },

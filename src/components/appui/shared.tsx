@@ -32,20 +32,20 @@ export function themeVars(theme: AppTheme): CSSProperties {
   } as CSSProperties;
 }
 
-/** Identidad de las herramientas propias de Apphouse (gestión y repartidores). */
-export const apphouseTheme: AppTheme = {
-  brand: "Apphouse",
-  tagline: "Gestión",
-  monogram: "A",
-  bg: "#0d1211",
-  surface: "#171e1d",
-  text: "#f7f5f0",
-  muted: "#9aa39e",
-  line: "rgba(247,245,240,0.09)",
-  primary: "#43d7bd",
-  onPrimary: "#08100f",
-  header: "#0d1211",
-  onHeader: "#f7f5f0",
+/** Identidad de las herramientas operativas de Ponte al Pedo (gestión y repartidores). */
+export const ponteTheme: AppTheme = {
+  brand: "Ponte al Pedo",
+  tagline: "Control",
+  monogram: "PP",
+  bg: "#1b1433",
+  surface: "#261c47",
+  text: "#ffffff",
+  muted: "#c3b8db",
+  line: "rgba(255,255,255,0.12)",
+  primary: "#fbd304",
+  onPrimary: "#1b1433",
+  header: "#1b1433",
+  onHeader: "#ffffff",
 };
 
 export function StatusBar({ className }: { className?: string }) {
@@ -75,7 +75,7 @@ export function ProductThumb({ src, alt = "", className, sizes = "96px" }: Produ
         alt={alt}
         sizes={sizes}
         quality={60}
-        fallbackClassName="bg-[linear-gradient(135deg,var(--app-line),transparent)]"
+        fallbackClassName="bg-[var(--app-line)]"
       />
     </span>
   );
@@ -134,15 +134,15 @@ export function QtyControl({ qty, name, onAdd, onRemove, size = "md" }: QtyContr
 
 const pillTones = {
   light: {
-    new: "bg-terra/18 text-terra-700",
-    active: "bg-teal/15 text-teal-700",
-    done: "bg-sage/20 text-sage-700",
+    new: "bg-[#f62566]/15 text-[#f62566]",
+    active: "bg-[#6c25c7]/15 text-[#6c25c7]",
+    done: "bg-[#fbd304]/35 text-[#1b1433]",
     bad: "bg-[#c2413a]/12 text-[#9b2c25]",
   },
   dark: {
-    new: "bg-terra/20 text-terra",
-    active: "bg-aqua/15 text-aqua",
-    done: "bg-white/10 text-stone",
+    new: "bg-[#f62566]/25 text-[#fbd304]",
+    active: "bg-[#fbd304]/20 text-[#fbd304]",
+    done: "bg-white/10 text-white/80",
     bad: "bg-[#e5675f]/15 text-[#f29b94]",
   },
 } as const;
@@ -167,10 +167,6 @@ export function StatusPill({ status, surface = "light", className }: StatusPillP
 
 const StepHintScopeContext = createContext<boolean>(true);
 
-/**
- * Controla si las pastillas "Siguiente paso" dentro de un dispositivo deben mostrarse
- * (por ejemplo, entre App y Panel Web solo se muestra en el dispositivo activo al frente).
- */
 export function StepHintScope({
   active,
   children,
@@ -186,16 +182,14 @@ export function StepHintScope({
 }
 
 type NextStepPillProps = {
-  /** Dirección hacia donde apunta la flechita centrada ("down" = pastilla arriba del botón, "up" = debajo). */
   direction?: "down" | "up";
   label?: string;
   className?: string;
 };
 
 /**
- * Pastilla flotante animada ("Siguiente paso") del mismo tamaño y diseño que "¡Pruébala aquí!".
- * Se proyecta mediante portal en la capa superior de la sección para que la flechita quede
- * siempre centrada respecto al botón aunque la pastilla sobresalga del borde del celular.
+ * Pastilla flotante animada ("Siguiente paso") con estilo plano Ponte al Pedo
+ * (borde #1b1433, relleno #fbd304, sombra sólida sin glow).
  */
 export function NextStepPill({
   direction = "down",
@@ -295,18 +289,18 @@ export function NextStepPill({
                   direction === "down" ? "flex-col" : "flex-col-reverse",
                 )}
               >
-                <div className="relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#2dd4bf]/75 bg-white px-4 py-2 text-[0.82rem] font-bold text-[#1e56a0] shadow-[0_10px_24px_rgba(15,23,42,0.28),0_0_16px_rgba(45,212,191,0.45)]">
-                  <MousePointerClick size={16} className="shrink-0 text-[#1995ad]" />
+                <div className="relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#1b1433] bg-[#fbd304] px-4 py-2 text-[0.82rem] font-extrabold text-[#1b1433] shadow-[3px_3px_0px_#1b1433]">
+                  <MousePointerClick size={16} className="shrink-0 text-[#f62566]" />
                   <span>{label}</span>
                 </div>
 
                 <span
                   aria-hidden
                   className={cn(
-                    "z-20 size-3 self-center rotate-45 bg-white",
+                    "z-20 size-3 self-center rotate-45 bg-[#fbd304]",
                     direction === "down"
-                      ? "-mt-[7px] border-b border-r border-[#2dd4bf]/75"
-                      : "-mb-[7px] border-l border-t border-[#2dd4bf]/75",
+                      ? "-mt-[7px] border-b-2 border-r-2 border-[#1b1433]"
+                      : "-mb-[7px] border-l-2 border-t-2 border-[#1b1433]",
                   )}
                 />
               </motion.div>
