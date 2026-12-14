@@ -618,7 +618,7 @@ function ToolsInner() {
         </Reveal>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-xs font-medium leading-relaxed text-[#1b1433]/75">
-          Ponte al Pedo te pone la tecnología: cada negocio despacha con sus propios repartidores, y apoya las decisiones de tu changarro sin garantizar resultados.
+          Ponte al Pedo te pone la tecnología: cada negocio despacha con sus propios repartidores.
         </p>
       </div>
     </section>

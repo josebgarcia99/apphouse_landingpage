@@ -210,8 +210,15 @@ export function Pricing() {
                           {concept.detail}
                         </span>
                       </dt>
-                      <dd className="tabular shrink-0 whitespace-nowrap text-right font-display font-extrabold tracking-tight text-[#fbd304]">
-                        <span className="text-[1.5rem] sm:text-[1.72rem]">{concept.amount}</span>{" "}
+                      <dd className="tabular shrink-0 whitespace-nowrap text-right font-display font-extrabold tracking-tight">
+                        <span
+                          className={cn(
+                            "text-[1.5rem] sm:text-[1.72rem]",
+                            concept.label === "Cada pedido" ? "text-[#6c25c7]" : "text-[#fbd304]",
+                          )}
+                        >
+                          {concept.amount}
+                        </span>{" "}
                         <span className="text-[1.02rem] font-bold text-[#f6f2f9] sm:text-[1.14rem]">
                           {concept.suffix}
                         </span>
@@ -224,7 +231,7 @@ export function Pricing() {
               <div className="mt-6 border-t border-[#f6f2f9]/15 pt-4">
                 <p className="mb-3.5 flex items-center justify-center gap-2 text-center text-[0.78rem] font-medium text-[#f6f2f9]/85">
                   <ShieldCheck size={16} className="shrink-0 text-[#fbd304]" />
-                  <span>Precios en MXN · Te damos factura · Pago seguro con Stripe</span>
+                  <span>Anualidad y mensualidad en MXN · Te damos factura · Pago seguro con Stripe</span>
                 </p>
                 <button
                   type="button"
@@ -610,7 +617,7 @@ export function Pricing() {
                     </button>
                   </div>
 
-                  <div className="mt-4 rounded-xl border-2 border-[#1b1433]/15 bg-[#f6f2f9] px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-[#1b1433]/80">
+                  <div className="mt-4 rounded-xl border-2 border-[#6c25c7] bg-[#f6f2f9] px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-[#1b1433]/80">
                     <strong className="font-bold text-[#1b1433]">
                       Ten a la mano antes del pago:
                     </strong>

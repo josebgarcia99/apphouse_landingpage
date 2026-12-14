@@ -66,7 +66,7 @@ const PILLARS: readonly PillarItem[] = [
     bullets: [
       "Arma promociones en los días flojos para mover la caja.",
       "Organiza mejor tus turnos, tu cocina y a tus repartidores.",
-      "Ubica por qué colonias te piden más para abrir nueva ruta.",
+      "Ubica por qué colonias te piden más para abrir una nueva ruta.",
     ],
   },
 ];

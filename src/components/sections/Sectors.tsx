@@ -34,7 +34,7 @@ const WHAT_YOU_GET: ReadonlyArray<{
     index: 1,
     eyebrow: "Tu propia marca",
     title: "Tu app con tu nombre y colores",
-    text: "Nada de salir revuelto entre cien negocios iguales. Tu cliente descarga TU aplicación con tu logo y tu estilo.",
+    text: "Nada de salir revuelto entre cien negocios iguales. Tu cliente descarga tu aplicación con tu logo y tu estilo.",
   },
   {
     index: 2,
@@ -53,12 +53,6 @@ const WHAT_YOU_GET: ReadonlyArray<{
     eyebrow: "Sin cuentas chuecas",
     title: "Tus ventas claritas al momento",
     text: "Mira cuánto vendiste hoy, a qué hora se pone bueno el movimiento y qué productos son los que más salen.",
-  },
-  {
-    index: 5,
-    eyebrow: "En tu esquina",
-    title: "Respaldo sin hablarte en chino",
-    text: "Si te atoras al subir una foto o configurar algo, nuestro equipo te echa la mano clarito y al grano.",
   },
 ];
 
@@ -175,8 +169,8 @@ export function Sectors() {
           subtitle="Sin enredos ni mordidas: te armamos tu propio canal para llegar a más clientes, que te pidan directo a ti y toda la ganancia se quede en casa."
         />
 
-        {/* ---------- 5 tarjetas del equipo Ponte al Pedo ---------- */}
-        <div className="mt-16 grid gap-x-4 gap-y-14 sm:grid-cols-2 lg:grid-cols-5">
+        {/* ---------- 4 tarjetas del equipo Ponte al Pedo ---------- */}
+        <div className="mt-16 grid gap-x-5 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {WHAT_YOU_GET.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 0.05} className="h-full">
               <article className="cartel-card flex h-full flex-col items-center rounded-none bg-[#f6f2f9] px-5 pb-6 pt-5 text-center transition-transform duration-200 hover:-translate-y-1">

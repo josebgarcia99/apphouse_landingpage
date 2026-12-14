@@ -56,7 +56,7 @@ export function Footer() {
                 Incluye la app para tus clientes (con tu marca), la app para tus repartidores, panel de control en compu y app en celular para administrar tu negocio.
               </li>
               <li>
-                Un solo paquete parejo: anualidad ($2,500), mensualidad ($400) y $2 por pedido entregado, más I.V.A. (precios vigentes a {PRICING_REFERENCE_DATE}).
+                Un solo paquete parejo: anualidad ($2,500), mensualidad ($400) y $0.10 USD (al tipo de cambio del día) por pedido entregado, más I.V.A. (precios vigentes a {PRICING_REFERENCE_DATE}).
               </li>
               <li>
                 Tú mandas con tus propios repartidores; Ponte al Pedo te pone toda la plataforma tecnológica y no realiza el reparto físico.

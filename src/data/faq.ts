@@ -32,7 +32,7 @@ export const faq: FaqItem[] = [
     id: "comisiones",
     question: "¿Cuánto cuesta en total y neta no me quitan comisión por venta?",
     answer: [
-      "Cero comisión por vender: si vendes un pedido de $100 o uno de $1,500, toda esa venta es tuya. Solo son tres pagos claros: anualidad de $2,500 + I.V.A. (que te ahorras si ya tienes cuentas propias en Google Play y App Store), mensualidad de $400 + I.V.A. y $2 + I.V.A. fijos por cada pedido completado.",
+      "Cero comisión por vender: si vendes un pedido de $100 o uno de $1,500, toda esa venta es tuya. Solo son tres pagos claros: anualidad de $2,500 + I.V.A. (que te ahorras si ya tienes cuentas propias en Google Play y App Store), mensualidad de $400 + I.V.A. y $0.10 USD (10 centavos de dólar convertidos al tipo de cambio del día) + I.V.A. por cada pedido completado.",
       "Ojo: solo si tu cliente decide pagar con tarjeta dentro de la app, la pasarela bancaria cobra 6% (I.V.A. incluido) por procesar el cobro y mandarte tu lana. Si te pagan en efectivo al recibir, no pagas ese 6%. Si quieres dominio web propio, su costo depende de cuál esté libre.",
     ],
   },
@@ -40,7 +40,7 @@ export const faq: FaqItem[] = [
     id: "volumen",
     question: "¿Hay límite de pedidos al mes o me suben la renta si vendo mucho?",
     answer: [
-      "¡Nombre, al contrario! No hay niveles tramposos ni topes mensuales. Pagas los mismos $400 + I.V.A. de renta mensual vendas 50 o vendas 5,000 pedidos; lo único que se suma son los $2 + I.V.A. por cada pedido que sí entregues.",
+      "¡Nombre, al contrario! No hay niveles tramposos ni topes mensuales. Pagas los mismos $400 + I.V.A. de renta mensual vendas 50 o vendas 5,000 pedidos; lo único que se suma son $0.10 USD (convertidos al tipo de cambio del día) + I.V.A. por cada pedido que sí entregues.",
     ],
   },
   {

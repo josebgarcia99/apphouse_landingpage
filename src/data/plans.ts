@@ -27,8 +27,8 @@ export const SINGLE_PACKAGE = {
     },
     {
       label: "Cada pedido",
-      detail: "Tarifa fija por pedido entregado (0% comisión sobre lo que vendas).",
-      amount: "$2",
+      detail: "10 centavos de dólar por pedido entregado, convertidos al tipo de cambio del día (0% comisión sobre lo que vendas).",
+      amount: "$0.10 USD",
       suffix: "+ I.V.A.",
     },
   ],
