@@ -3,7 +3,6 @@
 import { Menu, X } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { useDemo } from "@/components/providers/DemoProvider";
 import { Button } from "@/components/ui/Button";
 import { PonteLogo } from "@/components/ui/PonteLogo";
 import { navLinks, site } from "@/data/site";
@@ -13,7 +12,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const { openDemo } = useDemo();
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (value) => setScrolled(value > 16));
@@ -75,7 +73,13 @@ export function Navbar() {
 
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:block">
-              <Button variant="pink" size="md" icon="play" onClick={openDemo} className="whitespace-nowrap">
+              <Button
+                href={site.demoDownloadUrl}
+                variant="pink"
+                size="md"
+                icon="play"
+                className="whitespace-nowrap"
+              >
                 Calar la demo
               </Button>
             </div>
@@ -121,17 +125,17 @@ export function Navbar() {
               ))}
             </ul>
           </nav>
-          <div className="container-x flex shrink-0 flex-col gap-3 border-t-2 border-[#6c25c7] pb-8 pt-5">
+          <div
+            onClick={closeMenu}
+            className="container-x flex shrink-0 flex-col gap-3 border-t-2 border-[#6c25c7] pb-8 pt-5"
+          >
             <Button
+              href={site.demoDownloadUrl}
               variant="yellow"
               icon="play"
-              onClick={() => {
-                closeMenu();
-                openDemo();
-              }}
               className="w-full justify-between"
             >
-              Calar la demo interactiva
+              Calar la demo
             </Button>
             <p className="font-gin text-center text-xs tracking-wider text-[#fbd304]">
               {site.slogan}

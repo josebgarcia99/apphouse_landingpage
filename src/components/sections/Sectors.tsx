@@ -1,10 +1,11 @@
 "use client";
 
 import { Car, Hammer, MousePointerClick, Sparkles, Utensils, type LucideIcon } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { CatalogScreen } from "@/components/appui/CatalogScreen";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
+import { useMotionPref } from "@/components/providers/MotionProvider";
 import { ObtienesIcon } from "@/components/ui/PonteIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,6 +66,14 @@ const WHAT_YOU_GET: ReadonlyArray<{
  * Sección 2 · Fondo sólido #6c25c7 (Morado Claro oficial), limpio sin formas de fondo.
  */
 export function Sectors() {
+  const { reduced } = useMotionPref();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "48%"]);
+
   const [activeId, setActiveId] = useState<SectorId>("restaurante");
   const [carts, setCarts] = useState<Partial<Record<SectorId, Cart>>>({});
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -98,18 +107,31 @@ export function Sectors() {
 
   return (
     <section
+      ref={sectionRef}
       id="establecimientos"
       aria-labelledby="establecimientos-titulo"
       className="bg-lucha-dark relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      {/* Fondo ilustrado de la arena ajustado al contenedor y moviéndose con el scroll */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/media/backgrounds/fondo-lucha.jpg"
-        alt=""
+      {/* Fondo ilustrado de la arena al 100% del ancho con parallax semifijo y difuminado inferior hacia #1b1433 */}
+      <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-      />
+        style={reduced ? undefined : { y: bgY }}
+        className="pointer-events-none absolute left-0 top-0 w-full will-change-transform"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/media/backgrounds/fondo-lucha.jpg"
+          alt=""
+          aria-hidden
+          className="block h-auto min-h-full w-full object-cover object-top lg:min-h-0"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44"
+          style={{
+            background: "linear-gradient(to bottom, rgba(27,20,51,0) 0%, #1b1433 100%)",
+          }}
+        />
+      </motion.div>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#1b1433]/48" />
 
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
@@ -119,16 +141,22 @@ export function Sectors() {
           align="center"
           eyebrow="¡Ponte al pedo con tu negocio!"
           title="Todo el equipo en tu esquina pa' vender directo"
-          subtitle="Sin enredos ni mordidas: te armamos tu propio canal para que tus clientes del barrio te pidan directo a ti y toda la ganancia se quede en casa."
+          subtitle="Sin enredos ni mordidas: te armamos tu propio canal para llegar a más clientes, que te pidan directo a ti y toda la ganancia se quede en casa."
         />
 
         {/* ---------- 5 tarjetas del equipo Ponte al Pedo ---------- */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-16 grid gap-x-4 gap-y-14 sm:grid-cols-2 lg:grid-cols-5">
           {WHAT_YOU_GET.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 0.05} className="h-full">
-              <article className="cartel-card flex h-full flex-col items-center rounded-none bg-[#f6f2f9] p-5 text-center transition-transform duration-200 hover:-translate-y-1">
-                <ObtienesIcon index={item.index} className="mx-auto" />
-                <p className="font-display mt-4 text-[0.76rem] font-extrabold uppercase tracking-[0.07em] text-[#f62566]">
+              <article className="cartel-card flex h-full flex-col items-center rounded-none bg-[#f6f2f9] px-5 pb-6 pt-5 text-center transition-transform duration-200 hover:-translate-y-1">
+                <ObtienesIcon
+                  index={item.index}
+                  className={cn(
+                    "mx-auto -mt-14 size-32",
+                    (item.index === 3 || item.index === 4) && "scale-[1.18]",
+                  )}
+                />
+                <p className="font-display mt-3 text-[0.76rem] font-extrabold uppercase tracking-[0.07em] text-[#f62566]">
                   {item.eyebrow}
                 </p>
                 <h3 className="h-card mt-1 text-[1.12rem] leading-[1.2] text-[#1b1433]">

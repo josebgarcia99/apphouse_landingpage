@@ -159,7 +159,7 @@ export function Pricing() {
             <article className="cartel-card flex h-full flex-col overflow-hidden rounded-none bg-[#f6f2f9]">
               <span
                 aria-hidden
-                className="block h-2.5 w-full shrink-0 border-b-2 border-[#1b1433] bg-[#fbd304]"
+                className="block h-2.5 w-full shrink-0 bg-[#fbd304]"
               />
 
               <div className="flex flex-1 flex-col p-7 sm:p-9">

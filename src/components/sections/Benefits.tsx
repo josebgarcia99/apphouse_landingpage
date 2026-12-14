@@ -38,7 +38,7 @@ const PILLARS: readonly PillarItem[] = [
     eyebrow: "Cero apps vividoras",
     title: "Trato directo con tu cliente",
     bullets: [
-      "El vecino te compra directo en tu propia app.",
+      "Tus clientes te compran directo desde tu propia app.",
       "Tu nombre y tus colores al frente, sin anunciar a tu competencia.",
       "0% de comisión por venta: toda tu ganancia es tuya.",
     ],
@@ -58,7 +58,7 @@ const PILLARS: readonly PillarItem[] = [
   },
   {
     index: 4,
-    stripeColor: "#f62566",
+    stripeColor: "#fbd304",
     checkTone: "pink",
     eyebrowColor: "text-[#f62566]",
     eyebrow: "Sube de categoría",
@@ -161,7 +161,7 @@ export function Benefits() {
                 <span
                   aria-hidden
                   style={{ backgroundColor: pillar.stripeColor }}
-                  className="block h-2.5 w-full shrink-0 border-b-2 border-[#1b1433]"
+                  className="block h-2.5 w-full shrink-0"
                 />
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -195,7 +195,7 @@ export function Benefits() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <p className="max-w-2xl rounded-2xl border-2 border-[#1b1433] bg-[#1b1433] px-5 py-2 text-center text-xs font-medium leading-relaxed text-[#fbd304] sm:rounded-full">
+          <p className="max-w-4xl rounded-2xl border-2 border-[#1b1433] bg-[#1b1433] px-5 py-2 text-center text-xs font-medium leading-relaxed text-[#fbd304] sm:rounded-full lg:whitespace-nowrap">
             Ponte al Pedo te da las herramientas y números para organizar tu negocio; los resultados dependen de tu operación diaria.
           </p>
         </div>

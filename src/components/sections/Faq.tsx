@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 export function Faq() {
   const { reduced } = useMotionPref();
-  const [open, setOpen] = useState<Record<string, boolean>>({ [faq[0].id]: true });
+  const [open, setOpen] = useState<Record<string, boolean>>({});
 
   return (
     <section
@@ -121,7 +121,7 @@ export function Faq() {
                       <span
                         aria-hidden
                         className={cn(
-                          "grid size-9 shrink-0 place-items-center rounded-xl border-2 border-[#1b1433] transition-all duration-200",
+                          "grid size-9 shrink-0 place-items-center rounded-xl transition-all duration-200",
                           isOpen
                             ? "rotate-45 bg-[#f62566] text-[#f6f2f9]"
                             : "bg-[#fbd304] text-[#1b1433] group-hover:bg-[#6c25c7] group-hover:text-[#f6f2f9]",

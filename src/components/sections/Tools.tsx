@@ -236,11 +236,11 @@ function ToolsInner() {
         </div>
 
         {/* ---------- Escritorio amplio ---------- */}
-        <div className="mt-12 hidden grid-cols-[264px_minmax(0,1fr)_264px] items-stretch gap-x-7 gap-y-6 xl:grid">
+        <div className="mt-12 hidden grid-cols-[264px_minmax(0,1fr)_264px] items-stretch gap-x-7 gap-y-9 xl:grid">
           <Reveal delay={0} className="flex">
-            <div className="cartel-card-sm flex w-full flex-col items-center rounded-none bg-[#fbd304] p-5 text-center">
+            <div className="cartel-card-sm relative flex w-full flex-col items-center rounded-none bg-[#fbd304] p-5 text-center">
               <h3 className="flex items-center justify-center gap-2.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-[#1b1433] bg-[#1b1433] text-[#fbd304]">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#1b1433] text-[#fbd304]">
                   <Store size={17} strokeWidth={2.4} />
                 </span>
                 <span className="h-card text-[1.12rem] leading-[1.2] text-[#1b1433]">
@@ -250,14 +250,22 @@ function ToolsInner() {
               <p className="mt-2.5 text-[0.88rem] font-medium leading-relaxed text-[#1b1433]/90">
                 {TOOLS[0].text}
               </p>
+              <svg
+                aria-hidden
+                viewBox="0 0 42 26"
+                className="pointer-events-none absolute left-1/2 top-[calc(100%-1px)] z-10 h-[26px] w-[42px] -translate-x-1/2 overflow-visible"
+              >
+                <polygon points="8,8 40,8 24,24" fill="#1b1433" />
+                <polygon points="0,0 32,0 16,16" fill="#fbd304" />
+              </svg>
             </div>
           </Reveal>
 
           <Reveal delay={0.05} className="flex min-w-0 justify-center">
-            <div className="cartel-card-sm flex w-full max-w-[440px] flex-col items-center justify-between rounded-none bg-[#6c25c7] p-5 text-center">
+            <div className="cartel-card-sm relative flex w-full max-w-[440px] flex-col items-center justify-between rounded-none bg-[#6c25c7] p-5 text-center">
               <div className="flex flex-col items-center">
                 <h3 className="flex items-center justify-center gap-2.5">
-                  <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1b1433] bg-[#fbd304] px-2 py-1 text-[#1b1433]">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#f6f2f9] px-2 py-1 text-[#6c25c7]">
                     <Monitor size={15} strokeWidth={2.4} />
                     <Smartphone size={15} strokeWidth={2.4} />
                   </span>
@@ -280,7 +288,7 @@ function ToolsInner() {
                     ? "Pasar la pantalla en compu al frente"
                     : "Pasar la App al frente"
                 }
-                className="group mt-3.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#1b1433] bg-[#f6f2f9] p-1 text-xs font-extrabold"
+                className="group mt-3.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f6f2f9] p-1 text-xs font-extrabold"
               >
                 <span
                   className={cn(
@@ -296,7 +304,7 @@ function ToolsInner() {
 
                 <span
                   aria-hidden
-                  className="grid size-6 shrink-0 place-items-center rounded-full border border-[#1b1433] bg-[#fbd304] text-[#1b1433] transition-transform duration-300 group-hover:rotate-180"
+                  className="grid size-6 shrink-0 place-items-center rounded-full bg-[#fbd304] text-[#1b1433] transition-transform duration-300 group-hover:rotate-180"
                 >
                   <ArrowLeftRight size={12} strokeWidth={2.6} />
                 </span>
@@ -313,13 +321,21 @@ function ToolsInner() {
                   <span>En tu cel</span>
                 </span>
               </button>
+              <svg
+                aria-hidden
+                viewBox="0 0 42 26"
+                className="pointer-events-none absolute left-1/2 top-[calc(100%-1px)] z-10 h-[26px] w-[42px] -translate-x-1/2 overflow-visible"
+              >
+                <polygon points="8,8 40,8 24,24" fill="#1b1433" />
+                <polygon points="0,0 32,0 16,16" fill="#6c25c7" />
+              </svg>
             </div>
           </Reveal>
 
           <Reveal delay={0.1} className="flex">
-            <div className="cartel-card-sm flex w-full flex-col items-center rounded-none bg-[#f62566] p-5 text-center">
+            <div className="cartel-card-sm relative flex w-full flex-col items-center rounded-none bg-[#f62566] p-5 text-center">
               <h3 className="flex items-center justify-center gap-2.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433]">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f6f2f9] text-[#f62566]">
                   <Bike size={17} strokeWidth={2.4} />
                 </span>
                 <span className="h-card text-[1.12rem] leading-[1.2] text-[#f6f2f9]">
@@ -329,6 +345,14 @@ function ToolsInner() {
               <p className="mt-2.5 text-[0.88rem] font-medium leading-relaxed text-[#f6f2f9]/92">
                 {TOOLS[3].text}
               </p>
+              <svg
+                aria-hidden
+                viewBox="0 0 42 26"
+                className="pointer-events-none absolute left-1/2 top-[calc(100%-1px)] z-10 h-[26px] w-[42px] -translate-x-1/2 overflow-visible"
+              >
+                <polygon points="8,8 40,8 24,24" fill="#1b1433" />
+                <polygon points="0,0 32,0 16,16" fill="#f62566" />
+              </svg>
             </div>
           </Reveal>
 

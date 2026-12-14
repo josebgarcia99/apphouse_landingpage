@@ -1,23 +1,24 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useMotionPref } from "@/components/providers/MotionProvider";
-import { PonteLogo } from "@/components/ui/PonteLogo";
 import { PRICING_REFERENCE_DATE } from "@/data/plans";
 import { footerLinks, site } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 export function Footer() {
-  const { userReduced, setUserReduced } = useMotionPref();
-
   return (
     <footer className="bg-[#1b1433] text-[#f6f2f9]">
       <div className="container-x pb-10 pt-14 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <PonteLogo surface="dark" className="h-12" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/brand/logo-ponte-vertical.svg"
+              alt="Ponte al Pedo"
+              className="h-32 w-auto object-contain sm:h-36"
+            />
             <p className="font-gin mt-4 max-w-sm text-[0.98rem] leading-snug tracking-wider text-[#fbd304]">
-              {site.slogan}
+              <span className="block">Lánzate desde la tercera cuerda con tu app,</span>
+              <span className="block text-[#f62566]">sin comisiones gandallas.</span>
             </p>
             <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#f6f2f9]/80">
               Tu propia app con tu marca, tu pantalla de control y 0% de comisión sobre tus ventas.
@@ -64,33 +65,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-[#f6f2f9]/15 pt-6 text-xs text-[#f6f2f9]/70 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl leading-relaxed">
+        <div className="mt-10 border-t border-[#f6f2f9]/15 pt-6 text-xs text-[#f6f2f9]/70">
+          <p className="max-w-3xl leading-relaxed">
             <strong className="font-bold text-[#fbd304]">Nota:</strong> {site.prototypeNotice}
           </p>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={userReduced}
-            onClick={() => setUserReduced(!userReduced)}
-            className="group flex min-h-9 shrink-0 items-center gap-2.5 self-start rounded-full text-xs font-bold text-[#f6f2f9] sm:self-auto"
-          >
-            Reducir animaciones
-            <span
-              aria-hidden
-              className={cn(
-                "relative h-5 w-9 rounded-full border border-[#f6f2f9]/30 transition-colors duration-200",
-                userReduced ? "bg-[#f62566]" : "bg-[#6c25c7]",
-              )}
-            >
-              <span
-                className={cn(
-                  "absolute left-0.5 top-0.5 size-3.5 rounded-full bg-[#fbd304] transition-transform duration-200",
-                  userReduced ? "translate-x-4" : "translate-x-0",
-                )}
-              />
-            </span>
-          </button>
         </div>
       </div>
     </footer>

@@ -265,7 +265,7 @@ export function Hero({ scenes }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Columna izquierda */}
           <div className="flex flex-col lg:col-span-5">
-            <div className="inline-flex self-start rounded-xl border-2 border-[#fbd304] bg-[#6c25c7] px-4 py-2.5 shadow-[3px_3px_0px_#fbd304]">
+            <div className="inline-flex self-start rounded-xl border-2 border-[#1b1433] bg-[#6c25c7] px-4 py-2.5 shadow-[3px_3px_0px_#1b1433]">
               <p className="font-display text-[0.76rem] font-extrabold uppercase leading-snug tracking-[0.07em] text-[#fbd304] sm:text-[0.82rem]">
                 <span className="block">Lánzate desde la tercera cuerda con tu app,</span>
                 <span className="mt-0.5 block text-[#f6f2f9]">sin comisiones gandallas.</span>
@@ -282,7 +282,7 @@ export function Hero({ scenes }: HeroProps) {
 
             <p className="lede mt-4 max-w-xl font-medium text-[#f6f2f9]/92">
               Deja de mantener aplicaciones extranjeras que te tumban hasta el 30% de cada pedido.
-              Sube tu negocio al ring con tu propia app, tus precios y trato directo con tu barrio.
+              Sube tu negocio al ring con tu propia app, tus precios y trato directo con tus clientes.
             </p>
 
             <div className="mt-6 hidden lg:block">{renderCaptions(false)}</div>

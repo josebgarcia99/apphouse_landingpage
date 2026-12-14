@@ -68,7 +68,7 @@ export const sectors: Sector[] = [
     index: "01",
     name: "Fonda y comida",
     description:
-      "Tu menú del día, tus paquetes y tus fotos antojables, listos para que los vecinos te pidan directo sin regalarle tajada a nadie.",
+      "Tu menú del día, tus paquetes y tus fotos antojables, listos para que tus clientes te pidan desde donde estén sin regalarle tajada a nadie.",
     accent: "#ee8260",
     userName: "Jorge",
     branch: "Av. Reforma",
@@ -242,7 +242,7 @@ export const sectors: Sector[] = [
     index: "03",
     name: "Tlapalería y ferre",
     description:
-      "Herramienta y material con precios al día para que el maestro o el vecino pida lo que le urge y salga directo de tu mostrador.",
+      "Herramienta y material con precios al día para que el maestro o cualquier cliente pida lo que le urge y salga directo de tu mostrador.",
     accent: "#e2a21b",
     userName: "Carlos",
     branch: "Mayorazgo",
