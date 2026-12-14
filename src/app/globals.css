@@ -247,12 +247,10 @@ body::-webkit-scrollbar {
   }
 
   .cartel-card {
-    border: 2px solid #1b1433;
-    box-shadow: 5px 5px 0px #1b1433;
+    box-shadow: 10px 10px 0px #1b1433;
   }
   .cartel-card-sm {
-    border: 2px solid #1b1433;
-    box-shadow: 3px 3px 0px #1b1433;
+    box-shadow: 8px 8px 0px #1b1433;
   }
 
   /* Títulos principales de impacto: Gin Regular */

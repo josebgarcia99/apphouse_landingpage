@@ -81,10 +81,10 @@ export function Benefits() {
       aria-labelledby="beneficios-titulo"
       className="bg-lucha-yellow relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      {/* Patrón de puntos en modo multiplicar sobre el amarillo */}
-      <HalftoneBg variant="corner" className="opacity-[0.14]" />
+      {/* Patrón de rayas diagonales grunge en modo multiplicar sobre el amarillo */}
+      <HalftoneBg variant="grunge" className="opacity-[0.12]" />
 
-      {/* Stickers y estrellitas distribuidos en márgenes */}
+      {/* Stickers y estrellitas con acomodo orgánico y tamaños variados */}
       <Sticker
         name="sticker-12"
         className="absolute left-4 top-12 z-0 hidden w-24 -rotate-12 lg:block xl:left-12 xl:w-32"
@@ -92,12 +92,17 @@ export function Benefits() {
       <Sticker
         name="sparkle-3"
         stepOffset={0}
-        className="absolute left-32 top-8 z-0 hidden w-7 md:block xl:left-44"
+        className="absolute left-[18%] top-9 z-0 hidden w-10 -rotate-10 md:block"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={2}
+        className="absolute left-[26%] top-20 z-0 hidden w-4 rotate-12 xl:block"
       />
       <Sticker
         name="sparkle-2"
         stepOffset={1}
-        className="absolute right-36 top-10 z-0 hidden w-7 md:block xl:right-48"
+        className="absolute right-[19%] top-14 z-0 hidden w-6 rotate-15 md:block"
       />
       <Sticker
         name="sticker-14"
@@ -106,12 +111,12 @@ export function Benefits() {
       <Sticker
         name="sparkle-5"
         stepOffset={2}
-        className="absolute left-5 top-[48%] z-0 hidden w-6 xl:block"
+        className="absolute left-[3%] top-[41%] z-0 hidden w-5 rotate-6 xl:block"
       />
       <Sticker
         name="sparkle-6"
         stepOffset={0}
-        className="absolute right-6 top-[50%] z-0 hidden w-6 xl:block"
+        className="absolute right-[2%] top-[57%] z-0 hidden w-9 -rotate-12 xl:block"
       />
       <Sticker
         name="sticker-27"
@@ -120,12 +125,17 @@ export function Benefits() {
       <Sticker
         name="sparkle-2"
         stepOffset={2}
-        className="absolute bottom-16 left-36 z-0 hidden w-6 lg:block xl:left-44"
+        className="absolute bottom-24 left-[15%] z-0 hidden w-8 rotate-10 lg:block"
+      />
+      <Sticker
+        name="sparkle-5"
+        stepOffset={1}
+        className="absolute bottom-9 right-[23%] z-0 hidden w-4 -rotate-15 lg:block"
       />
       <Sticker
         name="sparkle-3"
-        stepOffset={1}
-        className="absolute bottom-14 right-36 z-0 hidden w-7 lg:block xl:right-44"
+        stepOffset={0}
+        className="absolute bottom-20 right-[14%] z-0 hidden w-6 rotate-12 lg:block"
       />
       <Sticker
         name="sticker-28"
@@ -147,7 +157,7 @@ export function Benefits() {
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
           {PILLARS.map((pillar, idx) => (
             <Reveal key={pillar.title} delay={(idx % 2) * 0.06} className="h-full">
-              <article className="cartel-card group flex h-full flex-col overflow-hidden rounded-3xl bg-[#f6f2f9] transition-transform duration-200 hover:-translate-y-1">
+              <article className="cartel-card group flex h-full flex-col overflow-hidden rounded-none bg-[#f6f2f9] transition-transform duration-200 hover:-translate-y-1">
                 <span
                   aria-hidden
                   style={{ backgroundColor: pillar.stripeColor }}

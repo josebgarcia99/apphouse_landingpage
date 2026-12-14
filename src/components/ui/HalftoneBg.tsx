@@ -1,19 +1,22 @@
 import { cn } from "@/lib/utils";
 
 type HalftoneBgProps = {
-  variant: "corner" | "wave";
+  variant: "corner" | "wave" | "grunge";
   className?: string;
 };
 
 /**
- * Patrón vectorial de semitono (extraído de 198.eps y 279.eps)
- * mezclado en modo multiplicar (`mix-blend-multiply`) sobre fondos de color en plasta.
+ * Patrones de fondo (semitono de 198.eps / 279.eps y rayas grunge de
+ * diagonal_stripe_with_grunge_detailed_background.eps) mezclados en modo
+ * multiplicar (`mix-blend-multiply`) sobre fondos de color en plasta.
  */
 export function HalftoneBg({ variant, className }: HalftoneBgProps) {
   const src =
     variant === "corner"
       ? "/media/backgrounds/halftone-corner.svg"
-      : "/media/backgrounds/halftone-wave.svg";
+      : variant === "grunge"
+        ? "/media/backgrounds/diagonal-grunge.png"
+        : "/media/backgrounds/halftone-wave.svg";
 
   return (
     /* eslint-disable-next-line @next/next/no-img-element */

@@ -107,7 +107,7 @@ export function FloatingScrollbar() {
           transform: `translate3d(0, ${thumb.top}px, 0)`,
         }}
         className={cn(
-          "pointer-events-auto w-2.5 rounded-full border border-[#1b1433] transition-colors duration-200",
+          "pointer-events-auto w-2.5 rounded-full transition-colors duration-200",
           isDragging
             ? "cursor-grabbing bg-[#fbd304]"
             : "cursor-grab bg-[#f62566] hover:bg-[#fbd304]",

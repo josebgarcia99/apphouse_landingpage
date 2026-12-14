@@ -126,8 +126,8 @@ export function Sectors() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {WHAT_YOU_GET.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 0.05} className="h-full">
-              <article className="cartel-card flex h-full flex-col rounded-2xl bg-[#f6f2f9] p-5 transition-transform duration-200 hover:-translate-y-1">
-                <ObtienesIcon index={item.index} />
+              <article className="cartel-card flex h-full flex-col items-center rounded-none bg-[#f6f2f9] p-5 text-center transition-transform duration-200 hover:-translate-y-1">
+                <ObtienesIcon index={item.index} className="mx-auto" />
                 <p className="font-display mt-4 text-[0.76rem] font-extrabold uppercase tracking-[0.07em] text-[#f62566]">
                   {item.eyebrow}
                 </p>
@@ -142,7 +142,7 @@ export function Sectors() {
 
         {/* ---------- Selector interactivo de giros ---------- */}
         <Reveal delay={0.1}>
-          <div className="cartel-card mt-10 rounded-3xl bg-[#f6f2f9] p-5 sm:p-7 lg:p-8">
+          <div className="cartel-card mt-10 rounded-none bg-[#f6f2f9] p-5 sm:p-7 lg:p-8">
             <div className="relative">
               <div className="lg:pr-[370px] xl:pr-[430px]">
                 <div>
@@ -247,7 +247,7 @@ export function Sectors() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.3, ease: EASE }}
-                        className="cartel-card-sm w-full max-w-[260px] rounded-2xl bg-[#f6f2f9] p-3.5 sm:w-[260px] lg:w-[280px]"
+                        className="cartel-card-sm w-full max-w-[260px] rounded-none bg-[#f6f2f9] p-3.5 sm:w-[260px] lg:w-[280px]"
                       >
                         <p className="font-gin text-[0.78rem] tracking-wider text-[#6c25c7]">
                           Así luce tu marca en la app

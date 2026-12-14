@@ -29,17 +29,17 @@ export function BrowserFrame({
       role="group"
       aria-label={label}
       className={cn(
-        "flex flex-col overflow-hidden rounded-[18px] bg-[#1b2221] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_40px_80px_-35px_rgba(0,0,0,0.8)] overscroll-contain",
+        "flex flex-col overflow-hidden rounded-[18px] bg-[#1b1433] shadow-[0_0_0_1px_rgba(246,242,249,0.12),0_32px_60px_-28px_rgba(27,20,51,0.75)] overscroll-contain",
         className,
       )}
     >
       <div aria-hidden className="flex h-9 shrink-0 items-center gap-3 px-3.5">
         <span className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-[#f62566]" />
+          <span className="size-2.5 rounded-full bg-[#fbd304]" />
+          <span className="size-2.5 rounded-full bg-[#6c25c7]" />
         </span>
-        <span className="mx-auto flex h-[22px] min-w-0 max-w-[70%] flex-1 items-center justify-center gap-1.5 rounded-md bg-black/30 px-3 text-[10.5px] text-white/55">
+        <span className="mx-auto flex h-[22px] min-w-0 max-w-[70%] flex-1 items-center justify-center gap-1.5 rounded-md bg-[#6c25c7]/35 px-3 text-[10.5px] text-[#f6f2f9]/80">
           <Lock size={9} />
           <span className="truncate">{address}</span>
         </span>

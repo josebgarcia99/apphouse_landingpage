@@ -89,7 +89,7 @@ export function Pricing() {
       {/* Patrón de puntos en modo multiplicar sobre el rosa mexicano */}
       <HalftoneBg variant="wave" className="opacity-[0.2]" />
 
-      {/* Stickers y estrellitas distribuidos en márgenes */}
+      {/* Stickers y estrellitas con acomodo orgánico y tamaños variados */}
       <Sticker
         name="sticker-16"
         className="absolute left-3 top-14 z-0 hidden w-32 -rotate-8 lg:block xl:left-10 xl:w-44"
@@ -97,7 +97,12 @@ export function Pricing() {
       <Sticker
         name="sparkle-1"
         stepOffset={0}
-        className="absolute left-40 top-12 z-0 hidden w-8 md:block xl:left-56"
+        className="absolute left-[21%] top-8 z-0 hidden w-10 rotate-12 md:block"
+      />
+      <Sticker
+        name="sparkle-4"
+        stepOffset={2}
+        className="absolute left-[28%] top-22 z-0 hidden w-4 -rotate-12 xl:block"
       />
       <Sticker
         name="sticker-15"
@@ -106,17 +111,17 @@ export function Pricing() {
       <Sticker
         name="sparkle-4"
         stepOffset={1}
-        className="absolute right-36 top-12 z-0 hidden w-7 md:block xl:right-52"
-      />
-      <Sticker
-        name="sparkle-4"
-        stepOffset={2}
-        className="absolute left-5 top-[48%] z-0 hidden w-6 xl:block"
+        className="absolute right-[18%] top-16 z-0 hidden w-6 -rotate-6 md:block"
       />
       <Sticker
         name="sparkle-1"
+        stepOffset={2}
+        className="absolute left-[2%] top-[53%] z-0 hidden w-8 rotate-15 xl:block"
+      />
+      <Sticker
+        name="sparkle-4"
         stepOffset={1}
-        className="absolute right-5 top-[46%] z-0 hidden w-7 xl:block"
+        className="absolute right-[3%] top-[39%] z-0 hidden w-5 -rotate-10 xl:block"
       />
       <Sticker
         name="sticker-25"
@@ -125,12 +130,12 @@ export function Pricing() {
       <Sticker
         name="sparkle-1"
         stepOffset={2}
-        className="absolute bottom-14 left-36 z-0 hidden w-7 lg:block xl:left-44"
+        className="absolute bottom-24 left-[17%] z-0 hidden w-5 rotate-12 lg:block"
       />
       <Sticker
         name="sparkle-4"
         stepOffset={0}
-        className="absolute bottom-16 right-36 z-0 hidden w-6 lg:block xl:right-44"
+        className="absolute bottom-11 right-[21%] z-0 hidden w-9 -rotate-12 lg:block"
       />
       <Sticker
         name="sticker-26"
@@ -151,7 +156,7 @@ export function Pricing() {
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-2">
           {/* Izquierda: Qué te llevas */}
           <Reveal delay={0.04} className="h-full">
-            <article className="cartel-card flex h-full flex-col overflow-hidden rounded-3xl bg-[#f6f2f9]">
+            <article className="cartel-card flex h-full flex-col overflow-hidden rounded-none bg-[#f6f2f9]">
               <span
                 aria-hidden
                 className="block h-2.5 w-full shrink-0 border-b-2 border-[#1b1433] bg-[#fbd304]"
@@ -182,7 +187,7 @@ export function Pricing() {
 
           {/* Derecha: Cuánto cuesta · Fondo #1b1433 sólido */}
           <Reveal delay={0.1} className="h-full">
-            <article className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-[#1b1433] bg-[#1b1433] p-7 text-[#f6f2f9] shadow-[6px_6px_0px_#fbd304] sm:p-9">
+            <article className="flex h-full flex-col justify-between overflow-hidden rounded-none bg-[#1b1433] p-7 text-[#f6f2f9] shadow-[10px_10px_0px_#fbd304] sm:p-9">
               <div>
                 <p className="font-display text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[#fbd304]">
                   Cuánto cuesta

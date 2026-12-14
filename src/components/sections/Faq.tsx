@@ -27,7 +27,7 @@ export function Faq() {
       {/* Patrón de puntos en modo multiplicar sobre el amarillo */}
       <HalftoneBg variant="wave" className="-scale-x-100 opacity-[0.13]" />
 
-      {/* Stickers y estrellitas distribuidos en márgenes */}
+      {/* Stickers y estrellitas con acomodo orgánico y tamaños variados */}
       <Sticker
         name="sticker-29"
         className="absolute left-4 top-10 z-0 hidden w-24 -rotate-10 lg:block xl:left-12 xl:w-28"
@@ -35,7 +35,12 @@ export function Faq() {
       <Sticker
         name="sparkle-3"
         stepOffset={0}
-        className="absolute left-36 top-12 z-0 hidden w-7 md:block xl:left-48"
+        className="absolute left-[16%] top-16 z-0 hidden w-5 rotate-12 md:block"
+      />
+      <Sticker
+        name="sparkle-2"
+        stepOffset={2}
+        className="absolute left-[25%] top-9 z-0 hidden w-9 -rotate-12 xl:block"
       />
       <Sticker
         name="sticker-30"
@@ -44,17 +49,17 @@ export function Faq() {
       <Sticker
         name="sparkle-6"
         stepOffset={1}
-        className="absolute right-36 top-12 z-0 hidden w-7 md:block xl:right-52"
-      />
-      <Sticker
-        name="sparkle-2"
-        stepOffset={2}
-        className="absolute left-5 top-[46%] z-0 hidden w-6 xl:block"
+        className="absolute right-[21%] top-11 z-0 hidden w-6 rotate-15 md:block"
       />
       <Sticker
         name="sparkle-5"
+        stepOffset={2}
+        className="absolute left-[2%] top-[41%] z-0 hidden w-8 -rotate-6 xl:block"
+      />
+      <Sticker
+        name="sparkle-2"
         stepOffset={0}
-        className="absolute right-5 top-[48%] z-0 hidden w-7 xl:block"
+        className="absolute right-[3%] top-[59%] z-0 hidden w-4 rotate-12 xl:block"
       />
       <Sticker
         name="sticker-21"
@@ -63,12 +68,12 @@ export function Faq() {
       <Sticker
         name="sparkle-5"
         stepOffset={1}
-        className="absolute bottom-14 left-40 z-0 hidden w-6 lg:block xl:left-52"
+        className="absolute bottom-22 left-[19%] z-0 hidden w-4 -rotate-15 lg:block"
       />
       <Sticker
         name="sparkle-2"
         stepOffset={2}
-        className="absolute bottom-14 right-40 z-0 hidden w-7 lg:block xl:right-52"
+        className="absolute bottom-11 right-[18%] z-0 hidden w-10 rotate-8 lg:block"
       />
       <Sticker
         name="sticker-13"
@@ -95,10 +100,10 @@ export function Faq() {
                 <li
                   key={item.id}
                   className={cn(
-                    "self-start rounded-2xl border-2 border-[#1b1433] bg-[#f6f2f9] transition-all duration-200",
+                    "self-start rounded-none bg-[#f6f2f9] transition-all duration-200",
                     isOpen
-                      ? "shadow-[5px_5px_0px_#1b1433]"
-                      : "shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5",
+                      ? "shadow-[10px_10px_0px_#1b1433]"
+                      : "shadow-[7px_7px_0px_#1b1433] hover:-translate-y-0.5",
                   )}
                 >
                   <h3>

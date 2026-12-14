@@ -47,8 +47,8 @@ export function Activation() {
       aria-labelledby="activacion-titulo"
       className="bg-lucha-purple relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      {/* Patrón de puntos en modo multiplicar sobre el morado */}
-      <HalftoneBg variant="corner" className="-scale-x-100 opacity-[0.26]" />
+      {/* Patrón de rayas diagonales grunge en modo multiplicar sobre el morado */}
+      <HalftoneBg variant="grunge" className="-scale-x-100 opacity-[0.22]" />
 
       {/* Stickers distribuidos en márgenes */}
       <Sticker
@@ -58,12 +58,17 @@ export function Activation() {
       <Sticker
         name="sparkle-1"
         stepOffset={0}
-        className="absolute left-36 top-14 z-0 hidden w-8 md:block xl:left-48"
+        className="absolute left-[19%] top-10 z-0 hidden w-6 -rotate-12 md:block"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={2}
+        className="absolute left-[27%] top-24 z-0 hidden w-4 rotate-15 xl:block"
       />
       <Sticker
         name="sparkle-2"
         stepOffset={1}
-        className="absolute right-36 top-14 z-0 hidden w-7 md:block xl:right-48"
+        className="absolute right-[17%] top-18 z-0 hidden w-10 rotate-8 md:block"
       />
       <Sticker
         name="sticker-20"
@@ -72,12 +77,12 @@ export function Activation() {
       <Sticker
         name="sparkle-4"
         stepOffset={2}
-        className="absolute left-5 top-[50%] z-0 hidden w-6 xl:block"
+        className="absolute left-[3%] top-[56%] z-0 hidden w-9 rotate-10 xl:block"
       />
       <Sticker
         name="sparkle-6"
         stepOffset={0}
-        className="absolute right-5 top-[48%] z-0 hidden w-6 xl:block"
+        className="absolute right-[2%] top-[43%] z-0 hidden w-5 -rotate-12 xl:block"
       />
       <Sticker
         name="sticker-22"
@@ -86,12 +91,17 @@ export function Activation() {
       <Sticker
         name="sparkle-2"
         stepOffset={2}
-        className="absolute bottom-12 left-44 z-0 hidden w-6 lg:block xl:left-52"
+        className="absolute bottom-18 left-[22%] z-0 hidden w-7 -rotate-6 lg:block"
       />
       <Sticker
         name="sparkle-1"
         stepOffset={1}
-        className="absolute bottom-14 right-36 z-0 hidden w-7 lg:block xl:right-44"
+        className="absolute bottom-10 right-[15%] z-0 hidden w-5 rotate-12 lg:block"
+      />
+      <Sticker
+        name="sparkle-4"
+        stepOffset={0}
+        className="absolute bottom-24 right-[25%] z-0 hidden w-4 -rotate-15 xl:block"
       />
       <Sticker
         name="sticker-38"
@@ -103,7 +113,7 @@ export function Activation() {
           id="activacion-titulo"
           theme="on-purple"
           align="center"
-          eyebrow="De cero a primera caída"
+          eyebrow="¡Suena la campana!"
           title="¿Cómo arrancas con Ponte al Pedo?"
           subtitle="Cuatro pasos derechitos para subir tu changarro al ring y empezar a recibir pedidos directos."
         />
@@ -111,7 +121,7 @@ export function Activation() {
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STAGES.map((stage, index) => (
             <Reveal key={stage.title} delay={index * 0.06} className="h-full">
-              <li className="cartel-card flex h-full flex-col rounded-2xl bg-[#f6f2f9] p-6 transition-transform duration-200 hover:-translate-y-1">
+              <li className="cartel-card flex h-full flex-col rounded-none bg-[#f6f2f9] p-6 transition-transform duration-200 hover:-translate-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span
                     style={{ backgroundColor: stage.badgeBg, color: stage.badgeText }}
@@ -132,7 +142,7 @@ export function Activation() {
 
         <Reveal delay={0.1}>
           <div className="mx-auto mt-10 max-w-3xl">
-            <div className="cartel-card-sm flex items-start gap-3.5 rounded-2xl bg-[#fbd304] p-5 text-[#1b1433]">
+            <div className="cartel-card-sm flex items-start gap-3.5 rounded-none bg-[#fbd304] p-5 text-[#1b1433]">
               <Clock size={22} className="mt-0.5 shrink-0 text-[#1b1433]" />
               <p className="text-sm font-medium leading-relaxed text-[#1b1433]">
                 El armado y publicación de tu aplicación en las tiendas oficiales puede tomar{" "}

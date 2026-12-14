@@ -103,21 +103,21 @@ export function PhoneFrame({ children, label, className, zoom }: PhoneFrameProps
       className={cn("relative w-[280px] shrink-0 overscroll-contain", className)}
       style={zoom ? { zoom } : undefined}
     >
-      {/* Botones laterales */}
-      <span aria-hidden className="absolute -left-[2px] top-[104px] h-7 w-[3px] rounded-l bg-[#2a2f2e]" />
-      <span aria-hidden className="absolute -left-[2px] top-[146px] h-12 w-[3px] rounded-l bg-[#2a2f2e]" />
-      <span aria-hidden className="absolute -right-[2px] top-[132px] h-16 w-[3px] rounded-r bg-[#2a2f2e]" />
+      {/* Botones laterales en rosa mexicano */}
+      <span aria-hidden className="absolute -left-[3px] top-[104px] h-7 w-[4px] rounded-l bg-[#f62566]" />
+      <span aria-hidden className="absolute -left-[3px] top-[146px] h-12 w-[4px] rounded-l bg-[#f62566]" />
+      <span aria-hidden className="absolute -right-[3px] top-[132px] h-16 w-[4px] rounded-r bg-[#f62566]" />
 
-      <div className="relative h-[590px] rounded-[46px] bg-[#0c0f0f] p-[9px] shadow-[0_0_0_1px_rgba(255,255,255,0.1),inset_0_0_0_2px_rgba(255,255,255,0.05),0_40px_70px_-30px_rgba(0,0,0,0.75)]">
+      <div className="relative h-[590px] rounded-[46px] bg-[#1b1433] p-[9px] shadow-[0_0_0_1px_rgba(246,242,249,0.12),inset_0_0_0_2px_rgba(246,242,249,0.06),0_32px_60px_-28px_rgba(27,20,51,0.75)]">
         <div
           data-device-screen
-          className="relative h-full w-full overflow-hidden rounded-[37px] bg-black"
+          className="relative h-full w-full overflow-hidden rounded-[37px] bg-[#1b1433]"
         >
           {children}
           {/* Isla */}
           <span
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[9px] z-40 h-[21px] w-[78px] -translate-x-1/2 rounded-full bg-black"
+            className="pointer-events-none absolute left-1/2 top-[9px] z-40 h-[21px] w-[78px] -translate-x-1/2 rounded-full bg-[#1b1433]"
           />
           {/* Indicador inferior */}
           <span

@@ -163,7 +163,7 @@ function ToolsInner() {
       {/* Patrón de puntos en modo multiplicar sobre fondo claro */}
       <HalftoneBg variant="wave" className="opacity-[0.07]" />
 
-      {/* Stickers y estrellitas distribuidos en la sección */}
+      {/* Stickers y estrellitas con acomodo aleatorio y tamaños variados */}
       <Sticker
         name="sticker-19"
         className="absolute left-4 top-10 z-0 hidden w-28 -rotate-10 lg:block xl:left-10 xl:w-36"
@@ -171,17 +171,22 @@ function ToolsInner() {
       <Sticker
         name="sparkle-1"
         stepOffset={0}
-        className="absolute left-36 top-8 z-0 hidden w-7 md:block xl:left-48"
+        className="absolute left-[14%] top-7 z-0 hidden w-9 -rotate-12 md:block"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={2}
+        className="absolute left-[19%] top-24 z-0 hidden w-4 rotate-15 xl:block"
       />
       <Sticker
         name="sparkle-3"
         stepOffset={1}
-        className="absolute left-[22%] top-14 z-0 hidden w-6 xl:block"
+        className="absolute left-[29%] top-11 z-0 hidden w-5 -rotate-6 xl:block"
       />
       <Sticker
         name="sparkle-4"
         stepOffset={2}
-        className="absolute right-[22%] top-10 z-0 hidden w-6 xl:block"
+        className="absolute right-[26%] top-16 z-0 hidden w-4 rotate-12 xl:block"
       />
       <Sticker
         name="sticker-18"
@@ -190,27 +195,32 @@ function ToolsInner() {
       <Sticker
         name="sparkle-2"
         stepOffset={1}
-        className="absolute right-36 top-16 z-0 hidden w-7 md:block xl:right-48"
+        className="absolute right-[15%] top-9 z-0 hidden w-10 rotate-8 md:block"
       />
       <Sticker
         name="sparkle-5"
         stepOffset={2}
-        className="absolute left-4 top-[46%] z-0 hidden w-6 xl:block"
+        className="absolute left-[2%] top-[38%] z-0 hidden w-7 -rotate-12 xl:block"
+      />
+      <Sticker
+        name="sparkle-1"
+        stepOffset={1}
+        className="absolute left-[4%] top-[61%] z-0 hidden w-4 rotate-10 xl:block"
       />
       <Sticker
         name="sparkle-6"
         stepOffset={0}
-        className="absolute right-5 top-[50%] z-0 hidden w-6 xl:block"
+        className="absolute right-[3%] top-[54%] z-0 hidden w-8 rotate-12 xl:block"
       />
       <Sticker
         name="sparkle-3"
         stepOffset={0}
-        className="absolute bottom-14 left-10 z-0 hidden w-7 lg:block xl:left-16"
+        className="absolute bottom-20 left-[7%] z-0 hidden w-5 -rotate-15 lg:block"
       />
       <Sticker
-        name="sparkle-1"
+        name="sparkle-4"
         stepOffset={2}
-        className="absolute bottom-16 right-12 z-0 hidden w-7 lg:block xl:right-16"
+        className="absolute bottom-10 right-[11%] z-0 hidden w-9 rotate-6 lg:block"
       />
 
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">
@@ -228,7 +238,7 @@ function ToolsInner() {
         {/* ---------- Escritorio amplio ---------- */}
         <div className="mt-12 hidden grid-cols-[264px_minmax(0,1fr)_264px] items-stretch gap-x-7 gap-y-6 xl:grid">
           <Reveal delay={0} className="flex">
-            <div className="cartel-card-sm flex w-full flex-col items-center rounded-2xl bg-[#fbd304] p-5 text-center">
+            <div className="cartel-card-sm flex w-full flex-col items-center rounded-none bg-[#fbd304] p-5 text-center">
               <h3 className="flex items-center justify-center gap-2.5">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-[#1b1433] bg-[#1b1433] text-[#fbd304]">
                   <Store size={17} strokeWidth={2.4} />
@@ -244,7 +254,7 @@ function ToolsInner() {
           </Reveal>
 
           <Reveal delay={0.05} className="flex min-w-0 justify-center">
-            <div className="cartel-card-sm flex w-full max-w-[440px] flex-col items-center justify-between rounded-2xl bg-[#6c25c7] p-5 text-center">
+            <div className="cartel-card-sm flex w-full max-w-[440px] flex-col items-center justify-between rounded-none bg-[#6c25c7] p-5 text-center">
               <div className="flex flex-col items-center">
                 <h3 className="flex items-center justify-center gap-2.5">
                   <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1b1433] bg-[#fbd304] px-2 py-1 text-[#1b1433]">
@@ -307,7 +317,7 @@ function ToolsInner() {
           </Reveal>
 
           <Reveal delay={0.1} className="flex">
-            <div className="cartel-card-sm flex w-full flex-col items-center rounded-2xl bg-[#f62566] p-5 text-center">
+            <div className="cartel-card-sm flex w-full flex-col items-center rounded-none bg-[#f62566] p-5 text-center">
               <h3 className="flex items-center justify-center gap-2.5">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433]">
                   <Bike size={17} strokeWidth={2.4} />
@@ -478,7 +488,7 @@ function ToolsInner() {
 
         {/* ---------- Barra inferior de etapas ---------- */}
         <Reveal delay={0.14}>
-          <div className="cartel-card mt-12 rounded-3xl bg-[#f6f2f9] p-4 sm:p-5">
+          <div className="mt-12">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <ol
                 className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"

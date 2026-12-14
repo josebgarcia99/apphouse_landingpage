@@ -20,7 +20,7 @@ const variants: Record<Variant, string> = {
   dark:
     "border-2 border-[#1b1433] bg-[#1b1433] text-[#fbd304] shadow-[3px_3px_0px_#f62566] hover:-translate-y-0.5 hover:bg-[#6c25c7] hover:text-[#f6f2f9]",
   light:
-    "border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433] shadow-[3px_3px_0px_#f62566] hover:-translate-y-0.5 hover:bg-[#f6f2f9]",
+    "border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#f6f2f9]",
   accent:
     "border-2 border-[#1b1433] bg-[#f62566] text-[#f6f2f9] shadow-[3px_3px_0px_#1b1433] hover:-translate-y-0.5 hover:bg-[#fbd304] hover:text-[#1b1433]",
   "outline-light":
