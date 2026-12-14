@@ -20,6 +20,7 @@ import { StepHintScope } from "@/components/appui/shared";
 import { TrackingScreen } from "@/components/appui/TrackingScreen";
 import { BrowserFrame } from "@/components/devices/BrowserFrame";
 import { PhoneFrame } from "@/components/devices/PhoneFrame";
+import { HalftoneBg } from "@/components/ui/HalftoneBg";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Sticker } from "@/components/ui/Sticker";
@@ -159,14 +160,28 @@ function ToolsInner() {
         className="pointer-events-none absolute inset-0 z-40 overflow-visible"
       />
 
-      {/* Stickers decorativos en esquinas superiores */}
+      {/* Patrón de puntos en modo multiplicar sobre fondo claro */}
+      <HalftoneBg variant="wave" className="opacity-[0.07]" />
+
+      {/* Stickers y estrellitas distribuidos en la sección */}
       <Sticker
         name="sticker-19"
         className="absolute left-4 top-10 z-0 hidden w-28 -rotate-10 lg:block xl:left-10 xl:w-36"
       />
       <Sticker
         name="sparkle-1"
-        className="absolute left-36 top-8 z-0 hidden w-7 xl:left-48 xl:block"
+        stepOffset={0}
+        className="absolute left-36 top-8 z-0 hidden w-7 md:block xl:left-48"
+      />
+      <Sticker
+        name="sparkle-3"
+        stepOffset={1}
+        className="absolute left-[22%] top-14 z-0 hidden w-6 xl:block"
+      />
+      <Sticker
+        name="sparkle-4"
+        stepOffset={2}
+        className="absolute right-[22%] top-10 z-0 hidden w-6 xl:block"
       />
       <Sticker
         name="sticker-18"
@@ -174,7 +189,28 @@ function ToolsInner() {
       />
       <Sticker
         name="sparkle-2"
-        className="absolute right-36 top-16 z-0 hidden w-6 xl:right-48 xl:block"
+        stepOffset={1}
+        className="absolute right-36 top-16 z-0 hidden w-7 md:block xl:right-48"
+      />
+      <Sticker
+        name="sparkle-5"
+        stepOffset={2}
+        className="absolute left-4 top-[46%] z-0 hidden w-6 xl:block"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={0}
+        className="absolute right-5 top-[50%] z-0 hidden w-6 xl:block"
+      />
+      <Sticker
+        name="sparkle-3"
+        stepOffset={0}
+        className="absolute bottom-14 left-10 z-0 hidden w-7 lg:block xl:left-16"
+      />
+      <Sticker
+        name="sparkle-1"
+        stepOffset={2}
+        className="absolute bottom-16 right-12 z-0 hidden w-7 lg:block xl:right-16"
       />
 
       <div className="container-x relative z-10 py-20 sm:py-24 lg:py-28">

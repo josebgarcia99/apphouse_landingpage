@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 type StickerProps = {
   /** Nombre del archivo en /public/media/stickers/ sin extensión (ej. "sticker-16" o "sparkle-1") */
   name: string;
+  /** Desfase opcional (0, 1 o 2) para que dos stickers iguales no brinquen al unísono */
+  stepOffset?: number;
   className?: string;
 };
 
@@ -18,11 +20,11 @@ function hashSeed(input: string): number {
  * Sticker vectorial extraído de Recurso 2img.svg con animación stop-motion
  * marcada (~4 cuadros por segundo sin suavizado usando `steps(1, end)`).
  */
-export function Sticker({ name, className }: StickerProps) {
+export function Sticker({ name, stepOffset, className }: StickerProps) {
   const isSparkle = name.startsWith("sparkle-");
-  const seed = hashSeed(name);
-  // 4 poses en ~1.0s = 4 fps exactos, desfasados por sticker para que no brinquen al unísono
-  const delay = -((seed % 4) * 0.25);
+  const seed = stepOffset !== undefined ? stepOffset : hashSeed(name);
+  // 3 posiciones de giro en 1.5s (0.5s por cuadro), desfasados por sticker
+  const delay = -((Math.abs(seed) % 3) * 0.5);
 
   return (
     <div
@@ -36,14 +38,11 @@ export function Sticker({ name, className }: StickerProps) {
         aria-hidden
         loading="lazy"
         decoding="async"
-        style={{
-          animationName: isSparkle ? "sparkle-wiggle" : "sticker-wiggle",
-          animationDuration: "1s",
-          animationTimingFunction: "steps(1, end)",
-          animationDelay: `${delay}s`,
-          animationIterationCount: "infinite",
-        }}
-        className="motion-ambient block h-auto w-full object-contain will-change-transform"
+        style={{ animationDelay: `${delay}s` }}
+        className={cn(
+          "motion-ambient block h-auto w-full object-contain will-change-transform",
+          isSparkle ? "animate-sparkle-wiggle" : "animate-sticker-wiggle",
+        )}
       />
     </div>
   );

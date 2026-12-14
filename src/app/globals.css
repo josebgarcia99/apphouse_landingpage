@@ -46,6 +46,8 @@
   --animate-scroll-hint: scroll-hint 2.4s var(--ease-soft) infinite;
   --animate-pulse-ring: pulse-ring 2s var(--ease-soft) infinite;
   --animate-route: route-dash 1.4s linear infinite;
+  --animate-sticker-wiggle: sticker-wiggle 1.5s steps(1, end) infinite;
+  --animate-sparkle-wiggle: sparkle-wiggle 1.5s steps(1, end) infinite;
 }
 
 html,
@@ -129,31 +131,27 @@ body::-webkit-scrollbar {
   }
 }
 @keyframes sticker-wiggle {
-  0% {
-    transform: rotate(-9deg) scale(1);
+  0%,
+  100% {
+    transform: rotate(-8deg);
   }
-  25% {
-    transform: rotate(8deg) scale(1.04);
+  33.333% {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(-5deg) scale(0.98);
-  }
-  75% {
-    transform: rotate(10deg) scale(1.03);
+  66.666% {
+    transform: rotate(8deg);
   }
 }
 @keyframes sparkle-wiggle {
-  0% {
-    transform: rotate(0deg) scale(0.86);
+  0%,
+  100% {
+    transform: rotate(-14deg) scale(0.92);
   }
-  25% {
-    transform: rotate(22deg) scale(1.18);
+  33.333% {
+    transform: rotate(0deg) scale(1.12);
   }
-  50% {
-    transform: rotate(-16deg) scale(0.92);
-  }
-  75% {
-    transform: rotate(14deg) scale(1.14);
+  66.666% {
+    transform: rotate(14deg) scale(0.96);
   }
 }
 

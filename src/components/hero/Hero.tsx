@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { LuchadorSpin360 } from "@/components/ui/LuchadorSpin360";
 import { HeroSlideIcon, type HeroSlideIconId } from "@/components/ui/PonteIcons";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { Sticker } from "@/components/ui/Sticker";
 import type { ResolvedHeroScene } from "@/lib/media.server";
 import { cn } from "@/lib/utils";
 
@@ -193,6 +194,33 @@ export function Hero({ scenes }: HeroProps) {
       aria-labelledby="hero-titulo"
       className="bg-lucha-dark relative isolate flex min-h-svh flex-col justify-between overflow-hidden border-b-4 border-[#fbd304] text-[#f6f2f9]"
     >
+      {/* Estrellitas animadas distribuidas en el hero */}
+      <Sticker
+        name="sparkle-1"
+        stepOffset={0}
+        className="absolute left-5 top-24 z-10 hidden w-7 md:block xl:left-10"
+      />
+      <Sticker
+        name="sparkle-2"
+        stepOffset={1}
+        className="absolute right-[44%] top-24 z-10 hidden w-6 lg:block"
+      />
+      <Sticker
+        name="sparkle-4"
+        stepOffset={2}
+        className="absolute right-6 top-24 z-10 hidden w-8 md:block xl:right-12"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={1}
+        className="absolute bottom-14 left-8 z-10 hidden w-6 lg:block xl:left-14"
+      />
+      <Sticker
+        name="sparkle-1"
+        stepOffset={2}
+        className="absolute bottom-20 right-10 z-10 hidden w-6 lg:block xl:right-16"
+      />
+
       {/* ---------- Fotografías / videos originales de fondo ---------- */}
       <div className="absolute inset-0">
         {heroScenes.map((item, index) => {

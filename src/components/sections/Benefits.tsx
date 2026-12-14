@@ -1,5 +1,6 @@
 "use client";
 
+import { HalftoneBg } from "@/components/ui/HalftoneBg";
 import { LuchaCheckBadge, PilarIcon } from "@/components/ui/PonteIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -80,22 +81,51 @@ export function Benefits() {
       aria-labelledby="beneficios-titulo"
       className="bg-lucha-yellow relative overflow-hidden border-b-4 border-[#1b1433] text-[#1b1433]"
     >
-      {/* Stickers distribuidos en márgenes */}
+      {/* Patrón de puntos en modo multiplicar sobre el amarillo */}
+      <HalftoneBg variant="corner" className="opacity-[0.14]" />
+
+      {/* Stickers y estrellitas distribuidos en márgenes */}
       <Sticker
         name="sticker-12"
         className="absolute left-4 top-12 z-0 hidden w-24 -rotate-12 lg:block xl:left-12 xl:w-32"
       />
       <Sticker
         name="sparkle-3"
-        className="absolute left-32 top-8 z-0 hidden w-7 xl:left-44 xl:block"
+        stepOffset={0}
+        className="absolute left-32 top-8 z-0 hidden w-7 md:block xl:left-44"
+      />
+      <Sticker
+        name="sparkle-2"
+        stepOffset={1}
+        className="absolute right-36 top-10 z-0 hidden w-7 md:block xl:right-48"
       />
       <Sticker
         name="sticker-14"
         className="absolute right-4 top-12 z-0 hidden w-24 rotate-10 lg:block xl:right-12 xl:w-32"
       />
       <Sticker
+        name="sparkle-5"
+        stepOffset={2}
+        className="absolute left-5 top-[48%] z-0 hidden w-6 xl:block"
+      />
+      <Sticker
+        name="sparkle-6"
+        stepOffset={0}
+        className="absolute right-6 top-[50%] z-0 hidden w-6 xl:block"
+      />
+      <Sticker
         name="sticker-27"
         className="absolute bottom-10 left-4 z-0 hidden w-24 -rotate-6 xl:left-10 xl:block xl:w-28"
+      />
+      <Sticker
+        name="sparkle-2"
+        stepOffset={2}
+        className="absolute bottom-16 left-36 z-0 hidden w-6 lg:block xl:left-44"
+      />
+      <Sticker
+        name="sparkle-3"
+        stepOffset={1}
+        className="absolute bottom-14 right-36 z-0 hidden w-7 lg:block xl:right-44"
       />
       <Sticker
         name="sticker-28"
