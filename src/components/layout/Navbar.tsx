@@ -118,7 +118,7 @@ export function Navbar() {
                     onClick={closeMenu}
                     className="h-card flex items-baseline gap-4 py-4 text-[1.45rem] text-[#f6f2f9] hover:text-[#fbd304]"
                   >
-                    <span className="font-gin w-7 text-sm text-[#f62566]">0{index + 1}</span>
+                    <span className="font-display w-7 text-sm font-extrabold text-[#f62566]">0{index + 1}</span>
                     {link.label}
                   </a>
                 </li>
@@ -137,7 +137,7 @@ export function Navbar() {
             >
               Calar la demo
             </Button>
-            <p className="font-gin text-center text-xs tracking-wider text-[#fbd304]">
+            <p className="font-display text-center text-xs font-extrabold uppercase tracking-[0.07em] text-[#fbd304]">
               {site.slogan}
             </p>
           </div>

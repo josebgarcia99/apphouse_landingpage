@@ -47,7 +47,7 @@ const TOOLS: Array<{
   },
   {
     id: "panel",
-    name: "Pantalla en computadora",
+    name: "Panel de control en compu",
     short: "En tu Compu",
     text: "Desde tu compu o tu celular (Android y iPhone) recibes pedidos, cambias precios y ves cuánto vendiste.",
     icon: Monitor,
@@ -231,7 +231,7 @@ function ToolsInner() {
             align="center"
             eyebrow="¿Cómo jala el sistema?"
             title="De tu mostrador a la casa de tu cliente, sin intermediarios"
-            subtitle="Pícale a «Siguiente paso» para ver en vivo cómo se conectan la app de tu cliente, la pantalla de tu negocio y el cel de tu repartidor."
+            subtitle="Pícale a «Siguiente paso» para ver en vivo cómo se conectan la app de tu cliente, el panel de control de tu negocio y el cel de tu repartidor."
           />
         </div>
 
@@ -270,7 +270,7 @@ function ToolsInner() {
                     <Smartphone size={15} strokeWidth={2.4} />
                   </span>
                   <span className="h-card text-[1.12rem] leading-[1.2] text-[#f6f2f9]">
-                    Pantalla y app de tu negocio
+                    Panel de control y app de tu negocio
                   </span>
                 </h3>
                 <p className="mt-2.5 text-[0.88rem] font-medium leading-relaxed text-[#f6f2f9]/92">
@@ -554,7 +554,7 @@ function ToolsInner() {
                           {done ? (
                             <Check size={14} strokeWidth={2.8} className="shrink-0 text-[#f62566]" />
                           ) : (
-                            <span className="font-gin text-[0.75rem]">0{index + 1}</span>
+                            <span className="font-display text-[0.75rem] font-extrabold">0{index + 1}</span>
                           )}
                           <span className="truncate">{STATUS_META[item].label}</span>
                         </span>

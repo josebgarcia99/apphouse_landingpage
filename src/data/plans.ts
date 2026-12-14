@@ -8,7 +8,7 @@ export const OFFICIAL_URL = "#planes";
 export const SINGLE_PACKAGE = {
   includes: [
     "App para tus clientes con el nombre, logo y colores de tu negocio.",
-    "Pantalla en compu y app en tu cel para recibir pedidos y llevar el control (Android y iPhone).",
+    "Panel de control en compu y app en tu cel para recibir pedidos y llevar las cuentas (Android y iPhone).",
     "App para tus repartidores con mapa, ruta y aviso directo al cliente.",
     "Reporte de ventas y cuentas claras para saber qué productos vuelan.",
   ],

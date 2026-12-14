@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Plus, ShieldCheck, Smartphone, Trash2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, Plus, ShieldCheck, Smartphone, Store, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HalftoneBg } from "@/components/ui/HalftoneBg";
 import { LuchaCheckBadge } from "@/components/ui/PonteIcons";
@@ -249,15 +249,15 @@ export function Pricing() {
           if (event.target === event.currentTarget) closeCheckout();
         }}
       >
-        <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-3xl border-3 border-[#1b1433] bg-[#f6f2f9] text-[#1b1433] shadow-[8px_8px_0px_#1b1433]">
+        <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-none border-3 border-[#1b1433] bg-[#6c25c7] text-[#1b1433] shadow-[10px_10px_0px_#1b1433]">
           <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-[#1b1433] bg-[#1b1433] px-6 py-4 text-[#f6f2f9] sm:px-8 sm:py-5">
             <div>
-              <p className="font-gin text-[0.88rem] tracking-wider text-[#fbd304]">
+              <p className="font-display text-[0.76rem] font-extrabold uppercase tracking-[0.08em] text-[#fbd304]">
                 Contratación directa
               </p>
               <h3
                 id="contratacion-modal-titulo"
-                className="h-card mt-0.5 text-[1.45rem] leading-tight text-[#f6f2f9] sm:text-[1.7rem]"
+                className="font-gin mt-1 text-[1.75rem] font-normal uppercase leading-none tracking-[0.03em] text-[#f6f2f9] sm:text-[2.1rem]"
               >
                 Sube tu negocio al ring
               </h3>
@@ -275,15 +275,16 @@ export function Pricing() {
             </button>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-7 lg:p-8">
-            <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="lucha-scrollbar relative min-h-0 flex-1 overflow-y-auto p-5 sm:p-7 lg:p-8 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-thumb:hover]:bg-[#fbd304] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-[#1b1433] [&::-webkit-scrollbar-thumb]:bg-[#f62566] [&::-webkit-scrollbar-track]:bg-[#1b1433] [&::-webkit-scrollbar]:w-2.5">
+            <HalftoneBg variant="wave" className="opacity-[0.22]" />
+            <form onSubmit={handleSubmit} className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-start">
               <div className="space-y-5 lg:col-span-7">
                 {/* Verificación de cuentas Google Play y App Store */}
-                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
+                <div className="cartel-card-sm rounded-none bg-[#f6f2f9] p-5 sm:p-6">
                   <div className="flex items-start gap-3">
                     <span
                       aria-hidden
-                      className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border-2 border-[#1b1433] bg-[#fbd304] text-[#1b1433]"
+                      className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-[#f62566] text-[#f6f2f9]"
                     >
                       <Smartphone size={17} strokeWidth={2.5} />
                     </span>
@@ -306,7 +307,7 @@ export function Pricing() {
                       className={cn(
                         "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         !hasStoreAccounts
-                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          ? "border-[#1b1433] bg-[#fbd304] shadow-[2px_2px_0px_#1b1433]"
                           : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
@@ -321,7 +322,7 @@ export function Pricing() {
                           />
                           No tengo esas cuentas
                         </span>
-                        <span className="rounded-md border border-[#1b1433] bg-[#fbd304] px-2 py-0.5 text-[0.65rem] font-extrabold text-[#1b1433]">
+                        <span className="rounded-md bg-[#6c25c7] px-2 py-0.5 text-[0.65rem] font-extrabold text-[#f6f2f9]">
                           Lo más común
                         </span>
                       </span>
@@ -337,7 +338,7 @@ export function Pricing() {
                       className={cn(
                         "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         hasStoreAccounts
-                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          ? "border-[#1b1433] bg-[#fbd304] shadow-[2px_2px_0px_#1b1433]"
                           : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
@@ -367,8 +368,16 @@ export function Pricing() {
                 </div>
 
                 {/* Datos de tu negocio y marcas */}
-                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
-                  <h4 className="h-card text-[1.14rem] text-[#1b1433]">Datos de tu changarro</h4>
+                <div className="cartel-card-sm rounded-none bg-[#f6f2f9] p-5 sm:p-6">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f62566] text-[#f6f2f9]"
+                    >
+                      <Store size={17} strokeWidth={2.5} />
+                    </span>
+                    <h4 className="h-card text-[1.14rem] text-[#1b1433]">Datos de tu changarro</h4>
+                  </div>
 
                   <div className="mt-4 space-y-4">
                     <div>
@@ -533,11 +542,21 @@ export function Pricing() {
                 </div>
 
                 {/* Datos fiscales del titular */}
-                <div className="cartel-card-sm rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
-                  <h4 className="h-card text-[1.14rem] text-[#1b1433]">¿Cómo contratas?</h4>
-                  <p className="mt-1 text-xs text-[#1b1433]/80">
-                    Elige si entras a tu nombre o a nombre de una empresa registrada.
-                  </p>
+                <div className="cartel-card-sm rounded-none bg-[#f6f2f9] p-5 sm:p-6">
+                  <div className="flex items-start gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-[#f62566] text-[#f6f2f9]"
+                    >
+                      <FileText size={17} strokeWidth={2.5} />
+                    </span>
+                    <div>
+                      <h4 className="h-card text-[1.14rem] text-[#1b1433]">¿Cómo contratas?</h4>
+                      <p className="mt-1 text-xs text-[#1b1433]/80">
+                        Elige si entras a tu nombre o a nombre de una empresa registrada.
+                      </p>
+                    </div>
+                  </div>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <button
@@ -546,7 +565,7 @@ export function Pricing() {
                       className={cn(
                         "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         taxRegime === "fisica"
-                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          ? "border-[#1b1433] bg-[#fbd304] shadow-[2px_2px_0px_#1b1433]"
                           : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
@@ -571,7 +590,7 @@ export function Pricing() {
                       className={cn(
                         "flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition-all",
                         taxRegime === "moral"
-                          ? "border-[#1b1433] bg-[#fbd304]/30 shadow-[2px_2px_0px_#1b1433]"
+                          ? "border-[#1b1433] bg-[#fbd304] shadow-[2px_2px_0px_#1b1433]"
                           : "border-[#1b1433]/20 bg-[#f6f2f9] hover:border-[#1b1433]",
                       )}
                     >
@@ -606,8 +625,8 @@ export function Pricing() {
 
               {/* Columna derecha: Resumen de contratación + Pago seguro Stripe */}
               <div className="lg:col-span-5 lg:sticky lg:top-0">
-                <div className="cartel-card rounded-2xl bg-[#f6f2f9] p-5 sm:p-6">
-                  <p className="font-gin text-[0.84rem] tracking-wider text-[#f62566]">
+                <div className="cartel-card rounded-none bg-[#f6f2f9] p-5 sm:p-6">
+                  <p className="font-display text-[0.76rem] font-extrabold uppercase tracking-[0.08em] text-[#f62566]">
                     Tu cuenta clara
                   </p>
                   <h4 className="h-card mt-0.5 text-[1.38rem] text-[#1b1433]">

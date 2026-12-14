@@ -9,19 +9,19 @@ export function Footer() {
     <footer className="bg-[#1b1433] text-[#f6f2f9]">
       <div className="container-x pb-10 pt-14 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+          <div className="flex flex-col items-center text-center lg:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/media/brand/logo-ponte-vertical.svg"
               alt="Ponte al Pedo"
-              className="h-32 w-auto object-contain sm:h-36"
+              className="mx-auto h-32 w-auto object-contain sm:h-36"
             />
-            <p className="font-gin mt-4 max-w-sm text-[0.98rem] leading-snug tracking-wider text-[#fbd304]">
-              <span className="block">Lánzate desde la tercera cuerda con tu app,</span>
-              <span className="block text-[#f62566]">sin comisiones gandallas.</span>
+            <p className="font-display mt-4 max-w-sm text-balance text-[0.86rem] font-extrabold uppercase leading-snug tracking-[0.05em] text-[#fbd304]">
+              Lánzate desde la tercera cuerda con tu app,{" "}
+              <span className="text-[#f62566]">sin comisiones gandallas.</span>
             </p>
             <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#f6f2f9]/80">
-              Tu propia app con tu marca, tu pantalla de control y 0% de comisión sobre tus ventas.
+              Tu propia app con tu marca, tu panel de control y 0% de comisión sobre tus ventas.
             </p>
             <button
               type="button"
@@ -34,7 +34,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Secciones de la página (pie)" className="lg:col-span-4">
-            <p className="font-gin text-[0.98rem] tracking-wider text-[#f62566]">En la cartelera</p>
+            <p className="font-display text-[0.84rem] font-extrabold uppercase tracking-[0.08em] text-[#f62566]">En la cartelera</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9rem]">
               {footerLinks.map((link) => (
                 <li key={link.id}>
@@ -50,10 +50,10 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-4">
-            <p className="font-gin text-[0.98rem] tracking-wider text-[#fbd304]">Las reglas claras</p>
+            <p className="font-display text-[0.84rem] font-extrabold uppercase tracking-[0.08em] text-[#fbd304]">Las reglas claras</p>
             <ul className="mt-4 space-y-2.5 text-[0.88rem] leading-relaxed text-[#f6f2f9]/80">
               <li>
-                Incluye la app para tus clientes (con tu marca), la app para tus repartidores, pantalla en compu y app en celular para administrar tu negocio.
+                Incluye la app para tus clientes (con tu marca), la app para tus repartidores, panel de control en compu y app en celular para administrar tu negocio.
               </li>
               <li>
                 Un solo paquete parejo: anualidad ($2,500), mensualidad ($400) y $2 por pedido entregado, más I.V.A. (precios vigentes a {PRICING_REFERENCE_DATE}).

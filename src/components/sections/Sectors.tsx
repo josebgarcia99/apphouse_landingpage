@@ -45,7 +45,7 @@ const WHAT_YOU_GET: ReadonlyArray<{
   {
     index: 3,
     eyebrow: "Despacho directo",
-    title: "Pantalla de control y app de reparto",
+    title: "Panel de control y app de reparto",
     text: "Recibe pedidos en tu cel o compu y mándalos con tu propio repartidor siguiendo el camino en vivo.",
   },
   {
@@ -245,7 +245,7 @@ export function Sectors() {
                 aria-labelledby={`tab-${activeId}`}
                 className="mt-6"
               >
-                <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl border-2 border-[#1b1433] bg-[#1b1433] p-5 pb-[375px] sm:flex-row sm:items-center sm:justify-between sm:p-7 sm:pb-[395px] lg:block lg:h-[470px] lg:p-0">
+                <div className="relative flex flex-col gap-5 overflow-hidden rounded-none bg-[#1b1433] p-5 pb-[375px] sm:flex-row sm:items-center sm:justify-between sm:p-7 sm:pb-[395px] lg:block lg:h-[470px] lg:p-0">
                   <AnimatePresence initial={false}>
                     <motion.div
                       key={activeId}
@@ -277,7 +277,7 @@ export function Sectors() {
                         transition={{ duration: 0.3, ease: EASE }}
                         className="cartel-card-sm w-full max-w-[260px] rounded-none bg-[#f6f2f9] p-3.5 sm:w-[260px] lg:w-[280px]"
                       >
-                        <p className="font-gin text-[0.78rem] tracking-wider text-[#6c25c7]">
+                        <p className="font-display text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[#6c25c7]">
                           Así luce tu marca en la app
                         </p>
                         <div className="mt-2 flex items-center gap-3">

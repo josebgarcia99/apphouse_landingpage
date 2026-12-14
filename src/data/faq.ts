@@ -9,7 +9,7 @@ export const faq: FaqItem[] = [
     id: "incluye",
     question: "¿Qué es Ponte al Pedo y qué me incluye pa' mi negocio?",
     answer: [
-      "Es tu propio sistema para vender a domicilio sin que las aplicaciones extranjeras te quiten tajada de tus ventas. En un solo paquete te llevas todo el equipo: la app para tus clientes con el nombre de tu negocio, tu pantalla en compu y app en celular para despachar pedidos (Android y iPhone), y la app para tus repartidores.",
+      "Es tu propio sistema para vender a domicilio sin que las aplicaciones extranjeras te quiten tajada de tus ventas. En un solo paquete te llevas todo el equipo: la app para tus clientes con el nombre de tu negocio, tu panel de control en compu y app en celular para despachar pedidos (Android y iPhone), y la app para tus repartidores.",
       "Además trae reportes claros de cuánto vendes y respaldo de nuestro equipo por si te atoras al moverle.",
     ],
   },

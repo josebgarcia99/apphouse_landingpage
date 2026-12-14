@@ -17,7 +17,7 @@ const STAGES = [
     icon: "/media/icons/arranque-2.svg?v=3",
     eyebrow: "Primera caída",
     title: "Recibe tus llaves",
-    text: "Te mandamos a tu correo tu usuario y contraseña para que entres de volada a tu pantalla de control.",
+    text: "Te mandamos a tu correo tu usuario y contraseña para que entres de volada a tu panel de control.",
   },
   {
     icon: "/media/icons/arranque-3.svg?v=3",
